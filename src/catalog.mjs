@@ -24,6 +24,7 @@ export const guides = Array.from({length: 14}, (_, i) => {
 });
 
 export const extra = [
+  ['designer', 'Обновления для дизайнера', 'designer.md', 'notebook-pen', 'Введение', ['encounters', 'ui', 'audio']],
   ['start', 'Быстрый старт', 'START_HERE.md', 'rocket', 'Введение', ['guide-01', 'authoring', 'tasks']],
   ['cheatsheet', 'Шпаргалка дизайнера', 'DESIGNER_CHEATSHEET_RU.md', 'notebook-tabs', 'Введение', ['tasks', 'details', 'properties']],
   ['authoring', 'Создание контента', 'AUTHORING.md', 'boxes', 'Введение', ['guide-01', 'unreal-first', 'details']],

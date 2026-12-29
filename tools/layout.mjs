@@ -30,7 +30,7 @@ function navigation(p) {
       ${action('x','Закрыть меню','data-close-nav','icon-button mobile-only')}</div>
     <nav id="sections" aria-label="Разделы">
       <div class="nav-group">
-        ${item('index','Обзор') + item('start')}
+        ${item('index','Обзор') + item('start') + item('designer','Обновления')}
         ${folder('manual',guides.map(g=>g.id),'Руководство','book-open')}
         ${item('tasks')}
       </div>
@@ -221,7 +221,7 @@ export function layout(p) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${p.id==='404'?`<base href="/${site.repo.split('/').pop()}/">`:''}
+${p.id==='404'?`  <base href="/${site.repo.split('/').pop()}/">`:''}
   <title>${t} · ${p.id==='index'?'':esc(site.project)+' · '}${esc(site.studio)}</title>
   <meta name="description" content="${t}. Руководства по игровым системам ${esc(site.project)} для геймдизайнеров.">
   <meta name="color-scheme" content="dark light">
@@ -229,7 +229,7 @@ export function layout(p) {
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <script>try{const d=document.documentElement;for(const key of ['theme','rail','view']){const value=localStorage.getItem('cw.'+key);if(value)d.dataset[key]=value}}catch{}</script>
   <link rel="stylesheet" href="assets/style.css">
-  ${p.id==='index' ? '<link rel="preload" href="assets/cover.webp" as="image">' : ''}
+${p.id==='index' ? '  <link rel="preload" href="assets/cover.webp" as="image">' : ''}
   <script src="assets/app.js" defer></script>
 </head>
 <body id="top" data-page="${p.id}" data-title="${t}" data-public="https://${new URL(site.repo).pathname.split('/')[1].toLowerCase()}.github.io/${site.repo.split('/').pop()}/">

@@ -18,7 +18,7 @@
 
 1. Niagara Vesper D12: `/Game/Aelite/Weapons/VesperD12/FX/NS_VesperD12_Primary` и `NS_VesperD12_Salvo` (3 эмиттера: PulseRing на базе `M_VD12_Pulse` через `MI_NS_VesperD12_Primary_Ring` / `MI_NS_VesperD12_Salvo_Ring`, MuzzleFlash с `SM_Flash` / `SM_AltFlash`, Sparks). Меняй Energy в `MI_*` и размер/скорость/срок жизни в Niagara Editor без C++.
 2. Camera Shake: `CS_VesperD12_Primary` и `CS_VesperD12_Salvo` (`/Game/Aelite/Weapons/VesperD12/FX/`) имеют FOV.Amplitude = 0 (единый FOV-импульс принадлежит SampleKick, высокочастотная тряска — только CameraShakeBase). DB-666 использует `CS_DB666_Fire` и `CS_DB666_DoubleFire` (`/Game/Aelite/Weapons/Shotgun/FX/`).
-3. Шаги (Sound Cue): `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps` (Modulator -> Random с `bRandomizeWithoutReplacement` -> `S_ArmorStep_01..05`, Sound Class `SC_Effects`). Назначен в `BP_AeliteCharacter` -> FootstepComponent -> Footstep Cue. В UE4.27 SoundNodeRandom не повторяет последний звук даже на границе цикла.
+3. Шаги (Sound Cue): `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps_Clean` (Modulator -> Random с `bRandomizeWithoutReplacement` -> `S_ArmorStep_01_Clean…S_ArmorStep_05_Clean`, Sound Class `SC_Effects`). Назначен в `BP_AeliteCharacter` -> FootstepComponent -> Footstep Cue. В UE4.27 SoundNodeRandom не повторяет последний звук даже на границе цикла.
 4. В `Development/Enemies/TestKit/AI` открой `BT_TestKitCombat` и `BB_TestKitCombat`. Approach ждёт завершения движения. При остановке задача сверяет расстояние до цели. При блокировке проверь видимость цели, доступность атаки, NavMesh и Max Approach Time.
 5. DualSense. Поиск выполняется при запуске и по событиям Windows. В `Aelite.InputDiag` сравни ScanCount и LastScanDurationMs. Счётчик Decoded относится к чтению отчётов подключённого контроллера. Эти показатели не измеряют время всего кадра.
 
@@ -52,7 +52,7 @@
 | Рывок / крюк / Mantle | `BP_AeliteCharacter` → Class Defaults. Для рук открой `ABP_Mantle`. | Dash, MeatHook и Parkour на персонаже. Для каждой руки в `ABP_Mantle` проверь Contact Start и Contact End. |
 | Добивания и кулаки | FinisherComponent / MeleeComponent | Finisher Range, Finisher Damage, Heal On Finisher, Impact Notify Name (Hit), Timing |
 | Общие патроны и слоты | Ammo Pool Component / Class Defaults → Weapon Slots | Pools → Current Ammo и Max Ammo. В пикапах Vesper — индекс 0, DB-666 — индекс 4. |
-| Звуки движения | Components → FootstepComponent | Footstep Cue → `SC_ArmorFootsteps`. В Movement Audio выбери Dash Sound и Double Jump Sound ([§12.2](guide-12.md#122-движение-персонажа)). |
+| Звуки движения | Components → FootstepComponent | Footstep Cue → `SC_ArmorFootsteps_Clean`. В Movement Audio выбери Dash Sound и Double Jump Sound ([§12.2](guide-12.md#122-движение-персонажа)). |
 
 ### Оружие, Niagara и Camera Shake
 
@@ -73,7 +73,7 @@
 | Маркер удара / выстрела | Persona → Anim Montage | Add Notify → Montage Notify (Notify Name = Hit / Fire / InsertRound) |
 | Окно попадания | Persona → Anim Montage | Add Notify State → Montage Notify Window (Notify Name + границы полосы) |
 | Звук на кадр | Persona → клип/монтаж | Add Notify → Play Sound (не игровой маркер) |
-| Шаги без повторов | `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps` | Modulator → Random (Randomize Without Replacement) → `S_ArmorStep_01..05` |
+| Шаги без повторов | `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps_Clean` | Modulator → Random (Randomize Without Replacement) → `S_ArmorStep_01_Clean…S_ArmorStep_05_Clean` |
 | Музыка уровня | `TR_LevelMusic` (`BP_LevelMusic_Training`) | Track и Volume для Exploration / Combat / Intense |
 | Пикапы уровня vs лут | `Pickups/Supplies/BP_Supply_*` и `Pickups/Drops/BP_Loot_*` | Не объединять статические пикапы и выпадающий лут |
 | Тотем улучшений | `/Game/Aelite/Progression/BP_UpgradeTotem` | Options (Upgrade Id); все 7 типов имеют авто-подписи |

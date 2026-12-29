@@ -217,6 +217,62 @@
     ]
   },
   {
+    "title": "Выпустить босса с подкреплением",
+    "category": "Арены",
+    "path": "Encounter Data → Waves → Enemy Assets, Spawn Interval Seconds, Max Concurrent Enemies",
+    "file": "designer.md",
+    "section": "Как выпустить босса с группой",
+    "aliases": [
+      "Regent",
+      "спавн пачкой",
+      "резерв",
+      "одновременно",
+      "больше трёх"
+    ]
+  },
+  {
+    "title": "Настроить выпадение здоровья с мелких врагов",
+    "category": "Арены",
+    "path": "Дочерний BP врага → Drop Component → Drop Table → BP_Loot_Health",
+    "file": "designer.md",
+    "section": "Как давать здоровье за мелких врагов",
+    "aliases": [
+      "лут",
+      "аптечка",
+      "хп",
+      "дроп",
+      "добивание"
+    ]
+  },
+  {
+    "title": "Разобраться с переходом между волнами",
+    "category": "Арены",
+    "path": "Encounter Data → Wave Delay после зачистки. Порог по живым пока недоступен.",
+    "file": "designer.md",
+    "section": "Можно ли начать следующую волну при трёх живых",
+    "aliases": [
+      "осталось три",
+      "очередь",
+      "следующая волна",
+      "подкрепления"
+    ]
+  },
+  {
+    "title": "Добавить подсказку без вылета в Designer",
+    "category": "Интерфейс",
+    "path": "UI/Widgets/WBP_InputPrompt → Details → Action Id",
+    "file": "designer.md",
+    "section": "Как безопасно редактировать подсказки в UMG",
+    "aliases": [
+      "краш",
+      "Fatal error",
+      "Hierarchy",
+      "WBP",
+      "кнопка",
+      "подсказка геймпада"
+    ]
+  },
+  {
     "title": "Назначить точки появления врагов",
     "category": "Арены",
     "path": "AeliteEncounterDirector → Spawn Points → AeliteEnemySpawner",
@@ -428,7 +484,8 @@
       "шаги",
       "ботинки",
       "SC_ArmorFootsteps",
-      "Sound Cue"
+      "Sound Cue",
+      "SC_ArmorFootsteps_Clean"
     ]
   },
   {

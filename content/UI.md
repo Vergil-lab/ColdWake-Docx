@@ -2,6 +2,8 @@
 
 ## Активный интерфейс Dark Materia
 
+Для подсказок в Designer используй `/Game/Aelite/UI/Widgets/WBP_InputPrompt`. Вложенный нативный `AeliteInputPromptWidget` вызывает вылет этой сборки UE при построении строк Hierarchy. См. [настройку подсказок](designer.md#как-безопасно-редактировать-подсказки-в-umg).
+
 В `BP_AeliteHUD → Class Defaults → Aelite → UI → Audio` меняются **Menu Open Sound** и **Menu Close Sound** для Tab и главного меню. В Designer выдели Button и раскрой **Style → Sound** для Hovered Sound и Pressed Sound. У ContinueButton главного меню и BackButton меню Tab нажатие озвучивает закрытие. Отдельная громкость UI использует `SC_UI`. См. [звуки интерфейса](Audio.md#127-интерфейс-и-громкость).
 
 В `/Game/Aelite/UI/HUD/BP_AeliteHUD` открой **Class Defaults**. При `bUseDarkMateriaUI` проверь **Gameplay HUD Widget Class** и **Dark Materia Menu Widget Class**. Для первой пробы измени только цвет брони в копии активного виджета и назначь её в тестовом HUD. Затем сравни цвет до и после урона. [Маршрут проверки в Word](manual/guide-01.md).

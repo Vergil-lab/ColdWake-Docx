@@ -23,7 +23,7 @@
 
 ### Что именно играет
 
-Sound Wave хранит запись. Sound Cue соединяет записи и управляет вариациями. У ассетов с префиксом SC_ проверь тип в подсказке. SC_Effects регулирует группу, SC_ArmorFootsteps выбирает шаг, SC_PelletImpact ограничивает одновременные попадания.
+Sound Wave хранит запись. Sound Cue соединяет записи и управляет вариациями. У ассетов с префиксом SC_ проверь тип в подсказке. SC_Effects регулирует группу, SC_ArmorFootsteps_Clean выбирает шаг, SC_PelletImpact ограничивает одновременные попадания.
 
 Чтобы сделать три варианта, создай Sound Cue в папке звуков механики. Перетащи в граф три записи. Подключи их к разным входам Random, затем соедини Random с выходом через Modulator. Включи Randomize Without Replacement. Для проверки несколько раз нажми Play Cue.
 
@@ -36,9 +36,9 @@ Sound Wave хранит запись. Sound Cue соединяет записи 
 Открой Player/BP_AeliteCharacter → Components → FootstepComponent. Для рывка и прыжка разверни Aelite → Movement Audio. Пустое поле отключает соответствующий эффект. Меняй звук здесь один раз для всех видов оружия и кулаков.
 |Действие|Где менять и когда слышно|
 |---|---|
-|Дэш|Dash Sound → Audio/Player/Movement/S_Dash. Звук запускается после успешного рывка. Нажатие при пустых зарядах должно быть тихим.|
-|Второй прыжок|Double Jump Sound → Audio/Player/Movement/S_DoubleJump. Срабатывает при успешном втором прыжке. Обычный прыжок, удержание и приземление его не повторяют.|
-|Звук шага|Aelite → Footsteps → Footstep Cue → Audio/Player/Footsteps/SC_ArmorFootsteps. В узлах Wave Player замени S_ArmorStep_01…05. Оставь Randomize Without Replacement. Тон и разброс громкости меняй в Modulator.|
+|Дэш|Dash Sound → Audio/Player/Movement/S_Dash_V2. Звук запускается после успешного рывка. Нажатие при пустых зарядах должно быть тихим.|
+|Второй прыжок|Double Jump Sound → Audio/Player/Movement/S_DoubleJump_V2. Срабатывает при успешном втором прыжке. Обычный прыжок, удержание и приземление его не повторяют.|
+|Звук шага|Aelite → Footsteps → Footstep Cue → Audio/Player/Footsteps/SC_ArmorFootsteps_Clean. В узлах Wave Player замени S_ArmorStep_01_Clean…S_ArmorStep_05_Clean. Оставь Randomize Without Replacement. Тон и разброс громкости меняй в Modulator.|
 |Громкость шагов|Volume на компоненте задаёт общий множитель шагов, сейчас 0,62. Sounds и Pitch Variation работают только при пустом Footstep Cue. Для полной тишины шагов установи Volume в 0.|
 |Момент опоры|Для оружия открой Animation Set → Timing → Step Contact Phase. Раздели время касания на длину цикла. Вторая нога звучит через половину цикла. При отрицательной фазе действует First Contact Phase компонента. См. §3.7.|
 |С кулаками|Без клипа ходьбы работает Step Distance, сейчас 278 см. В воздухе, на крюке, при рывке и подъёме шаги подавляются. Сначала проверь синхронизацию, затем меняй Minimum Interval.|
@@ -147,12 +147,12 @@ Intense From Wave = 0 включает тяжёлую тему на послед
 
 **Ctrl+F**  SC_UI, UMG, Hovered Sound, Pressed Sound, Menu Open Sound, DA_SettingsConfig
 
-Открой UI/HUD/BP_AeliteHUD → Class Defaults → Aelite → UI → Audio. Menu Open Sound и Menu Close Sound управляют появлением и закрытием Tab и главного меню. Записи S_UI_Open и S_UI_Close лежат в Audio/UI. Переключение вкладок внутри открытого меню не должно повторять звук входа.
+Открой UI/HUD/BP_AeliteHUD → Class Defaults → Aelite → UI → Audio. Menu Open Sound и Menu Close Sound управляют появлением и закрытием Tab и главного меню. Записи S_UI_Open_V2 и S_UI_Close_V2 лежат в Audio/UI. Переключение вкладок внутри открытого меню не должно повторять звук входа.
 
 ### Как заменить звук одной кнопки
 1. Открой UI/Menus/WBP_MainMenu, WBP_DarkMateriaMenu или UI/HUD/WBP_DeathScreen. Для настроек выбери UI/Menus/Settings/WBP_SettingsHost, нужную панель или WBP_KeyBindRow.
 2. В Designer выдели сам Button в Hierarchy. Раскрой Details → Style → Sound. Hovered Sound отвечает за наведение мышью, Pressed Sound за нажатие. Измени поле, нажми Compile и Save. Смена фокуса с геймпада сама по себе не является наведением мыши.
-3. По умолчанию используются S_UI_Hover и S_UI_Press. У ContinueButton главного меню и BackButton меню Tab нажатие оставлено пустым, поскольку их действие озвучивает закрытие панели. Для отключения отдельного сигнала очисти только его поле.
+3. По умолчанию используются S_UI_Hover_V2 и S_UI_Press_V2. У ContinueButton главного меню и BackButton меню Tab нажатие оставлено пустым, поскольку их действие озвучивает закрытие панели. Для отключения отдельного сигнала очисти только его поле.
 
 ### Какие элементы ещё можно озвучить
 
@@ -186,7 +186,7 @@ Intense From Wave = 0 включает тяжёлую тему на послед
 
 1. Сохрани исходник в `ArtSource/Audio/Music/Training` и импортируй в соответствующую папку `/Game/Aelite/Audio`. Текущие WAV записаны в стерео, 48 кГц, 16 бит. Для музыки включи Looping и выбери `SC_Music`. Прослушай стык в конце петли.
 2. Назначь трек в экземпляре актора. Чтобы поменять все карты с общими значениями, отредактируй Class Defaults и проверь локальные переопределения на экземплярах.
-3. Для шагов используй короткие моно WAV без зацикливания в `Audio/Player/Footsteps`, класс `SC_Effects`. Они собраны в штатный Sound Cue `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps` (`Modulator` → `Random` с включённым `bRandomizeWithoutReplacement` → `S_ArmorStep_01…05`). В `SoundNodeRandom.cpp` UE4.27 после сброса пула последняя проигранная ветка сразу помечается как использованная (`HasBeenUsed[NodeIndex] = true; NumRandomUsed = 1;`), поэтому повторов подряд нет даже на границе цикла. Назначь Cue в `BP_AeliteCharacter → FootstepComponent → Footstep Cue`. См. [синхронизацию с руками](Animation.md).
+3. Для шагов используй короткие моно WAV без зацикливания в `Audio/Player/Footsteps`, класс `SC_Effects`. Они собраны в штатный Sound Cue `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps_Clean` (`Modulator` → `Random` с включённым `bRandomizeWithoutReplacement` → `S_ArmorStep_01_Clean…S_ArmorStep_05_Clean`). В `SoundNodeRandom.cpp` UE4.27 после сброса пула последняя проигранная ветка сразу помечается как использованная (`HasBeenUsed[NodeIndex] = true; NumRandomUsed = 1;`), поэтому повторов подряд нет даже на границе цикла. Назначь Cue в `BP_AeliteCharacter → FootstepComponent → Footstep Cue`. См. [синхронизацию с руками](Animation.md).
 4. Проверь [настройки](Settings.md). В `DA_SettingsConfig` назначены `SMix_Aelite`, `SC_Music`, `SC_UI` и `SC_Effects`. Убавь Music, пройдись с оружием и убедись, что шаги слышны. Затем верни Music и убавь SFX.
 
 ## Диагностика

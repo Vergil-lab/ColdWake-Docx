@@ -58,7 +58,7 @@
 
 ## Шаги и кулаки в Training
 
-В `BP_AeliteCharacter → FootstepComponent → Footstep Cue` назначен SC_ArmorFootsteps. В нём пять звуков `S_ArmorStep_01…05` из `/Game/Aelite/Audio/Player/Footsteps/`. У каждого выключи Looping и выбери `SC_Effects`. Узлы Random и Modulator управляют выбором и высотой тона. Массив Sounds и Pitch Variation используются только при пустом Cue. Для дэша и второго прыжка используй Movement Audio на том же компоненте. См. [Audio.md](Audio.md). Громкость шага задаёт **Volume** (0,62). Не дублируй звук через Notify.
+В `BP_AeliteCharacter → FootstepComponent → Footstep Cue` назначен SC_ArmorFootsteps_Clean. В нём пять звуков `S_ArmorStep_01_Clean…S_ArmorStep_05_Clean` из `/Game/Aelite/Audio/Player/Footsteps/`. У каждого выключи Looping и выбери `SC_Effects`. Узлы Random и Modulator управляют выбором и высотой тона. Массив Sounds и Pitch Variation используются только при пустом Cue. Для дэша и второго прыжка используй Movement Audio на том же компоненте. См. [Audio.md](Audio.md). Громкость шага задаёт **Volume** (0,62). Не дублируй звук через Notify.
 
 - При смене клипа найди момент первой опоры и раздели его время на длину цикла. Запиши результат в **Animation Set → Timing → Step Contact Phase**. Вторая опора наступает через полцикла. У Vesper это 0,09375 и 0,59375. При отрицательном значении профиль берёт **First Contact Phase** персонажа, у DB-666 получаются 0,375 и 0,875.
 - С кулаками или без активной анимации ходьбы шаг звучит через **Step Distance** (278 см по горизонтали). Минимальная скорость составляет 40 см/с, интервал между звуками — 0,16 с. В воздухе, при рывке, на крюке и при подъёме на уступ шаги отключены.

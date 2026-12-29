@@ -22,7 +22,7 @@
 | `Menus/Settings/WBP_SettingsInterface` | Вкладка «Интерфейс / HUD» (соотношение сторон, отступ, размер, прозрачность, цвета, вкл/выкл элементов) |
 | `Menus/Settings/WBP_KeyBindRow` | Шаблон одной строки привязки клавиши |
 | `Menus/Settings/DA_SettingsConfig` | Палитры цветов HUD (`HudAccentColors`, `HudArmorColors`, `HudHealthColors`, `CrosshairColors`), разрешения и пресеты |
-| `Widgets/WBP_InputPrompt` | Шаблон динамической подсказки клавиши (автоматически меняет иконку KB/M ↔ DualSense) |
+| `Widgets/WBP_InputPrompt` | Перетащи этот Widget Blueprint из Content Browser для подсказок клавиатуры и геймпада. [Как избежать вылета Hierarchy](designer.md#как-безопасно-редактировать-подсказки-в-umg) |
 | `Data/DA_InputGlyphs` | **Единая таблица всех иконок клавиш** для клавиатуры/мыши и геймпада |
 | `Textures/DarkMateria/` | Все текстуры интерфейса (`T_DM_HUD_*`, `T_DM_Kit_*`, `T_Glyph_PS_*`, `T_Glyph_KB_*`) с 4× суперсэмплингом и трилинейными мипмапами (без TAA движка) |
 

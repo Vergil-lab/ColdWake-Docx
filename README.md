@@ -2,7 +2,7 @@
 
 **[Открыть справочник](https://vergil-lab.github.io/ColdWake-Docx/)**
 
-[Быстрый старт](https://vergil-lab.github.io/ColdWake-Docx/start.html) · [Руководство](https://vergil-lab.github.io/ColdWake-Docx/manual.html) · [Быстрые ответы](https://vergil-lab.github.io/ColdWake-Docx/tasks.html) · [Свойства Details](https://vergil-lab.github.io/ColdWake-Docx/properties.html)
+[Обновления для дизайнера](https://vergil-lab.github.io/ColdWake-Docx/designer.html) · [Быстрый старт](https://vergil-lab.github.io/ColdWake-Docx/start.html) · [Руководство](https://vergil-lab.github.io/ColdWake-Docx/manual.html) · [Быстрые ответы](https://vergil-lab.github.io/ColdWake-Docx/tasks.html) · [Свойства Details](https://vergil-lab.github.io/ColdWake-Docx/properties.html)
 
 ## Для дизайнеров
 
@@ -23,14 +23,11 @@
 
 ### Повторный импорт из игры
 
-Для импорта Word нужен Python 3.9+ без дополнительных пакетов. Перед импортом сохрани локальные правки в Git. Импорт заменяет копии статей и реестр свойств. Если редактируешь исходники в игровом проекте, вноси постоянные правки туда.
+Обновления для дизайнеров ведутся в `docs/designer.md` игрового проекта. Для публикации одной статьи скопируй её в `content/designer.md`, сверь соответствующие главы в `content/manual/` и быстрые ответы в `data/tasks.json`. Выполни `npm test` и проверь изменения перед отправкой в `main`.
 
-```powershell
-npm run sync -- "../Aelite/docs"
-npm test
-```
+Для обновления всех профильных статей и реестра свойств сохрани локальные правки в Git и выполни `npm run sync -- "../Aelite/docs"`. Список статей задан в `src/catalog.mjs` и `tools/sync.mjs`. Обычная синхронизация сохраняет главы в `content/manual/`.
 
-Подставь фактический путь к папке с `AELITE_DESIGNER_MANUAL.docx`, Markdown и `DETAILS_PROPERTIES.csv`. Для обновления только глав можно выполнить `python tools/import_manual.py "../Aelite/docs/AELITE_DESIGNER_MANUAL.docx"`, затем `npm test`. Перечень импортируемых документов задан в `src/catalog.mjs` и `tools/sync.mjs`. В публичный репозиторий не добавляй целиком каталог игры, исходные Word-файлы, внутренние отчёты и личные данные.
+Только для полного переноса из Word доступна отдельная команда `python tools/import_manual.py "../Aelite/docs/AELITE_DESIGNER_MANUAL.docx"` (Python 3.9+). Она перезапишет главы руководства. Перед публикацией сверь изменения с Markdown. Исходные Word-файлы, внутренние отчёты, журнал и личные данные в публичный репозиторий не добавляй.
 
 ### Оформление
 

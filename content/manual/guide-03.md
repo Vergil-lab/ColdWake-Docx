@@ -98,7 +98,7 @@
 
 ### Как заменить шаги
 
-Открой `Player/BP_AeliteCharacter` → FootstepComponent → Footstep Cue. В `SC_ArmorFootsteps` замени записи на ветках Random. Разброс тона задаёт Modulator. Volume компонента равен 0,62. Массив Sounds работает только при пустом Cue. Дэш и прыжок описаны в [§12.2](guide-12.md#122-движение-персонажа).
+Открой `Player/BP_AeliteCharacter` → FootstepComponent → Footstep Cue. В `SC_ArmorFootsteps_Clean` замени записи на ветках Random. Разброс тона задаёт Modulator. Volume компонента равен 0,62. Массив Sounds работает только при пустом Cue. Дэш и прыжок описаны в [§12.2](guide-12.md#122-движение-персонажа).
 
 Выйди из стартовой комнаты без оружия или обойди пикап. При движении по земле шаг звучит через 278 см. За это отвечает Step Distance. На месте, в прыжке, во время рывка и тяги крюком ударов быть не должно.
 

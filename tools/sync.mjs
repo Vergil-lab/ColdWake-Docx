@@ -3,7 +3,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
 import { parse } from 'csv-parse/sync';
 import { extra, systems } from '../src/catalog.mjs';
 
@@ -79,9 +78,6 @@ const fields = parse(read('DETAILS_PROPERTIES.csv'), { delimiter: ';', columns: 
 });
 prepare('data/properties.json', JSON.stringify(fields, null, 2));
 fs.mkdirSync(path.join(root, 'content'), {recursive:true});
-const result = spawnSync(process.env.PYTHON || 'python', [
-  '-X', 'utf8', path.join(root, 'tools/import_manual.py'), path.join(source, 'AELITE_DESIGNER_MANUAL.docx'),
-], { cwd: root, stdio: 'inherit' });
-if (result.status !== 0) throw result.error || Error('Импорт Word не завершён');
+// Главы руководства редактируются в Markdown. Импорт Word запускается отдельно.
 for (const [file, text] of outputs) fs.writeFileSync(path.join(root, file), text);
 console.log(`Импортировано статей: ${outputs.size - 1}. Свойств: ${fields.length}. Проверьте git diff и выполните npm test.`);

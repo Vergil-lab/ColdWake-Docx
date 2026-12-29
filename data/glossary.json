@@ -364,9 +364,10 @@
     "term": "Sound Cue",
     "aliases": [
       "SoundCue",
-      "SC_ArmorFootsteps"
+      "SC_ArmorFootsteps",
+      "SC_ArmorFootsteps_Clean"
     ],
-    "definition": "Граф, который управляет воспроизведением звуковых записей. Например, SC_ArmorFootsteps выбирает один из вариантов шага.",
+    "definition": "Граф, который управляет воспроизведением звуковых записей. Например, SC_ArmorFootsteps_Clean выбирает один из вариантов шага.",
     "file": "Audio.md",
     "section": "Что именно играет"
   },

@@ -56,7 +56,7 @@
 | Кулаки (Boxer) | `Components → MeleeComponent` | Урон, дальность, `Timing`, `Hit Montage`, `Aelite \| Melee \| Impact` |
 | Общий запас патронов (Shells и др.) | `Components → Ammo Pool Component` | `Pools` (`Current Ammo`, `Max Ammo`) |
 | Слоты оружия (Vesper = слот 1 / индекс 0, DB-666 = слот 5 / индекс 4) | `Class Defaults → Weapon Slots` | `Weapon Asset`, `Available at Start` |
-| Звук шагов (Sound Cue) | `Components → FootstepComponent` | `Footstep Cue` (`/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps`), `Volume`, `Step Distance`, `Minimum Interval` |
+| Звук шагов (Sound Cue) | `Components → FootstepComponent` | `Footstep Cue` (`/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps_Clean`), `Volume`, `Step Distance`, `Minimum Interval` |
 
 > **Важно:** в Blueprint Editor не добавляй `Animation` в `HideCategories` у наследников `USkeletalMeshComponent` — иначе редактор падает в `SkeletalMeshComponentDetails.cpp:100`.
 
@@ -97,7 +97,7 @@
 | Поставить игровой маркер удара / выстрела / перезарядки | Persona → `Anim Montage` | **Add Notify → Montage Notify** (`UAnimNotify_PlayMontageNotify`), задать **Notify Name** (`Hit`, `Fire`, `InsertRound`) |
 | Поставить окно попадания | Persona → `Anim Montage` | **Add Notify State → Montage Notify Window** (`UAnimNotify_PlayMontageNotifyWindow`), задать **Notify Name** и длину |
 | Добавить простой звук на кадр анимации | Persona → клип/монтаж | **Add Notify → Play Sound** *(это косметический звук, а НЕ игровой маркер)* |
-| Настроить вариативность шагов | `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps` | `Modulator` (`Pitch` / `Volume`) → `Random` (`Randomize Without Replacement = true`) → `S_ArmorStep_01..05` |
+| Настроить вариативность шагов | `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps_Clean` | `Modulator` (`Pitch` / `Volume`) → `Random` (`Randomize Without Replacement = true`) → `S_ArmorStep_01_Clean…S_ArmorStep_05_Clean` |
 | Настроить громкость / микшер | `/Game/Aelite/Audio/SMix_Aelite`, `SC_Effects`, `SC_Music` | Уровни и привязка звуков к Sound Class |
 | Адаптивная музыка уровня | Актор `TR_LevelMusic` на карте (`/Game/Aelite/Audio/Music/Training/BP_LevelMusic_Training`) | `Track` и `Volume` для `Exploration` / `Combat` / `Intense` |
 
@@ -139,7 +139,7 @@
 | `Aelite.InputDiag` | Подключение геймпада, транспорт, `ScanCount`, `GameThreadScanMs`, `LastScanSkipped`, `decoded`, `events` |
 | `Aelite.FinisherTests` | 12 сценариев добиваний (`Hit`, отмена, пропуск маркера, таймаут, без двойной награды) |
 | `Aelite.CameraRigTest` | `PlayerCameraManager`, отсутствие двойного FOV и точечная остановка `ClearFeedback` |
-| `Aelite.FootstepCueTest` | Структура `SC_ArmorFootsteps` и привязка к `BP_AeliteCharacter` |
+| `Aelite.FootstepCueTest` | Проверяет исходный `SC_ArmorFootsteps` и наличие любого Cue в `BP_AeliteCharacter`. Активный `SC_ArmorFootsteps_Clean` сверяй отдельно |
 | `Aelite.BtApproachTest` | Валидность `BT_TestKitCombat` / `BB_TestKitCombat` и честный `Failed` при отсутствии цели |
 | `Aelite.ProgressionLabelsTest` | Все 7 типов `EAeliteUpgradeStat` |
 | `Aelite.Perf.SpikeMs 17` → `Aelite.PerfTrack start 60` | Реальное профилирование кадров (`P50/P95/P99/Max`, пики, GC) |
