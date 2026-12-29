@@ -307,6 +307,21 @@
     ]
   },
   {
+    "title": "Настроить движение стрелков и частоту залпа",
+    "category": "Враги",
+    "path": "BP_Training_Salvo → Mobile Fire и RangedTurret",
+    "file": "designer.md",
+    "section": "Как настроить стрельбу на ходу и залп Salvo",
+    "aliases": [
+      "Salvo",
+      "стрельба на ходу",
+      "залп",
+      "веер",
+      "Move While Firing",
+      "Strafe Distance"
+    ]
+  },
+  {
     "title": "Настроить плавность падения врага",
     "category": "Враги",
     "path": "BP_Training_* → Class Defaults → Aelite → Enemy → Death",
