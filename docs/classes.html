@@ -730,7 +730,7 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UBTService_AeliteCombatState</code></td>
 <td data-label="Родитель" role="cell">UBTService</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Enemies/AI/BTService_AeliteCombatState.h/.cpp</code>. Интервал 0,15 с: пишет <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bIsStaggered</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bIsAttacking</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bCanAttack</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bHasLineOfSight</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DistanceToTarget</code> в <a class="term" href="glossary.html#blackboard" data-note="Набор данных, доступных дереву поведения ИИ. В TestKit здесь хранятся цель, расстояние до неё, видимость и готовность к атаке." data-term="Blackboard" data-detail="cheatsheet.html#1-враги-testkit-и-training" aria-haspopup="dialog">Blackboard</a></td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Enemies/AI/BTService_AeliteCombatState.h/.cpp</code>. Обновляет <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RefreshSingleNodePose</code> для TestKit. Во время добивания <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BlocksCombat</code> блокирует команды атаки и сближения. Каждые 0,15 с пишет <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bIsStaggered</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bIsAttacking</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bCanAttack</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bHasLineOfSight</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DistanceToTarget</code> в <a class="term" href="glossary.html#blackboard" data-note="Набор данных, доступных дереву поведения ИИ. В TestKit здесь хранятся цель, расстояние до неё, видимость и готовность к атаке." data-term="Blackboard" data-detail="cheatsheet.html#1-враги-testkit-и-training" aria-haspopup="dialog">Blackboard</a></td>
 <td data-label="Где подключается" role="cell">Корневой Selector <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BT_TestKitCombat</code> (<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_TestKitEnemyController</code>)</td>
 <td data-label="Ст." role="cell">✅ Second Pass</td>
 </tr>
@@ -982,6 +982,13 @@
 <td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteArenaMapSurface.h/.cpp</code>. Рисует полупрозрачные 3D-примитивы (<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MakeCustomVerts</code>, 1 draw call), рёбра и 3D-силуэт/значок героя без Tick и врагов по умолчанию</td>
 <td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_TacticalMenu.MapPlot.MapSurface</code></td>
 <td data-label="Ст." role="cell">✅ R23.1</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteInputPromptWidget</code></td>
+<td data-label="Родитель" role="cell">UUserWidget</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Input/AeliteInputPromptWidget.h/.cpp</code>. Размер, фон и выбор между текстом клавиши и значком устройства</td>
+<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_InputPrompt</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_InputGlyphs</code></td>
+<td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteHoloMapActor</code></td>
@@ -1242,7 +1249,7 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteTestKitBuilder</code></td>
 <td data-label="Сейчас лежит" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Enemies/AeliteTestKitBuilder.h/.cpp</code></td>
-<td data-label="Роль" role="cell">Примеры врагов TestKit</td>
+<td data-label="Роль" role="cell">Примеры врагов TestKit и создание клипов через <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AuthorReaction</code></td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">

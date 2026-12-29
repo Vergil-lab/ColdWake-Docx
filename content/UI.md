@@ -2,6 +2,8 @@
 
 ## Активный интерфейс Dark Materia
 
+У экземпляров `WBP_InputPrompt` параметр **Glyph Height** задаёт высоту. **Use Keyboard Label** выводит `KB Label` текстом поверх фона **Key Background Color**. В шаблоне `FallbackKeyText` находится выше `GlyphImage`. Для мыши используется картинка, при переходе на геймпад выбирается его значок.
+
 Для подсказок в Designer используй `/Game/Aelite/UI/Widgets/WBP_InputPrompt`. Вложенный нативный `AeliteInputPromptWidget` вызывает вылет этой сборки UE при построении строк Hierarchy. См. [настройку подсказок](designer.md#как-безопасно-редактировать-подсказки-в-umg).
 
 В `BP_AeliteHUD → Class Defaults → Aelite → UI → Audio` меняются **Menu Open Sound** и **Menu Close Sound** для Tab и главного меню. В Designer выдели Button и раскрой **Style → Sound** для Hovered Sound и Pressed Sound. У ContinueButton главного меню и BackButton меню Tab нажатие озвучивает закрытие. Отдельная громкость UI использует `SC_UI`. См. [звуки интерфейса](Audio.md#127-интерфейс-и-громкость).
