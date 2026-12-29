@@ -1,0 +1,29 @@
+{
+  "name": "coldwake-docs",
+  "description": "Справочник Aelite для дизайнеров студии coldwake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "test": "npm run build && npm run check",
+    "sync": "node tools/sync.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@primer/octicons": "^19.44.0",
+    "csv-parse": "^7.0.3",
+    "github-slugger": "^2.0.0",
+    "jsdom": "^31.3.0",
+    "lucide-static": "^1.96.0",
+    "markdown-it": "^15.2.2",
+    "playwright-core": "^1.66.1"
+  }
+}

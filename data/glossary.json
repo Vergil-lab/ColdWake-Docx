@@ -1,0 +1,466 @@
+[
+  {
+    "term": "Anim Montage",
+    "aliases": [
+      "Montage",
+      "AnimMontage",
+      "анимационный монтаж"
+    ],
+    "definition": "Анимация действия с разметкой событий. Для её запуска нужны совместимый скелет и подключённый слот в AnimGraph.",
+    "file": "Animation.md",
+    "section": "Игровые маркеры и окна Montage"
+  },
+  {
+    "term": "Animation Set",
+    "aliases": [
+      "AnimationSet",
+      "FP-профиль"
+    ],
+    "definition": "Профиль вида от первого лица для конкретного оружия. В нём собраны модели, класс анимации, настройки темпа, звуков и эффектов.",
+    "file": "Animation.md",
+    "section": "Настройка в Unreal Editor"
+  },
+  {
+    "term": "AnimBP",
+    "aliases": [
+      "Animation Blueprint",
+      "Anim Blueprint"
+    ],
+    "definition": "Blueprint, который управляет позами и переходами между анимациями. У дробовиков движение задаётся в WeaponMotion, а действия оружия — в WeaponActions.",
+    "file": "Animation.md",
+    "section": "Дробовики в AnimBP"
+  },
+  {
+    "term": "Behavior Tree",
+    "aliases": [
+      "BT_TestKitCombat",
+      "дерево поведения"
+    ],
+    "definition": "Дерево, которое задаёт порядок действий ИИ. В TestKit сначала проверяется оглушение, затем возможность атаковать, сблизиться с целью или подождать.",
+    "file": "Enemies.md",
+    "section": "Коллизии снарядов и режимы задач Behavior Tree (Unreal-First)"
+  },
+  {
+    "term": "BindWidget",
+    "aliases": [
+      "привязка виджета"
+    ],
+    "definition": "Связь поля C++ с элементом интерфейса по точному имени. Переименование обязательного элемента нарушит эту связь.",
+    "file": "UI.md",
+    "section": "2. Виджеты и владельцы"
+  },
+  {
+    "term": "Blackboard",
+    "aliases": [
+      "BB_TestKitCombat",
+      "ключи Blackboard"
+    ],
+    "definition": "Набор данных, доступных дереву поведения ИИ. В TestKit здесь хранятся цель, расстояние до неё, видимость и готовность к атаке.",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "1. Враги (TestKit и Training)"
+  },
+  {
+    "term": "Blueprint",
+    "aliases": [
+      "BP",
+      "блюпринт"
+    ],
+    "definition": "Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint.",
+    "file": "AUTHORING.md",
+    "section": "Персонаж и компоненты"
+  },
+  {
+    "term": "BP_SkirmishTotem",
+    "aliases": [
+      "тотем стычки",
+      "Skirmish Totem"
+    ],
+    "definition": "Тотем, который запускает добровольную стычку. В Training он выдаёт ядро за победу один раз за сеанс уровня.",
+    "file": "Encounters.md",
+    "section": "Training · добровольные стычки"
+  },
+  {
+    "term": "BP_UpgradeTotem",
+    "aliases": [
+      "тотем улучшений",
+      "Upgrade Totem"
+    ],
+    "definition": "Тотем для разового выбора бесплатного улучшения. Варианты в Options ссылаются на улучшения персонажа по Upgrade Id.",
+    "file": "Player.md",
+    "section": "Старт и одноразовый выбор"
+  },
+  {
+    "term": "Class Defaults",
+    "aliases": [
+      "Blueprint Defaults",
+      "настройки класса"
+    ],
+    "definition": "Значения по умолчанию для всего класса Blueprint. Если правка не видна на карте, проверь, нет ли своего значения у выбранного экземпляра.",
+    "file": "DETAILS.md",
+    "section": ""
+  },
+  {
+    "term": "Dash",
+    "aliases": [
+      "дэш",
+      "даш",
+      "рывок",
+      "DashComponent"
+    ],
+    "definition": "Рывок персонажа, на который тратится заряд. Восстановление зарядов идёт по таймеру даже после прерывания рывка крюком.",
+    "file": "Player.md",
+    "section": "Дэш после R3.1"
+  },
+  {
+    "term": "Data Asset",
+    "aliases": [
+      "DataAsset",
+      "UDataAsset",
+      "ассет данных"
+    ],
+    "definition": "Ресурс с настройками, который можно использовать в нескольких местах. Например, две арены могут брать состав волн из одного файла и вести бой независимо.",
+    "file": "Encounters.md",
+    "section": "Создание арены в Unreal Editor"
+  },
+  {
+    "term": "DB-666",
+    "aliases": [
+      "DB666",
+      "BP_Weapon_Shotgun",
+      "двустволка"
+    ],
+    "definition": "Двустволка с автоматической перезарядкой из общего запаса Shells. При двух заряженных стволах выпускает 20 дробин, при одном — 10.",
+    "file": "Weapons.md",
+    "section": "1.1 Vesper D12 и DB-666"
+  },
+  {
+    "term": "Details",
+    "aliases": [
+      "панель свойств"
+    ],
+    "definition": "Панель свойств выделенного объекта. На карте здесь можно переопределить параметры одного экземпляра, оставив остальные без изменений.",
+    "file": "DETAILS.md",
+    "section": ""
+  },
+  {
+    "term": "Drop Table",
+    "aliases": [
+      "DropTable",
+      "таблица добычи",
+      "таблица дропа"
+    ],
+    "definition": "Таблица добычи с шансами и количеством предметов. Для добивания можно назначить отдельную FinisherDropTable, иначе используется обычная таблица.",
+    "file": "Pickups.md",
+    "section": "9. Добыча после смерти и добивания"
+  },
+  {
+    "term": "Encounter Data",
+    "aliases": [
+      "AeliteEncounterData",
+      "UAeliteEncounterData",
+      "данные волн"
+    ],
+    "definition": "Ресурс с составом волн, паузами и наградами за их прохождение. Одинаковые записи в Enemy Assets добавляют несколько врагов одного класса.",
+    "file": "Encounters.md",
+    "section": "Создание арены в Unreal Editor"
+  },
+  {
+    "term": "Encounter Director",
+    "aliases": [
+      "AeliteEncounterDirector",
+      "AAeliteEncounterDirector",
+      "директор столкновения",
+      "директор арены"
+    ],
+    "definition": "Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора.",
+    "file": "Encounters.md",
+    "section": "Создание арены в Unreal Editor"
+  },
+  {
+    "term": "Enemy Spawner",
+    "aliases": [
+      "AeliteEnemySpawner",
+      "AAeliteEnemySpawner",
+      "спавнер"
+    ],
+    "definition": "Точка появления врага на карте. Позицию и направление задаёт сама точка, а класс противника берётся из настроек волны.",
+    "file": "Encounters.md",
+    "section": "Создание арены в Unreal Editor"
+  },
+  {
+    "term": "Fire Mode",
+    "aliases": [
+      "режим огня",
+      "режим стрельбы",
+      "Primary Fire Mode",
+      "Alternate Fire Mode"
+    ],
+    "definition": "Режим стрельбы, который задаёт урон, расход патронов и разброс. Основной и дополнительный режимы одного оружия делят боезапас и паузу между выстрелами.",
+    "file": "Weapons.md",
+    "section": "5.1 Назначить Projectile и Hitscan"
+  },
+  {
+    "term": "GameMode",
+    "aliases": [
+      "игровой режим",
+      "BP_AeliteGameMode"
+    ],
+    "definition": "Класс с правилами игры для карты. В его поле Default Pawn Class выбирают персонажа, за которого начнётся игра.",
+    "file": "AUTHORING.md",
+    "section": "Персонаж и компоненты"
+  },
+  {
+    "term": "Glory Kill",
+    "aliases": [
+      "добивание",
+      "Glory Kills",
+      "Finisher"
+    ],
+    "definition": "Добивание врага. Если анимация использует маркер Hit, игра наносит урон только в момент его получения.",
+    "file": "Animation.md",
+    "section": "Момент урона при добивании"
+  },
+  {
+    "term": "Hitscan",
+    "aliases": [
+      "AeliteHitscanFireMode",
+      "стрельба лучом"
+    ],
+    "definition": "Режим стрельбы, который определяет попадание лучом по каналу Visibility. Выстрел засчитывается и при промахе.",
+    "file": "Weapons.md",
+    "section": "3. Как это работает"
+  },
+  {
+    "term": "Hook Anchor",
+    "aliases": [
+      "BP_HookAnchor",
+      "точка захвата",
+      "сфера крюка"
+    ],
+    "definition": "Неподвижная сфера, за которую можно зацепиться крюком. Сфера пропускает игрока и должна быть видна из точки прыжка.",
+    "file": "Player.md",
+    "section": "Сферы крюка"
+  },
+  {
+    "term": "HUD",
+    "aliases": [
+      "боевой интерфейс",
+      "WBP_DarkMateriaHUD"
+    ],
+    "definition": "Интерфейс поверх игрового мира. За боевые индикаторы Dark Materia отвечает виджет WBP_DarkMateriaHUD.",
+    "file": "UI.md",
+    "section": "Активный интерфейс Dark Materia"
+  },
+  {
+    "term": "Mantle",
+    "aliases": [
+      "подъём на уступ",
+      "MantleComponent",
+      "залезание на уступ"
+    ],
+    "definition": "Подъём на уступ. Персонаж сначала проверяет место для тела, затем отдельно ищет опору для каждой руки.",
+    "file": "Player.md",
+    "section": "MeatHook и Mantle после R3.3"
+  },
+  {
+    "term": "MeatHook",
+    "aliases": [
+      "крюк",
+      "MeatHookComponent"
+    ],
+    "definition": "Крюк для притяжения игрока к видимой цели. Доступность крюка зависит от экипированного оружия.",
+    "file": "Player.md",
+    "section": "MeatHook и Mantle после R3.3"
+  },
+  {
+    "term": "Montage Notify",
+    "aliases": [
+      "точечный маркер",
+      "AnimNotify"
+    ],
+    "definition": "Метка на конкретном кадре анимации. Имя в Notify Name должно совпасть с ожидаемым событием, например Hit для удара или Fire для выстрела.",
+    "file": "Animation.md",
+    "section": "Игровые маркеры и окна Montage"
+  },
+  {
+    "term": "Montage Notify Window",
+    "aliases": [
+      "окно попадания",
+      "AnimNotifyState"
+    ],
+    "definition": "Интервал анимации, в котором проверяются попадания. Его начало и конец задают границами полосы в Montage.",
+    "file": "Animation.md",
+    "section": "Игровые маркеры и окна Montage"
+  },
+  {
+    "term": "Niagara",
+    "aliases": [
+      "Burst Niagara System"
+    ],
+    "definition": "Система визуальных эффектов Unreal Engine. У Vesper D12 эффект у дула задаётся в поле Burst Niagara System отдельно для каждого режима огня.",
+    "file": "Weapons.md",
+    "section": "10. Вспышка Niagara и единый свет выстрела (Unreal-First)"
+  },
+  {
+    "term": "Payload",
+    "aliases": [
+      "Payload.Amount"
+    ],
+    "definition": "Параметры награды за подбор. Amount задаёт количество, а для патронов AmmoType указывает, какой запас пополнить.",
+    "file": "Pickups.md",
+    "section": "4. Параметры и где их менять"
+  },
+  {
+    "term": "Pickup",
+    "aliases": [
+      "пикап",
+      "пикапы",
+      "подбираемый предмет"
+    ],
+    "definition": "Предмет на карте, который можно подобрать. Сам предмет задаёт вид и радиус подбора, а эффект определяет награду.",
+    "file": "Pickups.md",
+    "section": "1. Назначение"
+  },
+  {
+    "term": "PIE",
+    "aliases": [
+      "Play In Editor"
+    ],
+    "definition": "Запуск игры в редакторе Unreal Engine. В Debug Filter можно выбрать активного персонажа и проверить, какой Blueprint используется.",
+    "file": "Health.md",
+    "section": "Настройка в Unreal Editor"
+  },
+  {
+    "term": "Projectile",
+    "aliases": [
+      "AeliteProjectileFireMode",
+      "снаряд"
+    ],
+    "definition": "Режим стрельбы, в котором оружие создаёт летящий снаряд. Для него задают класс снаряда, скорость и время жизни.",
+    "file": "Weapons.md",
+    "section": "5.1 Назначить Projectile и Hitscan"
+  },
+  {
+    "term": "Shells",
+    "aliases": [
+      "общий запас патронов",
+      "пул Shells"
+    ],
+    "definition": "Общий запас патронов двух дробовиков. Vesper D12 списывает патроны при выстреле, а DB-666 берёт их из запаса при перезарядке.",
+    "file": "Weapons.md",
+    "section": "1.1 Vesper D12 и DB-666"
+  },
+  {
+    "term": "Sound Class",
+    "aliases": [
+      "SoundClass",
+      "группа звуков"
+    ],
+    "definition": "Группа звуков с общей громкостью. Для музыки, эффектов и интерфейса в Aelite предусмотрены отдельные группы и ползунки.",
+    "file": "Audio.md",
+    "section": "Какие элементы ещё можно озвучить"
+  },
+  {
+    "term": "Sound Cue",
+    "aliases": [
+      "SoundCue",
+      "SC_ArmorFootsteps"
+    ],
+    "definition": "Граф, который управляет воспроизведением звуковых записей. Например, SC_ArmorFootsteps выбирает один из вариантов шага.",
+    "file": "Audio.md",
+    "section": "Что именно играет"
+  },
+  {
+    "term": "Sound Wave",
+    "aliases": [
+      "SoundWave"
+    ],
+    "definition": "Отдельная звуковая запись в проекте. Повторный импорт через Reimport обновит её во всех местах использования.",
+    "file": "Audio.md",
+    "section": "Одна замена или сразу все"
+  },
+  {
+    "term": "Stagger",
+    "aliases": [
+      "оглушение",
+      "UAeliteStaggerComponent"
+    ],
+    "definition": "Временное оглушение противника. Порог здоровья, предел шкалы и длительность оглушения настраиваются на компоненте Stagger.",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "1. Враги (TestKit и Training)"
+  },
+  {
+    "term": "Sway",
+    "aliases": [
+      "Weapon Sway",
+      "Sway Profile",
+      "покачивание оружия"
+    ],
+    "definition": "Смещения оружия при движении, поворотах, прыжках и выстрелах. После правок профиля заново экипируй оружие.",
+    "file": "Animation.md",
+    "section": "Слои Sway и клипы"
+  },
+  {
+    "term": "TestKit",
+    "aliases": [
+      "Test Kit"
+    ],
+    "definition": "Набор шаблонов врагов для проверки боя. Противники Training основаны на бойце ближнего боя, стрелке и тяжёлом враге из этого набора.",
+    "file": "Enemies.md",
+    "section": "Группа Training"
+  },
+  {
+    "term": "Token Pool",
+    "aliases": [
+      "TokenPool",
+      "пул токенов",
+      "токены атак"
+    ],
+    "definition": "Запас разрешений на атаку для группы врагов. Например, в BP_AeliteGameMode стрелкам доступны два токена Ranged.",
+    "file": "Enemies.md",
+    "section": "Кто расходует токены"
+  },
+  {
+    "term": "UMG Designer",
+    "aliases": [
+      "UMG",
+      "редактор виджетов"
+    ],
+    "definition": "Визуальный редактор интерфейса Unreal Engine. Здесь настраивают положение, размеры, шрифты и цвета элементов виджета.",
+    "file": "DarkMateria_UI_Guide.md",
+    "section": "2. Как менять расположение, размеры, шрифты и прозрачность"
+  },
+  {
+    "term": "Vesper D12",
+    "aliases": [
+      "Vesper",
+      "VesperD12",
+      "BP_Weapon_VesperD12"
+    ],
+    "definition": "Дробовик с двумя режимами стрельбы. Одиночный выстрел расходует один патрон, залп требует сразу девять.",
+    "file": "Weapons.md",
+    "section": "1.1 Vesper D12 и DB-666"
+  },
+  {
+    "term": "Weak Point",
+    "aliases": [
+      "Weak Points",
+      "слабая зона",
+      "уязвимая зона",
+      "WeakPoint"
+    ],
+    "definition": "Уязвимая зона врага со своими множителями урона и оглушения. У тяжёлого врага из TestKit можно отдельно разрушить турель.",
+    "file": "Enemies.md",
+    "section": "Слабые зоны и Warden"
+  },
+  {
+    "term": "Weapon Slots",
+    "aliases": [
+      "WeaponSlots",
+      "слоты оружия"
+    ],
+    "definition": "Слоты оружия с нумерацией от нуля. В тестовой раскладке индекс 0 соответствует клавише 1, а индекс 4 — клавише 5.",
+    "file": "Player.md",
+    "section": "6.1 Добавить оружие в слот"
+  }
+]

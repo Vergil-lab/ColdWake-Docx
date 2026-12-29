@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Звук · Aelite · coldwake</title>
+  <meta name="description" content="Звук. Руководства по игровым системам Aelite для геймдизайнеров.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#090e18">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <script>try{const d=document.documentElement;for(const key of ['theme','rail','view']){const value=localStorage.getItem('cw.'+key);if(value)d.dataset[key]=value}}catch{}</script>
+  <link rel="stylesheet" href="assets/style.css">
+  
+  <script src="assets/app.js" defer></script>
+</head>
+<body id="top" data-page="audio" data-title="Звук" data-public="https://vergil-lab.github.io/ColdWake-Docx/">
+  <a href="#main" class="skip">Перейти к содержанию</a>
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol><symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></symbol><symbol id="i-book-a" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="m8 13 4-7 4 7" /><path d="M9.1 11h5.7" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol><symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-corner-down-left" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" /><path d="m9 10-5 5 5 5" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-github" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol><symbol id="i-layers-3" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><path d="M2 5h20" /><path d="M6 12h12" /><path d="M9 19h6" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-notebook-tabs" viewBox="0 0 24 24"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-panel-left-close" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></symbol><symbol id="i-panel-left-open" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></symbol><symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><path d="M12 8v6" /><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21" /><path d="M5 6s3.5 2 7 2 7-2 7-2" /><circle cx="12" cy="4" r="1" fill="currentColor" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol><symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5" /><path d="M19 7h-9" /><circle cx="17" cy="17" r="3" /><circle cx="7" cy="7" r="3" /></symbol><symbol id="i-skull" viewBox="0 0 24 24"><path d="m12.5 17-.5-1-.5 1z" /><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="12" r="1" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+  <aside id="sidebar" aria-label="Навигация по документации">
+    <div class="brand-row"><a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="40" height="37">coldwake</a>
+      <button type="button" class="icon-button mobile-only" aria-label="Закрыть меню" title="Закрыть меню" data-close-nav><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav id="sections" aria-label="Разделы">
+      <div class="nav-group">
+        <a class="nav-link " href="index.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layout-grid"/></svg><span>Обзор</span></a><a class="nav-link " href="start.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-rocket"/></svg><span>Быстрый старт</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="manual.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-open"/></svg><span>Руководство</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Руководство»" title="Подразделы «Руководство»" data-toggle="nav-manual" aria-controls="nav-manual" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-manual" hidden><a class="nav-link " href="guide-01.html"><span>01  Карта проекта и первая проверка</span></a><a class="nav-link " href="guide-02.html"><span>02  Уровни, арены и волны</span></a><a class="nav-link " href="guide-03.html"><span>03  Персонаж, камера и ближний бой</span></a><a class="nav-link " href="guide-04.html"><span>04  Здоровье, награды и прогресс</span></a><a class="nav-link " href="guide-05.html"><span>05  Оружие, слоты и боезапас</span></a><a class="nav-link " href="guide-06.html"><span>06  Модели и анимация</span></a><a class="nav-link " href="guide-07.html"><span>07  Враги, атаки и боссы</span></a><a class="nav-link " href="guide-08.html"><span>08  Подбор, добыча и объекты мира</span></a><a class="nav-link " href="guide-09.html"><span>09  Интерфейс DarkMateria</span></a><a class="nav-link " href="guide-10.html"><span>10  Музыка и настройки</span></a><a class="nav-link " href="guide-11.html"><span>11  Проверка перед передачей</span></a><a class="nav-link " href="guide-12.html"><span>12  Звук в игре и интерфейсе</span></a><a class="nav-link " href="guide-13.html"><span>13  Контроллеры, анимация и проверка настроек</span></a><a class="nav-link " href="guide-14.html"><span>14  Стандарт Unreal-First: настройка без C++</span></a></div>
+    </div>
+        <a class="nav-link " href="tasks.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-zap"/></svg><span>Быстрые ответы</span></a>
+      </div>
+      <div class="nav-group"><h2>Игровые системы</h2>
+      <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
+    </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="ui.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panels-top-left"/></svg><span>Интерфейс</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Интерфейс»" title="Подразделы «Интерфейс»" data-toggle="nav-ui" aria-controls="nav-ui" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-ui" hidden><a class="nav-link " href="darkmateria.html"><span>Виджеты DarkMateria</span></a></div>
+    </div><a class="nav-link " href="audio.html" aria-current="page"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-audio-lines"/></svg><span>Звук</span></a><a class="nav-link " href="settings.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span>Настройки</span></a></div>
+      <div class="nav-group"><h2>Справочники</h2>
+        <a class="nav-link " href="cheatsheet.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-notebook-tabs"/></svg><span>Шпаргалка</span></a><a class="nav-link " href="glossary.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-a"/></svg><span>Словарь</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="details.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-settings-2"/></svg><span>Панель Details</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Панель Details»" title="Подразделы «Панель Details»" data-toggle="nav-details" aria-controls="nav-details" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-details" hidden><a class="nav-link " href="properties.html"><span>Свойства Details</span></a><a class="nav-link " href="priorities.html"><span>Приоритеты настроек</span></a></div>
+    </div>
+        <a class="nav-link " href="authoring.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-boxes"/></svg><span>Создание контента</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><button class="nav-link nav-toggle" data-toggle="nav-development" aria-controls="nav-development" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-code-xml"/></svg><span>Разработка</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-development" hidden><a class="nav-link " href="structure.html"><span>Структура проекта</span></a><a class="nav-link " href="classes.html"><span>Карта классов</span></a><a class="nav-link " href="architecture.html"><span>Архитектура</span></a><a class="nav-link " href="unreal-first.html"><span>Инструменты Unreal</span></a><a class="nav-link " href="standards.html"><span>Стандарты C++ и Blueprint</span></a><a class="nav-link " href="build.html"><span>Сборка и тестирование</span></a><a class="nav-link " href="maintenance.html"><span>Сопровождение</span></a><a class="nav-link " href="acceptance.html"><span>Ручная проверка</span></a></div>
+    </div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://github.com/Vergil-lab/ColdWake-Docx" class="repo" target="_blank" rel="noopener noreferrer" aria-label="Репозиторий на GitHub, новая вкладка"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <button type="button" class="icon-button desktop-only" aria-label="Свернуть меню" title="Свернуть меню" data-collapse><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panel-left-close"/></svg></button>
+    </div>
+  </aside><div class="scrim" data-close-nav hidden></div>
+  <div class="shell">
+    <header class="topbar"><div class="bar-content">
+    <button type="button" class="icon-button mobile-only" aria-label="Открыть меню" title="Открыть меню" data-open-nav aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand mobile-only" href="index.html"><img src="assets/mark.svg" width="32" height="30" alt="">coldwake</a>
+    <button type="button" class="icon-button open-rail" aria-label="Развернуть меню" title="Развернуть меню" data-collapse><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panel-left-open"/></svg></button>
+    <button class="search-launch" data-search aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+      <svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-search"/></svg><span>Поиск по документации</span> <kbd>Ctrl K</kbd>
+    </button>
+    <div class="top-actions">
+      <a aria-label="Закладки" class="bookmarks-link" href="saved.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"/></svg><span>Закладки</span><small id="save-count" hidden></small></a>
+      <span class="divider"></span>
+      <button type="button" class="icon-button theme" data-theme-button title="Светлая тема" aria-label="Светлая тема"><svg width="20" height="20" class="icon for-dark" aria-hidden="true"><use href="#i-sun"/></svg><svg width="20" height="20" class="icon for-light" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div></header>
+    <main id="main" tabindex="-1" class="content reading"><div class="reading-layout">
+      <header class="page-head">
+    <div class="page-tools"><nav aria-label="Хлебные крошки" class="crumbs"><a class="" href="index.html">Обзор</a><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Игровые системы</span></nav><div class="page-buttons"><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="" data-label="" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"/></svg></button><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link=""><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"/></svg></button></div></div>
+    <h1>Звук</h1>
+  </header>
+      <aside class="on-page">
+    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#121-как-найти-и-заменить-звук">12.1 Как найти и заменить звук</a><a class="toc-level-1" href="#одна-замена-или-сразу-все">Одна замена или сразу все</a><a class="toc-level-1" href="#что-именно-играет">Что именно играет</a><a class="toc-level-0" href="#122-движение-персонажа">12.2 Движение персонажа</a><a class="toc-level-1" href="#как-добавить-звук-там-где-поля-нет">Как добавить звук там, где поля нет</a><a class="toc-level-0" href="#123-кулаки-добивания-и-здоровье">12.3 Кулаки, добивания и здоровье</a><a class="toc-level-1" href="#как-точно-попасть-в-кадр">Как точно попасть в кадр</a><a class="toc-level-0" href="#124-оружие-дробь-и-подтверждение-урона">12.4 Оружие, дробь и подтверждение урона</a><a class="toc-level-1" href="#vesper-d12">Vesper D12</a><a class="toc-level-1" href="#db-666">DB-666</a><a class="toc-level-0" href="#125-враги-testkit-и-босс">12.5 Враги TestKit и босс</a><a class="toc-level-1" href="#пример-для-аниматора">Пример для аниматора</a><a class="toc-level-0" href="#126-предметы-арены-и-музыка">12.6 Предметы, арены и музыка</a><a class="toc-level-1" href="#музыка-в-training">Музыка в Training</a><a class="toc-level-0" href="#127-интерфейс-и-громкость">12.7 Интерфейс и громкость</a><a class="toc-level-1" href="#как-заменить-звук-одной-кнопки">Как заменить звук одной кнопки</a><a class="toc-level-1" href="#какие-элементы-ещё-можно-озвучить">Какие элементы ещё можно озвучить</a><a class="toc-level-1" href="#если-звук-пропал-или-повторяется">Если звук пропал или повторяется</a><a class="toc-level-0" href="#музыка-и-шаги-в-training">Музыка и шаги в Training</a><a class="toc-level-0" href="#замена-звука">Замена звука</a><a class="toc-level-0" href="#диагностика">Диагностика</a></nav></details>
+    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#121-как-найти-и-заменить-звук">12.1 Как найти и заменить звук</a><a class="toc-level-1" href="#одна-замена-или-сразу-все">Одна замена или сразу все</a><a class="toc-level-1" href="#что-именно-играет">Что именно играет</a><a class="toc-level-0" href="#122-движение-персонажа">12.2 Движение персонажа</a><a class="toc-level-1" href="#как-добавить-звук-там-где-поля-нет">Как добавить звук там, где поля нет</a><a class="toc-level-0" href="#123-кулаки-добивания-и-здоровье">12.3 Кулаки, добивания и здоровье</a><a class="toc-level-1" href="#как-точно-попасть-в-кадр">Как точно попасть в кадр</a><a class="toc-level-0" href="#124-оружие-дробь-и-подтверждение-урона">12.4 Оружие, дробь и подтверждение урона</a><a class="toc-level-1" href="#vesper-d12">Vesper D12</a><a class="toc-level-1" href="#db-666">DB-666</a><a class="toc-level-0" href="#125-враги-testkit-и-босс">12.5 Враги TestKit и босс</a><a class="toc-level-1" href="#пример-для-аниматора">Пример для аниматора</a><a class="toc-level-0" href="#126-предметы-арены-и-музыка">12.6 Предметы, арены и музыка</a><a class="toc-level-1" href="#музыка-в-training">Музыка в Training</a><a class="toc-level-0" href="#127-интерфейс-и-громкость">12.7 Интерфейс и громкость</a><a class="toc-level-1" href="#как-заменить-звук-одной-кнопки">Как заменить звук одной кнопки</a><a class="toc-level-1" href="#какие-элементы-ещё-можно-озвучить">Какие элементы ещё можно озвучить</a><a class="toc-level-1" href="#если-звук-пропал-или-повторяется">Если звук пропал или повторяется</a><a class="toc-level-0" href="#музыка-и-шаги-в-training">Музыка и шаги в Training</a><a class="toc-level-0" href="#замена-звука">Замена звука</a><a class="toc-level-0" href="#диагностика">Диагностика</a></div>
+      <a class="jump-up" href="#top"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg>К началу</a>
+    </nav></aside>
+      <article class="article"><a class="guide-link" href="guide-12.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-open"/></svg><span>Глава 12 · Звук в игре и интерфейсе</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+<p>Нумерация совпадает с главой 12 <a href="guide-12.html">руководства дизайнера</a>. Для синхронизации с оружием см. <a href="animation.html">Анимация</a>.</p>
+<h2 id="121-как-найти-и-заменить-звук">12.1 Как найти и заменить звук<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="121-как-найти-и-заменить-звук"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="121-как-найти-и-заменить-звук" data-label="12.1 Как найти и заменить звук" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  <a class="term" href="glossary.html#sound-wave" data-note="Отдельная звуковая запись в проекте. Повторный импорт через Reimport обновит её во всех местах использования." data-term="Sound Wave" data-detail="audio.html#одна-замена-или-сразу-все" aria-haspopup="dialog">Sound Wave</a>, Sound Cue, Play Sound, Sound Class, Reimport</p>
+<p>Все пути в главе начинаются с /Game/Aelite. В Content Browser это Content → Aelite. Начни с действия в левой колонке. В следующих разделах указаны готовые поля и текущие назначения. Если отдельного поля нет, указан способ подключения к событию <a class="term" href="glossary.html#blueprint" data-note="Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint." data-term="Blueprint" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">Blueprint</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 1 · Если нужно изменить звук, Куда перейти"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Если нужно изменить звук</th>
+<th scope="col" role="columnheader">Куда перейти</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Если нужно изменить звук" role="cell"><a class="term" href="glossary.html#dash" data-note="Рывок персонажа, на который тратится заряд. Восстановление зарядов идёт по таймеру даже после прерывания рывка крюком." data-term="Dash" data-detail="player.html#дэш-после-r31" aria-haspopup="dialog">Дэш</a>, прыжок, шаги, крюк, уступ</td>
+<td data-label="Куда перейти" role="cell">§12.2. BP_AeliteCharacter и FootstepComponent</td>
+</tr>
+<tr role="row">
+<td data-label="Если нужно изменить звук" role="cell">Кулаки, <a class="term" href="glossary.html#glory-kill" data-note="Добивание врага. Если анимация использует маркер Hit, игра наносит урон только в момент его получения." data-term="Glory Kill" data-detail="animation.html#момент-урона-при-добивании" aria-haspopup="dialog">добивание</a>, броня, смерть</td>
+<td data-label="Куда перейти" role="cell">§12.3. Компоненты героя и клипы Arden</td>
+</tr>
+<tr role="row">
+<td data-label="Если нужно изменить звук" role="cell"><a class="term" href="glossary.html#vesper-d12" data-note="Дробовик с двумя режимами стрельбы. Одиночный выстрел расходует один патрон, залп требует сразу девять." data-term="Vesper D12" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">Vesper</a>, DB-666, дробь, хитмаркер</td>
+<td data-label="Куда перейти" role="cell">§12.4. Анимации, профили, снаряды и режимы огня</td>
+</tr>
+<tr role="row">
+<td data-label="Если нужно изменить звук" role="cell">Замах, выстрел врага, босс</td>
+<td data-label="Куда перейти" role="cell">§12.5. Компоненты атаки и реакции противника</td>
+</tr>
+<tr role="row">
+<td data-label="Если нужно изменить звук" role="cell"><a class="term" href="glossary.html#pickup" data-note="Предмет на карте, который можно подобрать. Сам предмет задаёт вид и радиус подбора, а эффект определяет награду." data-term="Pickup" data-detail="pickups.html#1-назначение" aria-haspopup="dialog">Пикапы</a>, бочки, арены, музыка</td>
+<td data-label="Куда перейти" role="cell">§12.6. Объекты мира и <a class="term" href="glossary.html#encounter-director" data-note="Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора." data-term="Encounter Director" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">директор столкновения</a></td>
+</tr>
+<tr role="row">
+<td data-label="Если нужно изменить звук" role="cell">Меню, кнопки, громкость</td>
+<td data-label="Куда перейти" role="cell">§12.7. <a class="term" href="glossary.html#umg-designer" data-note="Визуальный редактор интерфейса Unreal Engine. Здесь настраивают положение, размеры, шрифты и цвета элементов виджета." data-term="UMG Designer" data-detail="darkmateria.html#2-как-менять-расположение-размеры-шрифты-и-прозрачность" aria-haspopup="dialog">UMG Designer</a>, HUD и DA_SettingsConfig</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="одна-замена-или-сразу-все">Одна замена или сразу все<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="одна-замена-или-сразу-все"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="одна-замена-или-сразу-все" data-label="Одна замена или сразу все" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>Щёлкни правой кнопкой по звуку и открой Reference Viewer. Если запись нужна только одному объекту, импортируй её под новым именем и замени ссылку только у этого объекта. Reimport изменит звук у всех, кто его использует.</li>
+<li>Для нового эффекта подготовь WAV PCM 16 бит, 48 кГц, без щелчков на краях. Для источника в мире выбери моно. Сохрани исходник в ArtSource/Audio или в каталоге исходников оружия. В Content Browser открой папку нужной механики, нажми Import и выбери WAV.</li>
+<li>Открой Sound Wave. Для одиночного эффекта отключи Looping. Назначь <a class="term" href="glossary.html#sound-class" data-note="Группа звуков с общей громкостью. Для музыки, эффектов и интерфейса в Aelite предусмотрены отдельные группы и ползунки." data-term="Sound Class" data-detail="audio.html#какие-элементы-ещё-можно-озвучить" aria-haspopup="dialog">Sound Class</a> по §12.7. Прослушай, сохрани и перетащи ассет в нужное поле. В Blueprint нажми Compile и Save.</li>
+</ol>
+<h3 id="что-именно-играет">Что именно играет<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="что-именно-играет"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="что-именно-играет" data-label="Что именно играет" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Sound Wave хранит запись. <a class="term" href="glossary.html#sound-cue" data-note="Граф, который управляет воспроизведением звуковых записей. Например, SC_ArmorFootsteps выбирает один из вариантов шага." data-term="Sound Cue" data-detail="audio.html#что-именно-играет" aria-haspopup="dialog">Sound Cue</a> соединяет записи и управляет вариациями. У ассетов с префиксом SC_ проверь тип в подсказке. SC_Effects регулирует группу, SC_ArmorFootsteps выбирает шаг, SC_PelletImpact ограничивает одновременные попадания.</p>
+<p>Чтобы сделать три варианта, создай Sound Cue в папке звуков механики. Перетащи в граф три записи. Подключи их к разным входам Random, затем соедини Random с выходом через Modulator. Включи Randomize Without Replacement. Для проверки несколько раз нажми Play Cue.</p>
+<p>Для звука в мире выбери Play Sound at Location и задай Attenuation с подходящим радиусом. Для локального сигнала выбери Play Sound 2D. Если звук должен следовать за источником, используй Spawn Sound Attached. Для петли сохрани Audio Component и вызови Fade Out при завершении и отмене.</p>
+<h2 id="122-движение-персонажа">12.2 Движение персонажа<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="122-движение-персонажа"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="122-движение-персонажа" data-label="12.2 Движение персонажа" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  Dash Sound, Double Jump Sound, Footstep Cue, <a class="term" href="glossary.html#meathook" data-note="Крюк для притяжения игрока к видимой цели. Доступность крюка зависит от экипированного оружия." data-term="MeatHook" data-detail="player.html#meathook-и-mantle-после-r33" aria-haspopup="dialog">MeatHook</a>, Mantle</p>
+<p>Открой Player/BP_AeliteCharacter → Components → FootstepComponent. Для рывка и прыжка разверни Aelite → Movement Audio. Пустое поле отключает соответствующий эффект. Меняй звук здесь один раз для всех видов оружия и кулаков.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Действие, Где менять и когда слышно"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Действие</th>
+<th scope="col" role="columnheader">Где менять и когда слышно</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Действие" role="cell">Дэш</td>
+<td data-label="Где менять и когда слышно" role="cell">Dash Sound → Audio/Player/Movement/S_Dash. Звук запускается после успешного рывка. Нажатие при пустых зарядах должно быть тихим.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие" role="cell">Второй прыжок</td>
+<td data-label="Где менять и когда слышно" role="cell">Double Jump Sound → Audio/Player/Movement/S_DoubleJump. Срабатывает при успешном втором прыжке. Обычный прыжок, удержание и приземление его не повторяют.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие" role="cell">Звук шага</td>
+<td data-label="Где менять и когда слышно" role="cell">Aelite → Footsteps → Footstep Cue → Audio/Player/Footsteps/SC_ArmorFootsteps. В узлах Wave Player замени S_ArmorStep_01…05. Оставь Randomize Without Replacement. Тон и разброс громкости меняй в Modulator.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие" role="cell">Громкость шагов</td>
+<td data-label="Где менять и когда слышно" role="cell">Volume на компоненте задаёт общий множитель шагов, сейчас 0,62. Sounds и Pitch Variation работают только при пустом Footstep Cue. Для полной тишины шагов установи Volume в 0.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие" role="cell">Момент опоры</td>
+<td data-label="Где менять и когда слышно" role="cell">Для оружия открой <a class="term" href="glossary.html#animation-set" data-note="Профиль вида от первого лица для конкретного оружия. В нём собраны модели, класс анимации, настройки темпа, звуков и эффектов." data-term="Animation Set" data-detail="animation.html#настройка-в-unreal-editor" aria-haspopup="dialog">Animation Set</a> → Timing → Step Contact Phase. Раздели время касания на длину цикла. Вторая нога звучит через половину цикла. При отрицательной фазе действует First Contact Phase компонента. См. §3.7.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие" role="cell">С кулаками</td>
+<td data-label="Где менять и когда слышно" role="cell">Без клипа ходьбы работает Step Distance, сейчас 278 см. В воздухе, на крюке, при рывке и подъёме шаги подавляются. Сначала проверь синхронизацию, затем меняй Minimum Interval.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="как-добавить-звук-там-где-поля-нет">Как добавить звук там, где поля нет<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-добавить-звук-там-где-поля-нет"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-добавить-звук-там-где-поля-нет" data-label="Как добавить звук там, где поля нет" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>В Event Graph персонажа добавь Event BeginPlay → Bind Event to… и выбери событие. От красного пина Event создай Custom Event, затем подключи Play Sound 2D. Если BeginPlay уже используется, сохрани существующие связи. Не добавляй второй Play Sound поверх настроенного поля.</p>
+<p>Обычный прыжок можно озвучить через On <a class="term" href="glossary.html#sway" data-note="Смещения оружия при движении, поворотах, прыжках и выстрелах. После правок профиля заново экипируй оружие." data-term="Sway" data-detail="animation.html#слои-sway-и-клипы" aria-haspopup="dialog">Sway</a> Jumped с проверкой Jump Current Count = 1. Для касания земли используй Event On Landed. Для сигнала восстановления дэша в On Dash Charges Changed сравни новое число с предыдущим и пропусти начальную установку.</p>
+<p>Для <a class="term" href="glossary.html#db-666" data-note="Двустволка с автоматической перезарядкой из общего запаса Shells. При двух заряженных стволах выпускает 20 дробин, при одном — 10." data-term="DB-666" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">DB-666</a> слушай On Meat Hook State Changed. При Active = true начни звук тяги, при выключении останови его, даже если цели уже нет. Не запускай петлю на каждом BP_HookAnchor.</p>
+<p>Для уступа используй On <a class="term" href="glossary.html#mantle" data-note="Подъём на уступ. Персонаж сначала проверяет место для тела, затем отдельно ищет опору для каждой руки." data-term="Mantle" data-detail="player.html#meathook-и-mantle-после-r33" aria-haspopup="dialog">Mantle</a> Started и On Mantle Finished. Звук успешного выхода проигрывай при Completed. ABP_Mantle перематывает FP_BoxMantle через Sequence Evaluator, поэтому уведомление на перемотанном участке может быть пропущено.</p>
+<h2 id="123-кулаки-добивания-и-здоровье">12.3 Кулаки, добивания и здоровье<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="123-кулаки-добивания-и-здоровье"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="123-кулаки-добивания-и-здоровье" data-label="12.3 Кулаки, добивания и здоровье" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  Melee Swing Sound, Melee Hit Sound, Finisher Sound, On Damage Resolved</p>
+<p>В Player/BP_AeliteCharacter выбери компонент в списке Components. Для движения рук открой Player/Arden/Boxer. У кулаков и добиваний доступны поля звука, в основной версии персонажа они пока пустые.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Событие, Настройка и ограничения"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Событие</th>
+<th scope="col" role="columnheader">Настройка и ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Событие" role="cell">Удар кулаком</td>
+<td data-label="Настройка и ограничения" role="cell">MeleeComponent → Aelite → Melee → Impact → Melee Swing Sound звучит в начале удара. Melee Hit Sound играет в точке контакта, в том числе со стеной. Для реакции на потерю HP используй результат урона.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие" role="cell">Начало добивания</td>
+<td data-label="Настройка и ограничения" role="cell">FinisherComponent → Finisher Sound задаёт общий звук. В Animations → Glory Kill Animations разверни нужную запись. Её Sound имеет приоритет. Если очистить только это поле, вернётся общий звук.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие" role="cell">Удар внутри клипа</td>
+<td data-label="Настройка и ограничения" role="cell">В FP_GloryKill_DoubleCrush или FP_GloryKill_UppercutSmash поставь Play Sound на нужный кадр. Не перемещай игровой маркер Hit ради звука. Завершение добивания может означать отмену.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие" role="cell">Потеря брони или HP</td>
+<td data-label="Настройка и ограничения" role="cell">HealthComponent → On Damage Resolved → Break на выходе Context. Absorbed Armor больше нуля означает поглощение бронёй, Actual Health Damage больше нуля означает потерю здоровья. При одновременном уроне заранее выбери приоритет.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие" role="cell">Смерть, лечение, ярость</td>
+<td data-label="Настройка и ограничения" role="cell">На смертельном ударе проверь Killed и оставь один звук через On Death. Для лечения сравни старое и новое HP через On Health Changed. Сохрани Get Rage Fraction у ProgressionComponent. Сравни с новым значением в On Progression Changed. Не повторяй сигнал каждый кадр.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="как-точно-попасть-в-кадр">Как точно попасть в кадр<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-точно-попасть-в-кадр"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-точно-попасть-в-кадр" data-label="Как точно попасть в кадр" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>В <a class="term" href="glossary.html#animbp" data-note="Blueprint, который управляет позами и переходами между анимациями. У дробовиков движение задаётся в WeaponMotion, а действия оружия — в WeaponActions." data-term="AnimBP" data-detail="animation.html#дробовики-в-animbp" aria-haspopup="dialog">Anim Blueprint</a> найди нужное состояние и открой из него Anim Sequence либо соответствующий Montage. Для кулаков начни с ABP_Boxer и клипов FP_BoxPunchL или FP_BoxPunchR.</li>
+<li>Поставь курсор на нужный кадр. На дорожке Notifies нажми правой кнопкой → Add Notify → Play Sound. Выбери маркер. В <a class="term" href="glossary.html#details" data-note="Панель свойств выделенного объекта. На карте здесь можно переопределить параметры одного экземпляра, оставив остальные без изменений." data-term="Details" data-detail="details.html" aria-haspopup="dialog">Details</a> укажи Sound, Volume Multiplier и Pitch Multiplier. Для привязки к движущейся кости включи Follow и выбери сокет.</li>
+<li>Прослушай клип, затем проверь атаку с переходом между состояниями. Если слышны два удара, проверь поле компонента и уведомления на Sequence и <a class="term" href="glossary.html#anim-montage" data-note="Анимация действия с разметкой событий. Для её запуска нужны совместимый скелет и подключённый слот в AnimGraph." data-term="Anim Montage" data-detail="animation.html#игровые-маркеры-и-окна-montage" aria-haspopup="dialog">Montage</a>. Удаляй только дублирующий звуковой маркер.</li>
+</ol>
+<h2 id="124-оружие-дробь-и-подтверждение-урона">12.4 Оружие, дробь и подтверждение урона<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="124-оружие-дробь-и-подтверждение-урона"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="124-оружие-дробь-и-подтверждение-урона" data-label="12.4 Оружие, дробь и подтверждение урона" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  Vesper D12, DB-666, VD12_Audio, FPShot, Impact Sound, Shot Sound</p>
+<p>В Weapons открой VesperD12/BP_Weapon_VesperD12 или Shotgun/BP_Weapon_Shotgun. Найди активный клип в состоянии AnimGraph. Для замены только звука сохрани автомат состояний, игровые маркеры и время выстрела.</p>
+<h3 id="vesper-d12">Vesper D12<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="vesper-d12"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="vesper-d12" data-label="Vesper D12" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Открой Weapons/VesperD12 → FirstPerson → ABP_VesperD12. Клипы лежат в FirstPerson/Animations, записи в Audio. На дорожке VD12_Audio выбери уведомление Play Sound → Details → Sound.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 4 · Что слышно, Где менять"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Что слышно</th>
+<th scope="col" role="columnheader">Где менять</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Что слышно" role="cell">Одиночный выстрел</td>
+<td data-label="Где менять" role="cell">A_VD_Fire_Upper и A_VD_Fire_Lower → S_VD12_Pulse. Для одинакового тембра замени обе ссылки. Если меняешь только верхний ствол, сравни два выстрела подряд.</td>
+</tr>
+<tr role="row">
+<td data-label="Что слышно" role="cell">Залп и пустой спуск</td>
+<td data-label="Где менять" role="cell">A_VD_Fire_Pair → S_VD12_Salvo. A_VD_DryFire → S_VD12_Reload. Несмотря на имя записи, это пустой спуск. Vesper расходует <a class="term" href="glossary.html#shells" data-note="Общий запас патронов двух дробовиков. Vesper D12 списывает патроны при выстреле, а DB-666 берёт их из запаса при перезарядке." data-term="Shells" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">Shells</a> напрямую.</td>
+</tr>
+<tr role="row">
+<td data-label="Что слышно" role="cell">Низкий удар залпа</td>
+<td data-label="Где менять" role="cell">FX → BP_Burst_VesperD12_Primary или BP_Burst_VesperD12_Salvo → <a class="term" href="glossary.html#class-defaults" data-note="Значения по умолчанию для всего класса Blueprint. Если правка не видна на карте, проверь, нет ли своего значения у выбранного экземпляра." data-term="Class Defaults" data-detail="details.html" aria-haspopup="dialog">Class Defaults</a> → Burst → Audio. Kick Sound = S_VD12_Thump. Kick Volume и Kick Pitch меняют только этот слой.</td>
+</tr>
+<tr role="row">
+<td data-label="Что слышно" role="cell">Попадание</td>
+<td data-label="Где менять" role="cell">Projectiles → BP_Projectile_VesperD12_Primary или вариант Salvo. Impact Sound пуст. S_VD12_Hit есть в библиотеке. Его назначение добавит контакт со средой, включая стены.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="db-666">DB-666<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="db-666"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="db-666" data-label="DB-666" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Открой Weapons/Shotgun → FirstPerson → ABP_FirstPerson. В Animations меняй время FP-уведомления. Звук меняй в DA_FP_Bastion → FX → Sounds по имени без FP. Один ключ меняет все клипы, которые его используют.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 5 · Клип или ключ, Назначение"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Клип или ключ</th>
+<th scope="col" role="columnheader">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Клип или ключ" role="cell">FP_FireL и FP_FireR</td>
+<td data-label="Назначение" role="cell">FPShot → Shot → S_Shotgun_Fire. Сохрани маркер, он также запускает визуальный эффект.</td>
+</tr>
+<tr role="row">
+<td data-label="Клип или ключ" role="cell">FP_Reload и FP_ReloadOne</td>
+<td data-label="Назначение" role="cell">Eject и Pump → S_Shotgun_Pump. Shell и Equip → S_Shotgun_Insert. Empty, Inspect и Latch → S_Shotgun_Dry. Для FPRelease ключ Release пока пуст.</td>
+</tr>
+<tr role="row">
+<td data-label="Клип или ключ" role="cell">BP_ShotgunPellet</td>
+<td data-label="Назначение" role="cell">Impact → Impact Sound = S_Shotgun_Impact. Громкость и тон задают Impact Sound Volume и Impact Pitch Range. Impact Sound Concurrency → SC_PelletImpact ограничивает число голосов.</td>
+</tr>
+</tbody>
+</table></div>
+<p>В режиме огня (BP_FM_VesperD12_Primary, BP_FM_VesperD12_Salvo или FM_Shotgun_Primary) поле <a class="term" href="glossary.html#fire-mode" data-note="Режим стрельбы, который задаёт урон, расход патронов и разброс. Основной и дополнительный режимы одного оружия делят боезапас и паузу между выстрелами." data-term="Fire Mode" data-detail="weapons.html#51-назначить-projectile-и-hitscan" aria-haspopup="dialog">Fire Mode</a> → Presentation → Shot Sound подавляет звук ключа FPShot. Самостоятельный Play Sound у Vesper продолжит звучать. Не наслаивай второй выстрел. При анимированном виде начни с клипа, поля Fire Sound и Dry Sound в BP оружия предназначены для варианта без него.</p>
+<p>У хитмаркера нет поля звука. Для сигнала используй On Impact оружия → Damaged. Столкновение без урона не засчитывай. При нескольких дробинах ограничь повторы через Sound Concurrency. Событие On Weapon Changed подходит для смены оружия, On Ammo Changed — для перехода к пустому запасу.</p>
+<h2 id="125-враги-testkit-и-босс">12.5 Враги TestKit и босс<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="125-враги-testkit-и-босс"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="125-враги-testkit-и-босс" data-label="12.5 Враги TestKit и босс" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  Windup Sound, On Executed, <a class="term" href="glossary.html#stagger" data-note="Временное оглушение противника. Порог здоровья, предел шкалы и длительность оглушения настраиваются на компоненте Stagger." data-term="Stagger" data-detail="cheatsheet.html#1-враги-testkit-и-training" aria-haspopup="dialog">Stagger</a> Sound, Break Sound, Detach Sound</p>
+<p>Для карты Training открой Development/Enemies/TestKit/Training. Выбери BP_Training_ с нужным окончанием Melee, Ranged, Heavy, Lance, Fan или Regent. Если звук нужен только боссу, меняй компонент у BP_Training_Regent. Перед правкой родителя проверь дочерние переопределения.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 6 · Действие врага, Где искать звук или событие"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Действие врага</th>
+<th scope="col" role="columnheader">Где искать звук или событие</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Предупреждение об атаке</td>
+<td data-label="Где искать звук или событие" role="cell">Выбери MeleeAttack или RangedTurret. У Heavy и Regent проверь также PrimaryMeleeAttack и StompAttack. В Attack → Presentation → Windup Sound укажи короткую запись. Она начинается в момент замаха. В этих вариантах поле пока пустое.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Выстрел, взмах, топот</td>
+<td data-label="Где искать звук или событие" role="cell">Выбери нужную атаку → Details → Events → On Executed. В графе вызови Play Sound at Location с Get Actor Location врага. Событие подтверждает выполнение атаки. Для реакции на фактическую рану см. §12.3.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Контакт снаряда</td>
+<td data-label="Где искать звук или событие" role="cell">Enemies/Shared/BP_EnemyBolt → Bolt → Effects → Impact Sound. Контакт со стеной также вызывает эффект. Для уникального снаряда создай дочерний BP и выбери его как <a class="term" href="glossary.html#projectile" data-note="Режим стрельбы, в котором оружие создаёт летящий снаряд. Для него задают класс снаряда, скорость и время жизни." data-term="Projectile" data-detail="weapons.html#51-назначить-projectile-и-hitscan" aria-haspopup="dialog">Projectile</a> Class нужной атаки.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Оглушение</td>
+<td data-label="Где искать звук или событие" role="cell">StaggerComponent → Stagger → Presentation → Stagger Sound. Все шесть вариантов используют Enemies/Shared/Audio/S_EnemyCharge. Для одного врага меняй ссылку в компоненте.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Разрушение турели</td>
+<td data-label="Где искать звук или событие" role="cell">У Heavy и Regent открой WeakPointComponent → Zones → Turret → Break Sound. Поле активно для Destructible. Сейчас играет тот же S_EnemyCharge. Общий Reimport изменит ещё и оглушение.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Отрыв части тела</td>
+<td data-label="Где искать звук или событие" role="cell">На компоненте расчленения раскрой Dismemberment → Rules → нужное правило → Detach Sound. Проверь, не совпадает ли этот момент с уже озвученным Break Sound.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Ранение и смерть</td>
+<td data-label="Где искать звук или событие" role="cell">Подпишись на On Health Changed с Damage Applied больше нуля. Для смерти доступно Event On Enemy Death. Если актор сразу исчезает, звук в точке смерти сможет доиграть без привязки к мешу.</td>
+</tr>
+<tr role="row">
+<td data-label="Действие врага" role="cell">Вторая фаза</td>
+<td data-label="Где искать звук или событие" role="cell">У врага с включённой второй фазой подпишись на On Enraged. Ограничивай сигнал самим переходом. Музыка арены отдельно зависит от волны.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="пример-для-аниматора">Пример для аниматора<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="пример-для-аниматора"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="пример-для-аниматора" data-label="Пример для аниматора" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Открой Development/Enemies/TestKit/A_TestEnemy_Walk и найди кадр контакта стопы с полом. Добавь Play Sound по §12.3. Клип общий, поэтому новый шаг услышат все его пользователи. Для отдельного тембра сделай копию клипа и назначь её в нужном варианте.</p>
+<p>Для атаки с Montage поставь звук на собственную дорожку. Оставь маркер Hit и окно нанесения урона на своих местах. Не дублируй один и тот же взмах через On Executed и Notify.</p>
+<h2 id="126-предметы-арены-и-музыка">12.6 Предметы, арены и музыка<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="126-предметы-арены-и-музыка"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="126-предметы-арены-и-музыка" data-label="12.6 Предметы, арены и музыка" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  Pickup Sound, On Picked Up, Explosion Params, On Encounter Completed, TR_LevelMusic</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 7 · Объект, Где менять или как подключить"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Объект</th>
+<th scope="col" role="columnheader">Где менять или как подключить</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Объект" role="cell">Предмет на уровне</td>
+<td data-label="Где менять или как подключить" role="cell">Pickups/Supplies → BP_Supply_Health, BP_Supply_Armor или BP_Supply_Shell → Class Defaults → Pickup → Audio → Pickup Sound. Срабатывает при успешном получении ресурса. Полный запас не должен давать ложный сигнал. У Supplies и Drops поля звука пока пусты.</td>
+</tr>
+<tr role="row">
+<td data-label="Объект" role="cell">Лут из врага</td>
+<td data-label="Где менять или как подключить" role="cell">Pickups/Drops → BP_Loot_Health, BP_Loot_Armor или BP_Loot_Shell. Укажи Pickup Sound отдельно от предмета на уровне. Для удара о пол выбери Flight → On Projectile Bounce и пропусти повторы через Do Once. Подбор и приземление происходят в разное время.</td>
+</tr>
+<tr role="row">
+<td data-label="Объект" role="cell">Подбор оружия</td>
+<td data-label="Где менять или как подключить" role="cell">Weapons/VesperD12/BP_WeaponPickup_VesperD12 и Weapons/Shotgun/BP_WeaponPickup_DB666 имеют событие On Picked Up. Вызови Play Sound at Location до удаления предмета или Play Sound 2D для получателя. Проверь, что экипировка не дублирует этот звук.</td>
+</tr>
+<tr role="row">
+<td data-label="Объект" role="cell">Бочка и запал</td>
+<td data-label="Где менять или как подключить" role="cell">World/Props/ExplosiveBarrel/BP_ExplosiveBarrel → Barrel → Explosion → Explosion Params → Impact Sound. Сейчас это S_Shotgun_Impact. Для запала доступно On Fuse Started BP. Для взрыва не добавляй дубль через On Detonated BP.</td>
+</tr>
+<tr role="row">
+<td data-label="Объект" role="cell">Опасная зона</td>
+<td data-label="Где менять или как подключить" role="cell">Для постоянного гула помести Ambient Sound у источника и настрой Attenuation. В Development/Tests/Health/BP_DamageZone проверь саму зону. Повторный урон озвучивается у жертвы через On Damage Resolved.</td>
+</tr>
+<tr role="row">
+<td data-label="Объект" role="cell">Бой и ворота</td>
+<td data-label="Где менять или как подключить" role="cell">У директора выбери Events → On Encounter Started или On Encounter Completed. Для ворот BP_EncounterGate используй позицию самих ворот. Для волн есть On Wave Changed и On Wave Completed. On Enemy Spawned приходит для каждого моба. Сигнал выхода ставь до перехода карты в BP_EncounterExit.</td>
+</tr>
+<tr role="row">
+<td data-label="Объект" role="cell">Тотемы и награды</td>
+<td data-label="Где менять или как подключить" role="cell">У Encounters/BP_SkirmishTotem используй события его директора. У Progression/BP_UpgradeTotem учитывай реальное изменение улучшения. On Progression Changed также срабатывает на ярость и валюту. Сравни значение до и после. Для ошибки нужен результат операции.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="музыка-в-training">Музыка в Training<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="музыка-в-training"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="музыка-в-training" data-label="Музыка в Training" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>В World Outliner выбери Training → Audio → TR_LevelMusic. Меняй Track и Volume у нужного состояния. Exploration → S_LagrangeDrift, Combat → S_RelayPursuit, Intense → S_CoreBreach. Для новой карты используй один Audio/Music/Training/BP_LevelMusic_Training и размести директоров до старта.</p>
+<p>Intense From Wave = 0 включает тяжёлую тему на последней волне многоэтапного боя. Одна волна остаётся в Combat. Между волнами музыка продолжается. При нескольких боях приоритет у Intense. После завершения последнего боя возвращается фон. Переходы и громкость приведены в §10.1.</p>
+<p>Для петли окружения или сирены предусмотри остановку при On Encounter Completed, On Encounter Reset и On Encounter Failed. Музыку не запускай повторно через эти события.</p>
+<h2 id="127-интерфейс-и-громкость">12.7 Интерфейс и громкость<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="127-интерфейс-и-громкость"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="127-интерфейс-и-громкость" data-label="12.7 Интерфейс и громкость" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><strong>Ctrl+F</strong>  SC_UI, UMG, Hovered Sound, Pressed Sound, Menu Open Sound, DA_SettingsConfig</p>
+<p>Открой UI/HUD/BP_AeliteHUD → Class Defaults → Aelite → UI → Audio. Menu Open Sound и Menu Close Sound управляют появлением и закрытием Tab и главного меню. Записи S_UI_Open и S_UI_Close лежат в Audio/UI. Переключение вкладок внутри открытого меню не должно повторять звук входа.</p>
+<h3 id="как-заменить-звук-одной-кнопки">Как заменить звук одной кнопки<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-заменить-звук-одной-кнопки"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-заменить-звук-одной-кнопки" data-label="Как заменить звук одной кнопки" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>Открой UI/Menus/WBP_MainMenu, WBP_DarkMateriaMenu или UI/HUD/WBP_DeathScreen. Для настроек выбери UI/Menus/Settings/WBP_SettingsHost, нужную панель или WBP_KeyBindRow.</li>
+<li>В Designer выдели сам Button в Hierarchy. Раскрой Details → Style → Sound. Hovered Sound отвечает за наведение мышью, Pressed Sound за нажатие. Измени поле, нажми Compile и Save. Смена фокуса с геймпада сама по себе не является наведением мыши.</li>
+<li>По умолчанию используются S_UI_Hover и S_UI_Press. У ContinueButton главного меню и BackButton меню Tab нажатие оставлено пустым, поскольку их действие озвучивает закрытие панели. Для отключения отдельного сигнала очисти только его поле.</li>
+</ol>
+<h3 id="какие-элементы-ещё-можно-озвучить">Какие элементы ещё можно озвучить<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="какие-элементы-ещё-можно-озвучить"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="какие-элементы-ещё-можно-озвучить" data-label="Какие элементы ещё можно озвучить" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Для ползунка выбери On Mouse Capture End или On Controller Capture End. Избегай запуска при каждом изменении значения. Для сигнала успешного сохранения дождись результата Apply. Pressed Sound означает только нажатие. Колесо оружия можно подключить к On Weapon Wheel Changed персонажа. Для открытия журнала и карты отдельного поля нет, их кнопки уже используют Style.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 8 · Ползунок, Назначение в UI/Menus/Settings/DA_SettingsConfig"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Ползунок</th>
+<th scope="col" role="columnheader">Назначение в UI/Menus/Settings/DA_SettingsConfig</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Ползунок" role="cell">Music</td>
+<td data-label="Назначение в UI/Menus/Settings/DA_SettingsConfig" role="cell">Music Sound Class → SC_Music. Используется для трёх петель Training.</td>
+</tr>
+<tr role="row">
+<td data-label="Ползунок" role="cell">SFX</td>
+<td data-label="Назначение в UI/Menus/Settings/DA_SettingsConfig" role="cell">SFX Sound Class → SC_Effects. Назначен шагам, дэшу и второму прыжку. У старых записей оружия и S_EnemyCharge класс явно не задан. Проверяй Sound Class каждой добавляемой записи и Cue.</td>
+</tr>
+<tr role="row">
+<td data-label="Ползунок" role="cell">UI</td>
+<td data-label="Назначение в UI/Menus/Settings/DA_SettingsConfig" role="cell">UI Sound Class → SC_UI. Отдельно регулирует четыре сигнала меню. Для нового звука паузы назначь этот класс и проверь Is UI Sound.</td>
+</tr>
+<tr role="row">
+<td data-label="Ползунок" role="cell">Master и Voice</td>
+<td data-label="Назначение в UI/Menus/Settings/DA_SettingsConfig" role="cell">Общая громкость действует через аудиоустройство. Для Voice отдельный класс пока не назначен. Master Sound Mix → SMix_Aelite.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="если-звук-пропал-или-повторяется">Если звук пропал или повторяется<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="если-звук-пропал-или-повторяется"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="если-звук-пропал-или-повторяется" data-label="Если звук пропал или повторяется" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Прослушай запись в Content Browser. Проверь активный BP, переопределения, Looping, Sound Class и значение ползунка после Apply. Для повторов сравни Notify, поле компонента и обработчик события. Отключай по одному источнику в копии. Для треска прослушай WAV отдельно и проверь резкие выбросы внутри записи.</p>
+<h2 id="музыка-и-шаги-в-training">Музыка и шаги в Training<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="музыка-и-шаги-в-training"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="музыка-и-шаги-в-training" data-label="Музыка и шаги в Training" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>На карте <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">L_Slice01_Training</code> выбери в World Outliner <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Training/Audio/TR_LevelMusic</code>. В Details у каждого состояния есть <code>Track</code> и <code>Volume</code>. Для новой карты перетащи один <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Audio/Music/Training/BP_LevelMusic_Training</code> и размести директоров до старта игры.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 9 · Что происходит, Состояние и трек, Длина петли, Volume"><table data-cols="4" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Что происходит</th>
+<th scope="col" role="columnheader">Состояние и трек</th>
+<th scope="col" role="columnheader">Длина петли</th>
+<th scope="col" role="columnheader">Volume</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Что происходит" role="cell">Игрок исследует уровень</td>
+<td data-label="Состояние и трек" role="cell">Exploration · S_LagrangeDrift</td>
+<td data-label="Длина петли" role="cell">80 с</td>
+<td data-label="Volume" role="cell">0,38</td>
+</tr>
+<tr role="row">
+<td data-label="Что происходит" role="cell">Началась стычка или первая волна</td>
+<td data-label="Состояние и трек" role="cell">Combat · S_RelayPursuit, синтвейв с арпеджио, 120 BPM</td>
+<td data-label="Длина петли" role="cell">около 64 с</td>
+<td data-label="Volume" role="cell">0,46</td>
+</tr>
+<tr role="row">
+<td data-label="Что происходит" role="cell">Идёт последняя волна многоэтапного боя</td>
+<td data-label="Состояние и трек" role="cell">Intense · S_CoreBreach, синтвейв с плотным басом, 135 BPM</td>
+<td data-label="Длина петли" role="cell">64 с</td>
+<td data-label="Volume" role="cell">0,54</td>
+</tr>
+</tbody>
+</table></div>
+<p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteLevelMusic</code> регистрирует три трека в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteMusicSubsystem</code> этого мира и подписывается на события директоров. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Intense From Wave</code> равен 0 для последней волны. Положительное число выбирает первую тяжёлую волну по номеру от 1. Одноволновые стычки всегда используют Combat. При нескольких боях приоритет у Intense. Пауза между волнами сохраняет боевую тему. Смерть очередного врага внутри волны не перезапускает трек.</p>
+<p>После завершения, сброса или ошибки последнего активного боя возвращается фон. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Exploration Fade</code> занимает 1,5 с, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Combat Fade</code> — 1,2 с. Музыка переключается плавно между самостоятельными петлями. У каждой темы свой старт, привязки к такту соседней композиции нет.</p>
+<h2 id="замена-звука">Замена звука<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="замена-звука"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="замена-звука" data-label="Замена звука" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<ol>
+<li>Сохрани исходник в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ArtSource/Audio/Music/Training</code> и импортируй в соответствующую папку <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Audio</code>. Текущие WAV записаны в стерео, 48 кГц, 16 бит. Для музыки включи Looping и выбери <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SC_Music</code>. Прослушай стык в конце петли.</li>
+<li>Назначь трек в экземпляре актора. Чтобы поменять все карты с общими значениями, отредактируй Class Defaults и проверь локальные переопределения на экземплярах.</li>
+<li>Для шагов используй короткие моно WAV без зацикливания в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Audio/Player/Footsteps</code>, класс <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SC_Effects</code>. Они собраны в штатный Sound Cue <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps</code> (<code>Modulator</code> → <code>Random</code> с включённым <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bRandomizeWithoutReplacement</code> → <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">S_ArmorStep_01…05</code>). В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SoundNodeRandom.cpp</code> UE4.27 после сброса пула последняя проигранная ветка сразу помечается как использованная (<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">HasBeenUsed[NodeIndex] = true; NumRandomUsed = 1;</code>), поэтому повторов подряд нет даже на границе цикла. Назначь Cue в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter → FootstepComponent → Footstep Cue</code>. См. <a href="animation.html">синхронизацию с руками</a>.</li>
+<li>Проверь <a href="settings.html">настройки</a>. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_SettingsConfig</code> назначены <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SMix_Aelite</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SC_Music</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SC_UI</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SC_Effects</code>. Убавь Music, пройдись с оружием и убедись, что шаги слышны. Затем верни Music и убавь SFX.</li>
+</ol>
+<h2 id="диагностика">Диагностика<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="диагностика"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="диагностика" data-label="Диагностика" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetMusicState()</code> выдаёт запрошенное состояние. Во время асинхронной загрузки <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">IsMusicPlaying()</code> подтверждает запуск текущего трека. Если тишина сохраняется, проверь наличие звука у процесса, назначение Track, громкость и отсутствие второго музыкального актора. Автопроверки описаны в <a href="build.html">BUILD_AND_TEST</a>.</p>
+
+        <div class="related"><strong>По теме</strong><a class="" href="guide-12.html">Глава 12 · Звук в игре и интерфейсе<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></a><a class="" href="guide-10.html">Глава 10 · Музыка и настройки<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></a><a class="" href="animation.html">Анимация<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div>
+      </article>
+    </div></main>
+  </div>
+    <a href="#top" id="back-up" class="icon-button" aria-label="К началу страницы" hidden><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    <dialog id="search-dialog" aria-label="Поиск по документации">
+    <div class="dialog-input"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-search"/></svg><input id="query" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" aria-label="Поисковый запрос" placeholder="Раздел, параметр или Blueprint" type="text" autocomplete="off" spellcheck="false">
+      <button data-close-search><kbd>Esc</kbd> <span class="sr-only">Закрыть поиск</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="search-label" id="search-status" role="status"></div>
+    <div id="results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-help"><span>↑ ↓ &nbsp; Выбрать</span><span>↵ &nbsp; Открыть</span><span>Esc &nbsp; Закрыть</span></div>
+  </dialog>
+  <div id="definition" class="popover" role="dialog" aria-labelledby="term-title" hidden>
+    <div class="item-head"><strong id="term-title"></strong><button type="button" class="icon-button" aria-label="Закрыть подсказку" title="Закрыть подсказку" data-close-term><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p></p><a class="text-link">Подробнее<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body></html>

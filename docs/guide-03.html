@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Персонаж, камера и ближний бой · Aelite · coldwake</title>
+  <meta name="description" content="Персонаж, камера и ближний бой. Руководства по игровым системам Aelite для геймдизайнеров.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#090e18">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <script>try{const d=document.documentElement;for(const key of ['theme','rail','view']){const value=localStorage.getItem('cw.'+key);if(value)d.dataset[key]=value}}catch{}</script>
+  <link rel="stylesheet" href="assets/style.css">
+  
+  <script src="assets/app.js" defer></script>
+</head>
+<body id="top" data-page="guide-03" data-title="Персонаж, камера и ближний бой" data-public="https://vergil-lab.github.io/ColdWake-Docx/">
+  <a href="#main" class="skip">Перейти к содержанию</a>
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol><symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></symbol><symbol id="i-book-a" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="m8 13 4-7 4 7" /><path d="M9.1 11h5.7" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol><symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-corner-down-left" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" /><path d="m9 10-5 5 5 5" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-github" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol><symbol id="i-layers-3" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><path d="M2 5h20" /><path d="M6 12h12" /><path d="M9 19h6" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-notebook-tabs" viewBox="0 0 24 24"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-panel-left-close" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></symbol><symbol id="i-panel-left-open" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></symbol><symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><path d="M12 8v6" /><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21" /><path d="M5 6s3.5 2 7 2 7-2 7-2" /><circle cx="12" cy="4" r="1" fill="currentColor" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol><symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5" /><path d="M19 7h-9" /><circle cx="17" cy="17" r="3" /><circle cx="7" cy="7" r="3" /></symbol><symbol id="i-skull" viewBox="0 0 24 24"><path d="m12.5 17-.5-1-.5 1z" /><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="12" r="1" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+  <aside id="sidebar" aria-label="Навигация по документации">
+    <div class="brand-row"><a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="40" height="37">coldwake</a>
+      <button type="button" class="icon-button mobile-only" aria-label="Закрыть меню" title="Закрыть меню" data-close-nav><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav id="sections" aria-label="Разделы">
+      <div class="nav-group">
+        <a class="nav-link " href="index.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layout-grid"/></svg><span>Обзор</span></a><a class="nav-link " href="start.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-rocket"/></svg><span>Быстрый старт</span></a>
+        <div class="nav-folder parent-active">
+      <div class="nav-parent"><a class="nav-link " href="manual.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-open"/></svg><span>Руководство</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Руководство»" title="Подразделы «Руководство»" data-toggle="nav-manual" aria-controls="nav-manual" aria-expanded="true"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-manual" ><a class="nav-link " href="guide-01.html"><span>01  Карта проекта и первая проверка</span></a><a class="nav-link " href="guide-02.html"><span>02  Уровни, арены и волны</span></a><a class="nav-link " href="guide-03.html" aria-current="page"><span>03  Персонаж, камера и ближний бой</span></a><a class="nav-link " href="guide-04.html"><span>04  Здоровье, награды и прогресс</span></a><a class="nav-link " href="guide-05.html"><span>05  Оружие, слоты и боезапас</span></a><a class="nav-link " href="guide-06.html"><span>06  Модели и анимация</span></a><a class="nav-link " href="guide-07.html"><span>07  Враги, атаки и боссы</span></a><a class="nav-link " href="guide-08.html"><span>08  Подбор, добыча и объекты мира</span></a><a class="nav-link " href="guide-09.html"><span>09  Интерфейс DarkMateria</span></a><a class="nav-link " href="guide-10.html"><span>10  Музыка и настройки</span></a><a class="nav-link " href="guide-11.html"><span>11  Проверка перед передачей</span></a><a class="nav-link " href="guide-12.html"><span>12  Звук в игре и интерфейсе</span></a><a class="nav-link " href="guide-13.html"><span>13  Контроллеры, анимация и проверка настроек</span></a><a class="nav-link " href="guide-14.html"><span>14  Стандарт Unreal-First: настройка без C++</span></a></div>
+    </div>
+        <a class="nav-link " href="tasks.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-zap"/></svg><span>Быстрые ответы</span></a>
+      </div>
+      <div class="nav-group"><h2>Игровые системы</h2>
+      <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
+    </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="ui.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panels-top-left"/></svg><span>Интерфейс</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Интерфейс»" title="Подразделы «Интерфейс»" data-toggle="nav-ui" aria-controls="nav-ui" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-ui" hidden><a class="nav-link " href="darkmateria.html"><span>Виджеты DarkMateria</span></a></div>
+    </div><a class="nav-link " href="audio.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-audio-lines"/></svg><span>Звук</span></a><a class="nav-link " href="settings.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span>Настройки</span></a></div>
+      <div class="nav-group"><h2>Справочники</h2>
+        <a class="nav-link " href="cheatsheet.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-notebook-tabs"/></svg><span>Шпаргалка</span></a><a class="nav-link " href="glossary.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-a"/></svg><span>Словарь</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="details.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-settings-2"/></svg><span>Панель Details</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Панель Details»" title="Подразделы «Панель Details»" data-toggle="nav-details" aria-controls="nav-details" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-details" hidden><a class="nav-link " href="properties.html"><span>Свойства Details</span></a><a class="nav-link " href="priorities.html"><span>Приоритеты настроек</span></a></div>
+    </div>
+        <a class="nav-link " href="authoring.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-boxes"/></svg><span>Создание контента</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><button class="nav-link nav-toggle" data-toggle="nav-development" aria-controls="nav-development" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-code-xml"/></svg><span>Разработка</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-development" hidden><a class="nav-link " href="structure.html"><span>Структура проекта</span></a><a class="nav-link " href="classes.html"><span>Карта классов</span></a><a class="nav-link " href="architecture.html"><span>Архитектура</span></a><a class="nav-link " href="unreal-first.html"><span>Инструменты Unreal</span></a><a class="nav-link " href="standards.html"><span>Стандарты C++ и Blueprint</span></a><a class="nav-link " href="build.html"><span>Сборка и тестирование</span></a><a class="nav-link " href="maintenance.html"><span>Сопровождение</span></a><a class="nav-link " href="acceptance.html"><span>Ручная проверка</span></a></div>
+    </div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://github.com/Vergil-lab/ColdWake-Docx" class="repo" target="_blank" rel="noopener noreferrer" aria-label="Репозиторий на GitHub, новая вкладка"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <button type="button" class="icon-button desktop-only" aria-label="Свернуть меню" title="Свернуть меню" data-collapse><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panel-left-close"/></svg></button>
+    </div>
+  </aside><div class="scrim" data-close-nav hidden></div>
+  <div class="shell">
+    <header class="topbar"><div class="bar-content">
+    <button type="button" class="icon-button mobile-only" aria-label="Открыть меню" title="Открыть меню" data-open-nav aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand mobile-only" href="index.html"><img src="assets/mark.svg" width="32" height="30" alt="">coldwake</a>
+    <button type="button" class="icon-button open-rail" aria-label="Развернуть меню" title="Развернуть меню" data-collapse><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panel-left-open"/></svg></button>
+    <button class="search-launch" data-search aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+      <svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-search"/></svg><span>Поиск по документации</span> <kbd>Ctrl K</kbd>
+    </button>
+    <div class="top-actions">
+      <a aria-label="Закладки" class="bookmarks-link" href="saved.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"/></svg><span>Закладки</span><small id="save-count" hidden></small></a>
+      <span class="divider"></span>
+      <button type="button" class="icon-button theme" data-theme-button title="Светлая тема" aria-label="Светлая тема"><svg width="20" height="20" class="icon for-dark" aria-hidden="true"><use href="#i-sun"/></svg><svg width="20" height="20" class="icon for-light" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div></header>
+    <main id="main" tabindex="-1" class="content reading"><div class="reading-layout">
+      <header class="page-head">
+    <div class="page-tools"><nav aria-label="Хлебные крошки" class="crumbs"><a class="" href="index.html">Обзор</a><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg><a class="" href="manual.html">Руководство</a><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Глава 03</span></nav><div class="page-buttons"><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="" data-label="" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"/></svg></button><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link=""><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"/></svg></button></div></div>
+    <h1>Персонаж, камера и ближний бой</h1>
+  </header>
+      <aside class="on-page">
+    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#31-как-настроить-бег-и-двойной-прыжок">3.1 Как настроить бег и двойной прыжок</a><a class="toc-level-0" href="#32-как-подобрать-длину-рывка">3.2 Как подобрать длину рывка</a><a class="toc-level-0" href="#33-meathook-и-точки-захвата">3.3 MeatHook и точки захвата</a><a class="toc-level-0" href="#34-как-сделать-уступ-для-mantle">3.4 Как сделать уступ для Mantle</a><a class="toc-level-0" href="#35-камера-от-первого-и-третьего-лица">3.5 Камера от первого и третьего лица</a><a class="toc-level-0" href="#36-кулаки-отдача-и-ощущение-удара">3.6 Кулаки, отдача и ощущение удара</a><a class="toc-level-0" href="#37-шаги-положение-оружия-и-кулаки">3.7 Шаги, положение оружия и кулаки</a><a class="toc-level-1" href="#как-заменить-шаги">Как заменить шаги</a><a class="toc-level-1" href="#как-попасть-звуком-в-движение-оружия">Как попасть звуком в движение оружия</a><a class="toc-level-1" href="#как-проверить-пальцы-без-оружия">Как проверить пальцы без оружия</a><a class="toc-level-0" href="#38-кулаки-в-движении-и-подъём-на-уступ">3.8 Кулаки в движении и подъём на уступ</a><a class="toc-level-1" href="#как-сделать-шаг-мягче">Как сделать шаг мягче</a><a class="toc-level-1" href="#как-настроить-хват-за-уступ">Как настроить хват за уступ</a><a class="toc-level-1" href="#проверка-первого-подбора">Проверка первого подбора</a></nav></details>
+    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#31-как-настроить-бег-и-двойной-прыжок">3.1 Как настроить бег и двойной прыжок</a><a class="toc-level-0" href="#32-как-подобрать-длину-рывка">3.2 Как подобрать длину рывка</a><a class="toc-level-0" href="#33-meathook-и-точки-захвата">3.3 MeatHook и точки захвата</a><a class="toc-level-0" href="#34-как-сделать-уступ-для-mantle">3.4 Как сделать уступ для Mantle</a><a class="toc-level-0" href="#35-камера-от-первого-и-третьего-лица">3.5 Камера от первого и третьего лица</a><a class="toc-level-0" href="#36-кулаки-отдача-и-ощущение-удара">3.6 Кулаки, отдача и ощущение удара</a><a class="toc-level-0" href="#37-шаги-положение-оружия-и-кулаки">3.7 Шаги, положение оружия и кулаки</a><a class="toc-level-1" href="#как-заменить-шаги">Как заменить шаги</a><a class="toc-level-1" href="#как-попасть-звуком-в-движение-оружия">Как попасть звуком в движение оружия</a><a class="toc-level-1" href="#как-проверить-пальцы-без-оружия">Как проверить пальцы без оружия</a><a class="toc-level-0" href="#38-кулаки-в-движении-и-подъём-на-уступ">3.8 Кулаки в движении и подъём на уступ</a><a class="toc-level-1" href="#как-сделать-шаг-мягче">Как сделать шаг мягче</a><a class="toc-level-1" href="#как-настроить-хват-за-уступ">Как настроить хват за уступ</a><a class="toc-level-1" href="#проверка-первого-подбора">Проверка первого подбора</a></div>
+      <a class="jump-up" href="#top"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg>К началу</a>
+    </nav></aside>
+      <article class="article">
+<h2 id="31-как-настроить-бег-и-двойной-прыжок">3.1 Как настроить бег и двойной прыжок<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="31-как-настроить-бег-и-двойной-прыжок"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="31-как-настроить-бег-и-двойной-прыжок" data-label="3.1 Как настроить бег и двойной прыжок" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>В тестовой копии <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter</code> открой <strong>Components → CharacterMovement</strong>. Приведённые значения относятся к игровому <a class="term" href="glossary.html#blueprint" data-note="Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint." data-term="Blueprint" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">Blueprint</a> и унаследованным базовым настройкам. Для собственной копии всегда проверь жёлтые стрелки переопределений в Details.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 1 · Параметр, Ориентир, На что влияет"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Параметр</th>
+<th scope="col" role="columnheader">Ориентир</th>
+<th scope="col" role="columnheader">На что влияет</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Max Walk Speed</code></td>
+<td data-label="Ориентир" role="cell">800 см/с</td>
+<td data-label="На что влияет" role="cell">Предел скорости на земле в игровом BP. У нативного класса он равен 900 см/с.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Jump Z Velocity</code></td>
+<td data-label="Ориентир" role="cell">500 см/с</td>
+<td data-label="На что влияет" role="cell">Начальная вертикальная скорость. Высота зависит также от Gravity Scale.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Air Control</code></td>
+<td data-label="Ориентир" role="cell">0,35</td>
+<td data-label="На что влияет" role="cell">Насколько легко изменить направление в воздухе.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Jump Max Count</code></td>
+<td data-label="Ориентир" role="cell">2</td>
+<td data-label="На что влияет" role="cell">Число прыжков до приземления. Ищи в <a class="term" href="glossary.html#class-defaults" data-note="Значения по умолчанию для всего класса Blueprint. Если правка не видна на карте, проверь, нет ли своего значения у выбранного экземпляра." data-term="Class Defaults" data-detail="details.html" aria-haspopup="dialog">Class Defaults</a> персонажа.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Air Jump Z Velocity</code></td>
+<td data-label="Ориентир" role="cell">560 см/с</td>
+<td data-label="На что влияет" role="cell">При повторном прыжке поднимает вертикальную скорость как минимум до этого значения.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Проба.</strong> Поставь на тестовой карте две платформы и метки старта. Пройди дистанцию без рывка. Повтори с одним прыжком, затем с двумя. Для проверки границы поставь Jump Max Count равным 1. Второй импульс должен исчезнуть.</p>
+<h2 id="32-как-подобрать-длину-рывка">3.2 Как подобрать длину рывка<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="32-как-подобрать-длину-рывка"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="32-как-подобрать-длину-рывка" data-label="3.2 Как подобрать длину рывка" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>В <strong>Class Defaults → Aelite → <a class="term" href="glossary.html#dash" data-note="Рывок персонажа, на который тратится заряд. Восстановление зарядов идёт по таймеру даже после прерывания рывка крюком." data-term="Dash" data-detail="player.html#дэш-после-r31" aria-haspopup="dialog">Dash</a></strong> меняй по одному значению. Компонент <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashComponent</code> ведёт заряды и восстановление. По умолчанию действие Dash назначено на левый Shift.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Параметр, База, Проверка"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Параметр</th>
+<th scope="col" role="columnheader">База</th>
+<th scope="col" role="columnheader">Проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MaxDashCharges</code></td>
+<td data-label="База" role="cell">2</td>
+<td data-label="Проверка" role="cell">Выполни два рывка подряд. Следующий доступен после восстановления заряда.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashSpeed</code></td>
+<td data-label="База" role="cell">2 400 см/с</td>
+<td data-label="Проверка" role="cell">Сравни конечную точку на свободной дорожке и у стены.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashDuration</code></td>
+<td data-label="База" role="cell">0,16 с</td>
+<td data-label="Проверка" role="cell">При базовой скорости ориентир прямого хода равен 384 см до учёта препятствий.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashRechargeTime</code></td>
+<td data-label="База" role="cell">1,2 с</td>
+<td data-label="Проверка" role="cell">Сравни с действием улучшения Dash Cooldown из <a href="guide-04.html#42-как-добавить-улучшение-костюма" title="4.2 Как добавить улучшение костюма">§4.2</a>.</td>
+</tr>
+<tr role="row">
+<td data-label="Параметр" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAllowAirDash</code></td>
+<td data-label="База" role="cell">Включено</td>
+<td data-label="Проверка" role="cell">Проверь рывок между прыжком и приземлением.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><strong>Как проверить в Blueprint</strong></p>
+<p>Используй <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetDashCharges</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetMaxDashCharges</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">IsDashing</code>. Для индикатора подпишись на <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnDashChargesChanged</code>. Сравни показания после восстановления и повторного появления игрока.</p>
+</blockquote>
+<h2 id="33-meathook-и-точки-захвата">3.3 MeatHook и точки захвата<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="33-meathook-и-точки-захвата"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="33-meathook-и-точки-захвата" data-label="3.3 MeatHook и точки захвата" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<ol>
+<li>Поставь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">World/Hook/BP_HookAnchor</code> на участке после выдачи <a class="term" href="glossary.html#db-666" data-note="Двустволка с автоматической перезарядкой из общего запаса Shells. При двух заряженных стволах выпускает 20 дробин, при одном — 10." data-term="DB-666" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">DB-666</a>. В Training для копии со скобами выдели <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TR_HookAnchor</code> и шесть дочерних деталей Inlay. Продублируй их вместе.</li>
+<li>Проверь, что на первых двух аренах и между ними нет сфер и скоб. Забери DB-666 за воротами 02. Нажми 5. При подборе, смене слота и возрождении расстановка остаётся прежней.</li>
+<li>Наведи центр на якорь и зажми E или ПКМ. Во время тяги резко повернись. <a class="term" href="glossary.html#meathook" data-note="Крюк для притяжения игрока к видимой цели. Доступность крюка зависит от экипированного оружия." data-term="MeatHook" data-detail="player.html#meathook-и-mantle-после-r33" aria-haspopup="dialog">MeatHookComponent</a> → Max Aim Offset Degrees ограничивает отклонение до 30°. За стеной или при пролёте за цель цепь отпустит.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Поле в Aelite → MeatHook, Игровой BP, Когда менять"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Поле в Aelite → MeatHook</th>
+<th scope="col" role="columnheader">Игровой BP</th>
+<th scope="col" role="columnheader">Когда менять</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Поле в Aelite → MeatHook" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookMinRange</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookRange</code></td>
+<td data-label="Игровой BP" role="cell">120 и 2 600 см</td>
+<td data-label="Когда менять" role="cell">Если пропадают очень близкие или далёкие цели.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле в Aelite → MeatHook" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookConeDegrees</code></td>
+<td data-label="Игровой BP" role="cell">14°</td>
+<td data-label="Когда менять" role="cell">Чем шире конус, тем легче захватить соседнюю цель.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле в Aelite → MeatHook" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookPullSpeed</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookStrafeSpeed</code></td>
+<td data-label="Игровой BP" role="cell">2 000 и 800 см/с</td>
+<td data-label="Когда менять" role="cell">Скорость притяжения и управление поперёк пути.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле в Aelite → MeatHook" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookReleaseDistance</code></td>
+<td data-label="Игровой BP" role="cell">240 см</td>
+<td data-label="Когда менять" role="cell">Граница автоматического отпускания возле цели.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле в Aelite → MeatHook" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookCooldown</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookMaxDuration</code></td>
+<td data-label="Игровой BP" role="cell">1,6 и 2,2 с</td>
+<td data-label="Когда менять" role="cell">Задержка повторного захвата и предел одной тяги.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле в Aelite → MeatHook" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeatHookSocket</code></td>
+<td data-label="Игровой BP" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FX_Muzzle</code></td>
+<td data-label="Когда менять" role="cell">Положение цепи. При смещении проверь сокет и Chain Offset.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="34-как-сделать-уступ-для-mantle">3.4 Как сделать уступ для Mantle<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="34-как-сделать-уступ-для-mantle"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="34-как-сделать-уступ-для-mantle" data-label="3.4 Как сделать уступ для Mantle" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>В Aelite → Parkour включи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bEnableMantle</code>. Поставь перед персонажем блок с плоской верхней гранью высотой около 100 см. Над гранью оставь место для капсулы. Подойди, прыгни и удерживай движение вперёд. Перед завершением подъёма проверяются проходимость опоры через CharacterMovement::<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FindFloor/IsWalkableFloor</code> и отсутствие блокирующего потолка; при потере опоры или движущейся помехе подъём безопасно прерывается (<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MOVE_Falling</code>).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 4 · Группа параметров, Проверка"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Группа параметров</th>
+<th scope="col" role="columnheader">Проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Группа параметров" role="cell">Доступность уступа</td>
+<td data-label="Проверка" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MantleReach</code> 74 см. Диапазон <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MantleMinHeight</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MantleMaxHeight</code> от 45 до 195 см. Сравни низкую ступень, рабочий уступ и слишком высокую стену.</td>
+</tr>
+<tr role="row">
+<td data-label="Группа параметров" role="cell">Условия поиска</td>
+<td data-label="Проверка" role="cell">Персонаж в воздухе, ввод вперёд выше 0,25. Опрос каждые 0,05 с. Стена и верх должны блокировать <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MantleTraceChannel</code>. По умолчанию это Visibility.</td>
+</tr>
+<tr role="row">
+<td data-label="Группа параметров" role="cell">Завершение</td>
+<td data-label="Проверка" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MantleDuration</code> 0,28 с. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MantleExitSpeed</code> 320 см/с. Проверь выход под низким потолком, отмену и повторный подход.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><strong>Если подъём не начинается</strong></p>
+<p>Сначала отпусти крюк. Проверь наклон стенки и верха, отступ верхней пробы и свободное место в точке приземления. Отследи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnMantleStarted</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnMantleFinished</code>.</p>
+</blockquote>
+<h2 id="35-камера-от-первого-и-третьего-лица">3.5 Камера от первого и третьего лица<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="35-камера-от-первого-и-третьего-лица"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="35-камера-от-первого-и-третьего-лица" data-label="3.5 Камера от первого и третьего лица" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Выбери <strong>Class Defaults → Aelite → Camera → Perspective</strong>. Вариант <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FirstPerson</code> использует руки и оружие первого лица. Для <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ThirdPerson</code> назначь меш тела в Components → Mesh, совместимый Anim Class и сокет правой руки.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 5 · Поле, Ориентир, Что проверить"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Поле</th>
+<th scope="col" role="columnheader">Ориентир</th>
+<th scope="col" role="columnheader">Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ThirdPersonWeaponSocket</code></td>
+<td data-label="Ориентир" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">hand_r</code></td>
+<td data-label="Что проверить" role="cell">Сокет существует на скелете тела. Оружие следует за рукой при движении.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ThirdPersonArmLength</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ThirdPersonAimArmLength</code></td>
+<td data-label="Ориентир" role="cell">260 и 155 см</td>
+<td data-label="Что проверить" role="cell">Положение камеры в обычном режиме и при прицеливании.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ThirdPersonFOV</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ThirdPersonAimFOV</code></td>
+<td data-label="Ориентир" role="cell">78° и 54°</td>
+<td data-label="Что проверить" role="cell">Сравни один объект на одинаковой дистанции.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FirstPersonAimFOV</code></td>
+<td data-label="Ориентир" role="cell">68°</td>
+<td data-label="Что проверить" role="cell">Базовый угол первого лица берётся также из пользовательского FOV.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AimMoveSpeedMultiplier</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AimSpreadMultiplier</code></td>
+<td data-label="Ориентир" role="cell">0,52 и 0,45</td>
+<td data-label="Что проверить" role="cell">Сравни скорость перемещения и кучность при включённом прицеливании.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><strong>Привязка ввода</strong></p>
+<p>Обработчики <code>Aim</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TogglePerspective</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SwapShoulder</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">LastWeapon</code> существуют. В штатном DefaultInput.ini клавиши для них не выбраны. Для отдельной пробы согласуй свободную клавишу в Project Settings → Input. Правая кнопка и E уже заняты крюком.</p>
+</blockquote>
+<h2 id="36-кулаки-отдача-и-ощущение-удара">3.6 Кулаки, отдача и ощущение удара<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="36-кулаки-отдача-и-ощущение-удара"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="36-кулаки-отдача-и-ощущение-удара" data-label="3.6 Кулаки, отдача и ощущение удара" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<ol>
+<li>Включи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bStartUnarmed</code>. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter</code> назначь Boxer Arms Mesh = <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SK_Arden_BoxerArms</code> и Boxer Anim Class = <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ABP_Boxer</code> из <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Player/Arden/Boxer</code>.</li>
+<li>В <strong>Aelite → Melee</strong> настрой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeDamage</code> 35, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeRange</code> 185 см, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeTraceRadius</code> 26 см и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeCooldown</code> 0,34 с. Проверь удар в воздух и попадание в пределах дистанции.</li>
+<li>В <strong>MeleeComponent → Impact</strong> раздели отдачу замаха и попадания. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeHitStopDuration</code> 0,045 с кратко замедляет руки. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeHitKnockback</code> 420 см/с задаёт импульс. Подключи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeSwingSound</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeHitSound</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MeleeHitEffect</code>.</li>
+<li>Для урона по кадру задай Hit <a class="term" href="glossary.html#anim-montage" data-note="Анимация действия с разметкой событий. Для её запуска нужны совместимый скелет и подключённый слот в AnimGraph." data-term="Anim Montage" data-detail="animation.html#игровые-маркеры-и-окна-montage" aria-haspopup="dialog">Montage</a> и Timing в MeleeComponent. Проверь скелет, слот монтажа и маркер Hit. Длительность клипа в Boxer управляет возвратом в стойку.</li>
+</ol>
+<blockquote class="note">
+<p><strong>Контроль</strong></p>
+<p>Сравни промах и попадание по звуку и тряске. Прерви удар сменой оружия. Руки должны вернуться к обычной скорости, а новый выстрел пройти один раз. Для оружия амплитуду настраивай через Camera Kick, Fire Shake и компенсацию отдачи.</p>
+</blockquote>
+<h2 id="37-шаги-положение-оружия-и-кулаки">3.7 Шаги, положение оружия и кулаки<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="37-шаги-положение-оружия-и-кулаки"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="37-шаги-положение-оружия-и-кулаки" data-label="3.7 Шаги, положение оружия и кулаки" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<h3 id="как-заменить-шаги">Как заменить шаги<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-заменить-шаги"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-заменить-шаги" data-label="Как заменить шаги" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Player/BP_AeliteCharacter</code> → FootstepComponent → Footstep Cue. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SC_ArmorFootsteps</code> замени записи на ветках Random. Разброс тона задаёт Modulator. Volume компонента равен 0,62. Массив Sounds работает только при пустом Cue. Дэш и прыжок описаны в <a href="guide-12.html#122-движение-персонажа" title="12.2 Движение персонажа">§12.2</a>.</p>
+<p>Выйди из стартовой комнаты без оружия или обойди <a class="term" href="glossary.html#pickup" data-note="Предмет на карте, который можно подобрать. Сам предмет задаёт вид и радиус подбора, а эффект определяет награду." data-term="Pickup" data-detail="pickups.html#1-назначение" aria-haspopup="dialog">пикап</a>. При движении по земле шаг звучит через 278 см. За это отвечает Step Distance. На месте, в прыжке, во время рывка и тяги крюком ударов быть не должно.</p>
+<h3 id="как-попасть-звуком-в-движение-оружия">Как попасть звуком в движение оружия<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-попасть-звуком-в-движение-оружия"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-попасть-звуком-в-движение-оружия" data-label="Как попасть звуком в движение оружия" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ABP_VesperD12</code> открой AnimGraph → WeaponMotion → Forward. Выбери Sequence Player и открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">A_VD_Walk</code>. Включи петлю, останови её и найди нижнюю точку качания оружия.</p>
+<p>Если просто меняешь звук, фазу трогать не нужно. Если заменил сам клип, раздели время первого нижнего кадра на длину цикла и впиши результат в Step Contact Phase. Второй шаг следует через полцикла. Проверь движение в Play.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 6 · Что настроить, Где проверить"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Что настроить</th>
+<th scope="col" role="columnheader">Где проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Что настроить" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Vesper D12</code></td>
+<td data-label="Где проверить" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Weapons/VesperD12/FirstPerson/DA_FP_VesperD12</code>. Контакты на 0,09375 и 0,59375 цикла.</td>
+</tr>
+<tr role="row">
+<td data-label="Что настроить" role="cell"><code>DB-666</code></td>
+<td data-label="Где проверить" role="cell">First Contact Phase в компоненте равна 0,375. Второй шаг на 0,875. Значение профиля меньше нуля берёт настройку компонента.</td>
+</tr>
+<tr role="row">
+<td data-label="Что настроить" role="cell">Лишние удары</td>
+<td data-label="Где проверить" role="cell">Проверь Minimum Interval 0,16 с и Minimum Speed 40 см/с. Удали дублирующий звук из Anim Notify своей копии клипа.</td>
+</tr>
+<tr role="row">
+<td data-label="Что настроить" role="cell">Размер <a class="term" href="glossary.html#vesper-d12" data-note="Дробовик с двумя режимами стрельбы. Одиночный выстрел расходует один патрон, залп требует сразу девять." data-term="Vesper D12" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">Vesper</a></td>
+<td data-label="Где проверить" role="cell">В том же профиле View FOV 71,5° и View Height Offset 3 см. Меньший угол приближает руки и оружие. Проверь обзор у стены и во время стрельбы.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="как-проверить-пальцы-без-оружия">Как проверить пальцы без оружия<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-проверить-пальцы-без-оружия"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-проверить-пальцы-без-оружия" data-label="Как проверить пальцы без оружия" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ABP_Boxer</code> открой AnimGraph → Boxer. В Idle и Move выбери клип стойки или движения. В PunchLeft и PunchRight меняй удары. Дважды щёлкни стрелку для настройки перехода. После Compile проверь обе руки в <a class="term" href="glossary.html#pie" data-note="Запуск игры в редакторе Unreal Engine. В Debug Filter можно выбрать активного персонажа и проверить, какой Blueprint используется." data-term="PIE" data-detail="health.html#настройка-в-unreal-editor" aria-haspopup="dialog">PIE</a>.</p>
+<h2 id="38-кулаки-в-движении-и-подъём-на-уступ">3.8 Кулаки в движении и подъём на уступ<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="38-кулаки-в-движении-и-подъём-на-уступ"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="38-кулаки-в-движении-и-подъём-на-уступ" data-label="3.8 Кулаки в движении и подъём на уступ" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter</code> в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Player</code>. Для проверки запусти <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">L_Slice01_Training</code> с обычным персонажем. До подбора Vesper видны кулаки Arden. В тестовом варианте с готовым арсеналом этот момент легко пропустить.</p>
+<h3 id="как-сделать-шаг-мягче">Как сделать шаг мягче<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-сделать-шаг-мягче"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-сделать-шаг-мягче" data-label="Как сделать шаг мягче" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Move использует <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FP_BoxIdle</code> и покачивание по шагам. Для отдельной ходьбы замени клип в Move. Амплитуду настраивай в WeaponSwayComponent → Boxer. Проверь остановку.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 7 · Поле, Что изменится на экране"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Поле</th>
+<th scope="col" role="columnheader">Что изменится на экране</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Поле" role="cell">Boxer Bob Amplitude</td>
+<td data-label="Что изменится на экране" role="cell">X двигает руки вперёд, Y в стороны, Z вверх. Значения в см. Для более спокойной походки уменьши Y с 0,65 до 0,35 и Z с 0,42 до 0,25. Три нуля отключат покачивание.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell">Boxer Bob Response</td>
+<td data-label="Что изменится на экране" role="cell">Чем больше значение, тем быстрее руки начинают двигаться и возвращаются в стойку. Исходное значение 16. Для более плавной остановки попробуй 10.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell">FootstepComponent → Step Distance</td>
+<td data-label="Что изменится на экране" role="cell">Длина шага задаёт ритм движения и звука. Для изменения только размаха оставь длину шага без изменений. Режим Reduce Motion ослабляет движение кулаков.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="как-настроить-хват-за-уступ">Как настроить хват за уступ<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-настроить-хват-за-уступ"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-настроить-хват-за-уступ" data-label="Как настроить хват за уступ" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter</code> выбери MantleHands → <a class="term" href="glossary.html#mantle" data-note="Подъём на уступ. Персонаж сначала проверяет место для тела, затем отдельно ищет опору для каждой руки." data-term="Mantle" data-detail="player.html#meathook-и-mantle-после-r33" aria-haspopup="dialog">Mantle</a> Anim Class = <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ABP_Mantle</code>. Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Player/Arden/Boxer/ABP_Mantle</code>. В Class Defaults → Aelite → Mantle укажи Mantle Animation = <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FP_BoxMantle</code>. Нужен скелет <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SK_Arden_BoxerArms_Skeleton</code>.</li>
+<li>В Preview передвинь Preview Progress примерно до 0,35 и поверни Preview Rotation. У Left Hand выставь Weight 0, затем 1. Должна меняться только левая рука. Повтори для Right Hand. В AnimGraph у каждой руки свои Two Bone IK и доворот кисти.</li>
+<li>В Contact Offset сдвинь X вглубь уступа, Y вправо, Z вверх, в сантиметрах. Wrist Offset повернёт ладонь, Elbow Target задаст сгиб локтя. Проверь прямой и косой уступ в PIE. Пример с настройками см. в конце руководства.</li>
+</ol>
+<h3 id="проверка-первого-подбора">Проверка первого подбора<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="проверка-первого-подбора"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="проверка-первого-подбора" data-label="Проверка первого подбора" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Начни игру в свежем сеансе и подбери Vesper. Если профиль ещё загружается, остаются кулаки. Затем дробовик выходит снизу. Повтори PIE. В обоих случаях не должно быть раскрытых рук или неподвижной модели поперёк экрана. Для замены клипа экипировки см. <a href="guide-05.html#55-как-заменить-vesper-выстрел-или-анимацию" title="5.5 Как заменить Vesper, выстрел или анимацию">§5.5</a>.</p>
+
+        <nav class="chapter-nav" aria-label="Соседние главы"><a href="guide-02.html" class="prev"><small>← Назад</small><span>02 · Уровни, арены и волны</span></a><a href="guide-04.html" class="next"><small>Далее →</small><span>04 · Здоровье, награды и прогресс</span></a></nav>
+      </article>
+    </div></main>
+  </div>
+    <a href="#top" id="back-up" class="icon-button" aria-label="К началу страницы" hidden><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    <dialog id="search-dialog" aria-label="Поиск по документации">
+    <div class="dialog-input"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-search"/></svg><input id="query" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" aria-label="Поисковый запрос" placeholder="Раздел, параметр или Blueprint" type="text" autocomplete="off" spellcheck="false">
+      <button data-close-search><kbd>Esc</kbd> <span class="sr-only">Закрыть поиск</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="search-label" id="search-status" role="status"></div>
+    <div id="results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-help"><span>↑ ↓ &nbsp; Выбрать</span><span>↵ &nbsp; Открыть</span><span>Esc &nbsp; Закрыть</span></div>
+  </dialog>
+  <div id="definition" class="popover" role="dialog" aria-labelledby="term-title" hidden>
+    <div class="item-head"><strong id="term-title"></strong><button type="button" class="icon-button" aria-label="Закрыть подсказку" title="Закрыть подсказку" data-close-term><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p></p><a class="text-link">Подробнее<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body></html>

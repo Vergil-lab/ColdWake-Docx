@@ -1,0 +1,7229 @@
+[
+  {
+    "name": "Action",
+    "owner": "AeliteAnimNotify_Action",
+    "system": "Animation",
+    "category": "Aelite",
+    "scope": "config",
+    "tip": "Имя точечного маркера. Должно совпадать с именем в игровом действии.",
+    "stage": "R18"
+  },
+  {
+    "name": "Action",
+    "owner": "AeliteAnimNotifyState_ActionWindow",
+    "system": "Animation",
+    "category": "Aelite",
+    "scope": "config",
+    "tip": "Имя активного окна. Должно совпадать с именем в игровом действии.",
+    "stage": "R18"
+  },
+  {
+    "name": "Sway",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Профиль Sway активного FP-набора. Имеет приоритет над Sway Profile оружия.",
+    "stage": "R18"
+  },
+  {
+    "name": "Mesh",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Меш рук и оружия для этого FP-набора. При экипировке назначается на AnimatedView.",
+    "stage": "R18"
+  },
+  {
+    "name": "AnimClass",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "AnimBP для выбранного скелета. При активном FP-наборе назначается программно.",
+    "stage": "R18"
+  },
+  {
+    "name": "Clips",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Клипы по ключам действий: Idle, Forward, Back, Left, Right, Jump, Air, Land, Dash, Equip, Holster, Fire, Reload и другие ключи из документации.",
+    "stage": "R18"
+  },
+  {
+    "name": "ActionMontages",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Montage по ключам действий, при отсутствии используется Sequence из Clips.",
+    "stage": "R18"
+  },
+  {
+    "name": "MuzzleSocket",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Основной сокет вспышки FP-рига.",
+    "stage": "R18"
+  },
+  {
+    "name": "MuzzleSocketLeft",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Сокет вспышки левого ствола.",
+    "stage": "R18"
+  },
+  {
+    "name": "MuzzleSocketRight",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Сокет вспышки правого ствола.",
+    "stage": "R18"
+  },
+  {
+    "name": "EjectionSocket",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Rig",
+    "scope": "config",
+    "tip": "Сокет эффекта выброса гильзы.",
+    "stage": "R18"
+  },
+  {
+    "name": "Flash",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Эффект вспышки по косметическому FP Notify.",
+    "stage": "R18"
+  },
+  {
+    "name": "Smoke",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Эффект дыма по косметическому FP Notify.",
+    "stage": "R18"
+  },
+  {
+    "name": "EjectFX",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Эффект выброса гильзы.",
+    "stage": "R18"
+  },
+  {
+    "name": "Sounds",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Звуки по ключам косметических FP-событий.",
+    "stage": "R18"
+  },
+  {
+    "name": "ViewFOV",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Горизонтальное поле зрения FP-модели, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallDistance",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Длина проверки стены перед оружием, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallPull",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Максимальное смещение назад у стены, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "Reach",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Длина до дульной части с учётом позы, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallGap",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Отступ дула от препятствия, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallDrop",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Опускание дула около стены, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallTilt",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Наклон дула около стены, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallSpeed",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Скорость плавного приближения к стене и возврата.",
+    "stage": "R18"
+  },
+  {
+    "name": "WallScale",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "View",
+    "scope": "config",
+    "tip": "Минимальный масштаб FP-модели рядом со стеной.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookStiffness",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Жёсткость угловой пружины.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookDamping",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Демпфирование угловой пружины.",
+    "stage": "R18"
+  },
+  {
+    "name": "LandingSpeed",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Скорость падения для максимального приземления, см/с.",
+    "stage": "R18"
+  },
+  {
+    "name": "WalkCycleDistance",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Дистанция на один цикл шага, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "WalkThreshold",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Порог горизонтальной скорости для шага, см/с.",
+    "stage": "R18"
+  },
+  {
+    "name": "bUseForwardWalkForStrafe",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Использует сбалансированный клип Forward при боковом движении.",
+    "stage": "R18"
+  },
+  {
+    "name": "MaxWalkPlayRate",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Motion",
+    "scope": "config",
+    "tip": "Максимальный множитель скорости клипа ходьбы.",
+    "stage": "R18"
+  },
+  {
+    "name": "BlendTime",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Длительность общего перехода Montage, с.",
+    "stage": "R18"
+  },
+  {
+    "name": "ShotBlend",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Длительность быстрого смешивания при выстреле, с.",
+    "stage": "R18"
+  },
+  {
+    "name": "ShotFraction",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Доля интервала выстрела для расчёта визуального тайминга.",
+    "stage": "R18"
+  },
+  {
+    "name": "DrawSeconds",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Длительность визуального доставания оружия, с.",
+    "stage": "R18"
+  },
+  {
+    "name": "StowSeconds",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Длительность визуального убирания оружия, с.",
+    "stage": "R18"
+  },
+  {
+    "name": "ReloadExitSeconds",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Длительность финального клипа перезарядки, с.",
+    "stage": "R18"
+  },
+  {
+    "name": "DashSeconds",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Длительность визуального рывка, с.",
+    "stage": "R18"
+  },
+  {
+    "name": "bPlaySkeletalDashClips",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Разрешает скелетные клипы рывка.",
+    "stage": "R18"
+  },
+  {
+    "name": "InspectRate",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Множитель скорости просмотра оружия.",
+    "stage": "R18"
+  },
+  {
+    "name": "IdleRate",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Множитель скорости idle.",
+    "stage": "R18"
+  },
+  {
+    "name": "JumpRate",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Множитель скорости клипа прыжка.",
+    "stage": "R18"
+  },
+  {
+    "name": "LandRate",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "Timing",
+    "scope": "config",
+    "tip": "Множитель скорости клипа приземления.",
+    "stage": "R18"
+  },
+  {
+    "name": "FlashScale",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Масштаб вспышки.",
+    "stage": "R18"
+  },
+  {
+    "name": "SmokeScale",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Масштаб остаточного дыма.",
+    "stage": "R18"
+  },
+  {
+    "name": "EjectScale",
+    "owner": "FPAnimationSet",
+    "system": "Animation",
+    "category": "FX",
+    "scope": "config",
+    "tip": "Масштаб эффекта выброса.",
+    "stage": "R18"
+  },
+  {
+    "name": "OnVisualCue",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "First Person",
+    "scope": "runtime/API",
+    "tip": "Cosmetic animation cues including shell release. Does not grant ammo.",
+    "stage": "R18"
+  },
+  {
+    "name": "Set",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "Gun",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "Shooter",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "Walk",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "Cache",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "HolsterMontage",
+    "owner": "FPAnimInstance",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "DefaultProfileAsset",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "Aelite|Sway",
+    "scope": "config",
+    "tip": "Мягкая ссылка на резервный профиль, если у оружия и FP-набора нет своего Sway.",
+    "stage": "R18"
+  },
+  {
+    "name": "DefaultProfile",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "Aelite|Sway",
+    "scope": "config",
+    "tip": "Совместимая жёсткая ссылка на резервный профиль. Используется, если мягкая ссылка пуста.",
+    "stage": "R18"
+  },
+  {
+    "name": "FallbackSettings",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "Aelite|Sway",
+    "scope": "config",
+    "tip": "Встроенные настройки, если профиль FP-набора, оружия и резервный профиль отсутствуют.",
+    "stage": "R18"
+  },
+  {
+    "name": "MotionScale",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "Aelite|Sway",
+    "scope": "config",
+    "tip": "Общий множитель процедурного движения. До R18 ноль также блокирует события прыжка, приземления и дэша.",
+    "stage": "R18"
+  },
+  {
+    "name": "CachedCharacter",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "CachedMovement",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "CachedCamera",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "CachedPivot",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "CachedWeapon",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "ViewSet",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "ViewInstance",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "ViewMesh",
+    "owner": "WeaponSwayComponent",
+    "system": "Animation",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "Settings",
+    "owner": "WeaponSwayDataAsset",
+    "system": "Animation",
+    "category": "Sway",
+    "scope": "config",
+    "tip": "The complete viewmodel sway profile for a weapon.",
+    "stage": "R18"
+  },
+  {
+    "name": "Intensity",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Общая интенсивность профиля. Ноль отключает процедурную позу и часть связанных событий до R18.",
+    "stage": "R18"
+  },
+  {
+    "name": "WeaponStabilityScale",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Множитель движения, покачивания, инерции и перезарядки. Не ослабляет импульс отдачи.",
+    "stage": "R18"
+  },
+  {
+    "name": "MaximumLocationOffset",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Предельная длина суммарного смещения оружия в сантиметрах.",
+    "stage": "R18"
+  },
+  {
+    "name": "MaximumRotationOffset",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Предельная длина суммарного вектора вращения в градусах.",
+    "stage": "R18"
+  },
+  {
+    "name": "ReferenceSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Горизонтальная скорость для полной амплитуды, см/с.",
+    "stage": "R18"
+  },
+  {
+    "name": "MovementThreshold",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Ниже этой скорости покачивание шага не активно, см/с.",
+    "stage": "R18"
+  },
+  {
+    "name": "IntensityInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|General",
+    "scope": "config",
+    "tip": "Скорость плавного изменения общей интенсивности.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableMovement",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Movement",
+    "scope": "config",
+    "tip": "Включает локальное противодвижение оружия при ходьбе.",
+    "stage": "R18"
+  },
+  {
+    "name": "MovementPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Movement",
+    "scope": "config",
+    "tip": "Амплитуда противодвижения по локальным осям в сантиметрах.",
+    "stage": "R18"
+  },
+  {
+    "name": "MovementRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Movement",
+    "scope": "config",
+    "tip": "Амплитуда наклона, поворота и крена при движении в градусах.",
+    "stage": "R18"
+  },
+  {
+    "name": "StrafeSwayMultiplier",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Movement",
+    "scope": "config",
+    "tip": "Множитель бокового противодвижения.",
+    "stage": "R18"
+  },
+  {
+    "name": "MovementInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Movement",
+    "scope": "config",
+    "tip": "Скорость реакции и возврата после движения.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableBob",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Bob",
+    "scope": "config",
+    "tip": "Включает покачивание от пройденного расстояния на земле.",
+    "stage": "R18"
+  },
+  {
+    "name": "BobCyclesPerMeter",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Bob",
+    "scope": "config",
+    "tip": "Число циклов на метр пройденного пути.",
+    "stage": "R18"
+  },
+  {
+    "name": "BobPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Bob",
+    "scope": "config",
+    "tip": "Амплитуда перемещения при полной скорости, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "BobRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Bob",
+    "scope": "config",
+    "tip": "Амплитуда вращения при полной скорости, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "BobInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Bob",
+    "scope": "config",
+    "tip": "Скорость выхода на покачивание и затухания.",
+    "stage": "R18"
+  },
+  {
+    "name": "StrafeBobVerticalScale",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Bob",
+    "scope": "config",
+    "tip": "Доля вертикального покачивания при боковом движении.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableLook",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Look",
+    "scope": "config",
+    "tip": "Включает инерцию при поворотах камеры.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookRotationPerDegreePerSecond",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Look",
+    "scope": "config",
+    "tip": "Угол запаздывания на градус в секунду поворота камеры.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookMaximumAngle",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Look",
+    "scope": "config",
+    "tip": "Максимальный угол запаздывания в градусах.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookPositionPerDegree",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Look",
+    "scope": "config",
+    "tip": "Смещение в сантиметрах на градус инерции.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookRollRatio",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Look",
+    "scope": "config",
+    "tip": "Доля горизонтального поворота, преобразуемая в крен.",
+    "stage": "R18"
+  },
+  {
+    "name": "LookInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Look",
+    "scope": "config",
+    "tip": "Скорость реакции и возврата инерции.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableJump",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Включает процедурную позу отрыва, полёта и приземления. Сейчас также разрешает связанные FP-клипы.",
+    "stage": "R18"
+  },
+  {
+    "name": "JumpStabilityScale",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Множитель процедурной позы прыжка, полёта и приземления.",
+    "stage": "R18"
+  },
+  {
+    "name": "JumpPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Импульс смещения при отрыве, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "JumpRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Импульс вращения при отрыве, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "AirPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Постоянное смещение в воздухе, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "AirRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Постоянный наклон в воздухе, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "AirFloatAmplitude",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Амплитуда вертикального покачивания в воздухе, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "AirFloatFrequency",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Частота покачивания в воздухе, Гц.",
+    "stage": "R18"
+  },
+  {
+    "name": "LandingPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Импульс смещения при сильном приземлении, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "LandingRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Импульс вращения при сильном приземлении, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "LandingReferenceSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Скорость падения для максимального импульса, см/с.",
+    "stage": "R18"
+  },
+  {
+    "name": "JumpReturnSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Скорость затухания импульса отрыва.",
+    "stage": "R18"
+  },
+  {
+    "name": "LandingReturnSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Скорость затухания импульса приземления.",
+    "stage": "R18"
+  },
+  {
+    "name": "JumpInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Jump and Landing",
+    "scope": "config",
+    "tip": "Скорость плавного изменения позы прыжка.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableDash",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Dash",
+    "scope": "config",
+    "tip": "Включает импульс рывка. Сейчас также разрешает связанные FP-клипы.",
+    "stage": "R18"
+  },
+  {
+    "name": "DashStabilityScale",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Dash",
+    "scope": "config",
+    "tip": "Множитель процедурного импульса рывка.",
+    "stage": "R18"
+  },
+  {
+    "name": "DashPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Dash",
+    "scope": "config",
+    "tip": "Смещение при начале рывка, см. Отрицательный X отводит оружие назад.",
+    "stage": "R18"
+  },
+  {
+    "name": "DashRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Dash",
+    "scope": "config",
+    "tip": "Наклон и крен при начале рывка, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "DashReturnSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Dash",
+    "scope": "config",
+    "tip": "Скорость затухания импульса рывка.",
+    "stage": "R18"
+  },
+  {
+    "name": "DashInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Dash",
+    "scope": "config",
+    "tip": "Скорость реакции позы на рывок.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableRecoil",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Включает процедурную отдачу оружия. Камерная отдача задаётся отдельно.",
+    "stage": "R18"
+  },
+  {
+    "name": "RecoilPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Смещение оружия на выстрел, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "RecoilRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Импульс вращения на выстрел, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "PumpStrength",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Доля импульса помпы от импульса выстрела.",
+    "stage": "R18"
+  },
+  {
+    "name": "RecoilStackLimit",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Предел накопления отдачи при частой стрельбе.",
+    "stage": "R18"
+  },
+  {
+    "name": "RecoilReturnSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Скорость затухания отдачи.",
+    "stage": "R18"
+  },
+  {
+    "name": "RecoilInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Recoil",
+    "scope": "config",
+    "tip": "Скорость реакции процедурной позы на отдачу.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableReload",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Разрешает процедурную позу перезарядки и импульс вставки.",
+    "stage": "R18"
+  },
+  {
+    "name": "ReloadPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Смещение во время перезарядки, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "ReloadRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Вращение во время перезарядки, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "InsertPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Дополнительный импульс вставки патрона, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "InsertRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Дополнительный импульс вращения при вставке, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "InsertReturnSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Скорость затухания импульса вставки.",
+    "stage": "R18"
+  },
+  {
+    "name": "ReloadInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Скорость реакции и возврата позы перезарядки.",
+    "stage": "R18"
+  },
+  {
+    "name": "ReloadBobMultiplier",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Множитель покачивания шага при перезарядке. Действует на Bob независимо от процедурной позы перезарядки.",
+    "stage": "R18"
+  },
+  {
+    "name": "bSkipProceduralReloadWhenAnimated",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Reload",
+    "scope": "config",
+    "tip": "Пропускает процедурное опускание оружия при скелетной перезарядке.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableMeatHookSway",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|MeatHook",
+    "scope": "config",
+    "tip": "Включает процедурную инерцию оружия при активном крюке.",
+    "stage": "R18"
+  },
+  {
+    "name": "MeatHookReferenceSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|MeatHook",
+    "scope": "config",
+    "tip": "Скорость для полной инерции крюка, см/с.",
+    "stage": "R18"
+  },
+  {
+    "name": "MeatHookPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|MeatHook",
+    "scope": "config",
+    "tip": "Максимальное смещение оружия при зацепе, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "MeatHookRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|MeatHook",
+    "scope": "config",
+    "tip": "Максимальное вращение оружия при зацепе, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "MeatHookInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|MeatHook",
+    "scope": "config",
+    "tip": "Скорость сглаживания инерции крюка.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableMantlePose",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Включает процедурную позу подъёма на уступ.",
+    "stage": "R18"
+  },
+  {
+    "name": "MantlePosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Смещение оружия при подъёме, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "MantleRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Вращение оружия при подъёме, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "MantleRollWave",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Дополнительная амплитуда крена при подъёме, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "MantlePitchPunch",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Дополнительный наклон во время подъёма, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "MantleMaximumLocationOffset",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Предельное смещение в позе подъёма, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "MantleMaximumRotationOffset",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Mantle",
+    "scope": "config",
+    "tip": "Предельное вращение в позе подъёма, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "bEnableBreathing",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Breathing",
+    "scope": "config",
+    "tip": "Включает движение от дыхания в покое.",
+    "stage": "R18"
+  },
+  {
+    "name": "BreathingFrequency",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Breathing",
+    "scope": "config",
+    "tip": "Число циклов дыхания в секунду.",
+    "stage": "R18"
+  },
+  {
+    "name": "BreathingPosition",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Breathing",
+    "scope": "config",
+    "tip": "Амплитуда смещения при дыхании, см.",
+    "stage": "R18"
+  },
+  {
+    "name": "BreathingRotation",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Breathing",
+    "scope": "config",
+    "tip": "Амплитуда вращения при дыхании, градусы.",
+    "stage": "R18"
+  },
+  {
+    "name": "BreathingInterpSpeed",
+    "owner": "WeaponSwaySettings",
+    "system": "Animation",
+    "category": "Sway|Breathing",
+    "scope": "config",
+    "tip": "Скорость появления и затухания дыхания.",
+    "stage": "R18"
+  },
+  {
+    "name": "CollisionBox",
+    "owner": "AeliteDamageTarget",
+    "system": "Combat",
+    "category": "Aelite|Target",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "TargetMesh",
+    "owner": "AeliteDamageTarget",
+    "system": "Combat",
+    "category": "Aelite|Target",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "HealthLabel",
+    "owner": "AeliteDamageTarget",
+    "system": "Combat",
+    "category": "Aelite|Target",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "HealthComponent",
+    "owner": "AeliteDamageTarget",
+    "system": "Combat",
+    "category": "Aelite|Health",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "DamageVolume",
+    "owner": "AeliteDamageZone",
+    "system": "Combat",
+    "category": "Aelite|Zone",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "ZoneMesh",
+    "owner": "AeliteDamageZone",
+    "system": "Combat",
+    "category": "Aelite|Zone",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "ZoneLabel",
+    "owner": "AeliteDamageZone",
+    "system": "Combat",
+    "category": "Aelite|Zone",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "DamagePerTick",
+    "owner": "AeliteDamageZone",
+    "system": "Combat",
+    "category": "Aelite|Zone",
+    "scope": "config",
+    "tip": "Урон за шаг таймера внутри зоны.",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "DamageInterval",
+    "owner": "AeliteDamageZone",
+    "system": "Combat",
+    "category": "Aelite|Zone",
+    "scope": "config",
+    "tip": "Период нанесения урона внутри зоны.",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "OnHealthChanged",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Health",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "OnArmorChanged",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Armor",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "OnDeath",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Health",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "MaxHealth",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Health",
+    "scope": "config",
+    "tip": "Максимум HP и текущее стартовое значение до R17. У врага сейчас переопределяется полем Max Health актора.",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "CurrentHealth",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Health",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "MaxArmor",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Armor",
+    "scope": "config",
+    "tip": "Максимум брони и текущее стартовое значение до R17. Ноль отключает поглощение бронёй.",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "CurrentArmor",
+    "owner": "AeliteHealthComponent",
+    "system": "Combat",
+    "category": "Armor",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17 / R20"
+  },
+  {
+    "name": "OnObjectiveChanged",
+    "owner": "AeliteGameModeBase",
+    "system": "Core",
+    "category": "Aelite|Objective",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R16 / R25"
+  },
+  {
+    "name": "MaxImpactDecals",
+    "owner": "AeliteGameModeBase",
+    "system": "Core",
+    "category": "Aelite|Effects",
+    "scope": "config",
+    "tip": "Global decal ring capacity; zero disables marks",
+    "stage": "R24"
+  },
+  {
+    "name": "ImpactDecalLifetime",
+    "owner": "AeliteGameModeBase",
+    "system": "Core",
+    "category": "Aelite|Effects",
+    "scope": "config",
+    "tip": "",
+    "stage": "R24"
+  },
+  {
+    "name": "Waves",
+    "owner": "AeliteEncounterData",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Волны в порядке запуска. Повтор класса добавляет ещё одного врага.",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "WaveDelay",
+    "owner": "AeliteEncounterData",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Пауза между волнами.",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "WaveHeal",
+    "owner": "AeliteEncounterData",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Награда здоровья после волны. Ноль отключает выдачу.",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "WaveAmmo",
+    "owner": "AeliteEncounterData",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Награда патронов после волны. Ноль отключает выдачу.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WaveAmmoType",
+    "owner": "AeliteEncounterData",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WaveCustomAmmoType",
+    "owner": "AeliteEncounterData",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "SceneRoot",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "StartTrigger",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Activation",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "bStartOnOverlap",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Activation",
+    "scope": "config",
+    "tip": "Запускает бой, когда живой игрок входит в триггер.",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "EncounterData",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter",
+    "scope": "config",
+    "tip": "Данные волн и наград для этой арены.",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "SpawnPoints",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Spawn",
+    "scope": "config",
+    "tip": "Точки появления этой арены. Используются в порядке массива.",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnEncounterStarted",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnEnemySpawned",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnWaveChanged",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnWaveCompleted",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnEncounterCompleted",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnEncounterFailed",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "ActiveEnemies",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "EnemyAssets",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "Enemies",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "Name",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "",
+    "stage": "R21 / R22"
+  },
+  {
+    "name": "OnDefeated",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OnAttackStarted",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OnAttackFinished",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OnEnraged",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Health",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Components",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Body",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Core",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "StompIndicator",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Stomp",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "MaxHealth",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Совместимое начальное здоровье. При PostInitializeComponents перезаписывает максимум компонента Health.",
+    "stage": "R20"
+  },
+  {
+    "name": "MoveSpeed",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Скорость, см/с. При PostInitializeComponents перезаписывает Max Walk Speed.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackRange",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Дальность начала атаки у врага без компонентов.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackDamage",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Урон совместимого режима без компонентов.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackInterval",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Восстановление после замаха в совместимом режиме.",
+    "stage": "R20"
+  },
+  {
+    "name": "WindupTime",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Длительность замаха в совместимом режиме.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackMode",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Attack",
+    "scope": "config",
+    "tip": "Выбор совместимой атаки, если на враге нет компонентов атак.",
+    "stage": "R20"
+  },
+  {
+    "name": "bRanged",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Разрешает дальнюю атаку в режиме Legacy при заданном классе болта.",
+    "stage": "R20"
+  },
+  {
+    "name": "bPhaseTwo",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Разрешает фазу ярости при достижении порога здоровья.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackMontage",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Animation",
+    "scope": "config",
+    "tip": "Монтаж замаха совместимой атаки без компонентов.",
+    "stage": "R20"
+  },
+  {
+    "name": "EnrageHealthFraction",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Доля максимального HP, при которой начинается фаза ярости.",
+    "stage": "R20"
+  },
+  {
+    "name": "EnragedAttackIntervalMultiplier",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Множитель интервала атак в ярости.",
+    "stage": "R20"
+  },
+  {
+    "name": "EnragedBoltSpeedMultiplier",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Множитель скорости болтов в ярости.",
+    "stage": "R20"
+  },
+  {
+    "name": "EnragedCoreScaleMultiplier",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Множитель масштаба Core после перехода в ярость.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackWindupScaleMultiplier",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Множитель масштаба Core на время замаха.",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackRangeTolerance",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Дополнительная дальность проверки попадания после замаха, см.",
+    "stage": "R20"
+  },
+  {
+    "name": "BoltOriginOffset",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "BoltOriginOffsets",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Ranged",
+    "scope": "config",
+    "tip": "По одному болту из каждой локальной точки. Пустой массив оставляет одиночное смещение.",
+    "stage": "R20"
+  },
+  {
+    "name": "MultiBoltSpreadDegrees",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Ranged",
+    "scope": "config",
+    "tip": "Small horizontal spread between simultaneous multi-bolts (degrees).",
+    "stage": "R20"
+  },
+  {
+    "name": "bStompAttack",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Stomp",
+    "scope": "config",
+    "tip": "Выбирает удар по земле в режиме Legacy.",
+    "stage": "R20"
+  },
+  {
+    "name": "StompRadius",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Stomp",
+    "scope": "config",
+    "tip": "Плоский радиус удара по земле.",
+    "stage": "R20"
+  },
+  {
+    "name": "StompKnockback",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Stomp",
+    "scope": "config",
+    "tip": "Горизонтальный импульс при ударе по земле, см/с.",
+    "stage": "R20"
+  },
+  {
+    "name": "StompUpwardBoost",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Stomp",
+    "scope": "config",
+    "tip": "Вертикальный импульс при ударе по земле, см/с.",
+    "stage": "R20"
+  },
+  {
+    "name": "StompIndicatorColor",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy|Stomp",
+    "scope": "config",
+    "tip": "Цвет материала индикатора совместимого удара по земле.",
+    "stage": "R20"
+  },
+  {
+    "name": "DeathEffectScale",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Effects",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "DeathLifeSpan",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Время до удаления актора после смерти.",
+    "stage": "R20"
+  },
+  {
+    "name": "BoltSpeed",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Скорость болта совместимой дальнобойной атаки, см/с.",
+    "stage": "R20"
+  },
+  {
+    "name": "BoltClass",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "config",
+    "tip": "Класс болта совместимой атаки.",
+    "stage": "R20"
+  },
+  {
+    "name": "DeathEffect",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Effects",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "AttackSound",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "Aelite|Audio",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "ActiveAttackComponent",
+    "owner": "AeliteEnemy",
+    "system": "Enemies",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "LeftHand",
+    "owner": "AeliteEnemyDualCaster",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "RightHand",
+    "owner": "AeliteEnemyDualCaster",
+    "system": "Enemies",
+    "category": "Aelite|Enemy",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "SpawnDirection",
+    "owner": "AeliteEnemySpawner",
+    "system": "Enemies",
+    "category": "Aelite|Encounter|Spawn",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "EnemySpawnCollisionHandling",
+    "owner": "AeliteEnemySpawner",
+    "system": "Enemies",
+    "category": "Aelite|Encounter|Spawn",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "SightPerception",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R21"
+  },
+  {
+    "name": "SightConfig",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R21"
+  },
+  {
+    "name": "BehaviorTreeAsset",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Назначенное Behavior Tree. Пустое поле создаёт резервное дерево.",
+    "stage": "R21"
+  },
+  {
+    "name": "DecisionInterval",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Интервал Wait только резервного дерева. В назначенном BT меняй сам узел Wait.",
+    "stage": "R21"
+  },
+  {
+    "name": "DecisionDeviation",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Случайное отклонение Wait резервного дерева.",
+    "stage": "R21"
+  },
+  {
+    "name": "SightRadius",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Дальность обнаружения, см. При владении Pawn переносится в Sight Config.",
+    "stage": "R21"
+  },
+  {
+    "name": "LoseSightRadius",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Дальность потери цели, см. При владении Pawn не меньше Sight Radius.",
+    "stage": "R21"
+  },
+  {
+    "name": "PeripheralVisionAngle",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Половина угла обзора, градусы. При владении Pawn переносится в Sight Config.",
+    "stage": "R21"
+  },
+  {
+    "name": "bStopOnLostSight",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Прерывает бой при потере цели зрением.",
+    "stage": "R21"
+  },
+  {
+    "name": "MinimumAcceptanceRadius",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Минимальный радиус принятия цели при приближении, см.",
+    "stage": "R21"
+  },
+  {
+    "name": "AcceptanceRangeFraction",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Доля дальности атак для радиуса приближения.",
+    "stage": "R21"
+  },
+  {
+    "name": "TargetActorKey",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "Aelite|AI",
+    "scope": "config",
+    "tip": "Имя Object-ключа Blackboard, совместимого с AeliteCharacter.",
+    "stage": "R21"
+  },
+  {
+    "name": "RuntimeTree",
+    "owner": "AeliteEnemyController",
+    "system": "Enemies",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R21"
+  },
+  {
+    "name": "OnStarted",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OnExecuted",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OnFinished",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OnInterrupted",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Range",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "config",
+    "tip": "Максимальная дистанция до цели для начала атаки.",
+    "stage": "R20"
+  },
+  {
+    "name": "RangeTolerance",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "config",
+    "tip": "Дополнительная дистанция при проверке попадания после замаха.",
+    "stage": "R20"
+  },
+  {
+    "name": "Damage",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "config",
+    "tip": "Урон при попадании.",
+    "stage": "R20"
+  },
+  {
+    "name": "WindupDuration",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "config",
+    "tip": "Время от начала атаки до попытки попадания.",
+    "stage": "R20"
+  },
+  {
+    "name": "Cooldown",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "config",
+    "tip": "Восстановление после завершения замаха.",
+    "stage": "R20"
+  },
+  {
+    "name": "Priority",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack",
+    "scope": "config",
+    "tip": "Из доступных атак ИИ выбирает наибольший приоритет.",
+    "stage": "R20"
+  },
+  {
+    "name": "Timing",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Timing",
+    "scope": "config",
+    "tip": "Когда выполняется атака: по таймеру, по маркеру или в активном окне Montage.",
+    "stage": "R20"
+  },
+  {
+    "name": "ActionMarker",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Timing",
+    "scope": "config",
+    "tip": "Имя игрового маркера или окна в Montage.",
+    "stage": "R20"
+  },
+  {
+    "name": "Montage",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Presentation",
+    "scope": "config",
+    "tip": "Необязательный Montage замаха на скелете врага.",
+    "stage": "R20"
+  },
+  {
+    "name": "WindupSound",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Presentation",
+    "scope": "config",
+    "tip": "Звук начала атаки.",
+    "stage": "R20"
+  },
+  {
+    "name": "ExecuteEffect",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Presentation",
+    "scope": "config",
+    "tip": "Эффект в момент выполнения атаки.",
+    "stage": "R20"
+  },
+  {
+    "name": "EffectSocket",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Presentation",
+    "scope": "config",
+    "tip": "Сокет эффекта. Пустое имя использует положение врага.",
+    "stage": "R20"
+  },
+  {
+    "name": "ActionPlayback",
+    "owner": "AeliteEnemyAttackComponent",
+    "system": "Enemies",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Collision",
+    "owner": "AeliteEnemyBolt",
+    "system": "Enemies",
+    "category": "Aelite|Bolt",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Visual",
+    "owner": "AeliteEnemyBolt",
+    "system": "Enemies",
+    "category": "Aelite|Bolt",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Movement",
+    "owner": "AeliteEnemyBolt",
+    "system": "Enemies",
+    "category": "Aelite|Bolt",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "ProjectileClass",
+    "owner": "AeliteEnemyRangedAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Projectile",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "ProjectileSpeed",
+    "owner": "AeliteEnemyRangedAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Projectile",
+    "scope": "config",
+    "tip": "Скорость в сантиметрах в секунду.",
+    "stage": "R20"
+  },
+  {
+    "name": "MuzzleSockets",
+    "owner": "AeliteEnemyRangedAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Projectile",
+    "scope": "config",
+    "tip": "По одному болту из каждого сокета Skeletal Mesh. Пустой массив оставляет точки смещения.",
+    "stage": "R20"
+  },
+  {
+    "name": "OriginOffset",
+    "owner": "AeliteEnemyRangedAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Projectile",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "OriginOffsets",
+    "owner": "AeliteEnemyRangedAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Projectile",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "SpreadDegrees",
+    "owner": "AeliteEnemyRangedAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Projectile",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Radius",
+    "owner": "AeliteEnemyStompAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Stomp",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "Knockback",
+    "owner": "AeliteEnemyStompAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Stomp",
+    "scope": "config",
+    "tip": "Скорость в сантиметрах в секунду.",
+    "stage": "R20"
+  },
+  {
+    "name": "UpwardBoost",
+    "owner": "AeliteEnemyStompAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Stomp",
+    "scope": "config",
+    "tip": "Скорость в сантиметрах в секунду.",
+    "stage": "R20"
+  },
+  {
+    "name": "TelegraphColor",
+    "owner": "AeliteEnemyStompAttackComponent",
+    "system": "Enemies",
+    "category": "Aelite|Attack|Stomp",
+    "scope": "config",
+    "tip": "",
+    "stage": "R20"
+  },
+  {
+    "name": "PickupSphere",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "AnimationSphere",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "VisualMesh",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "AllowedPickerClass",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Класс актора и его наследники, которым разрешён подбор.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupEffectClass",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Класс эффекта, например здоровье, броня или патроны.",
+    "stage": "R22"
+  },
+  {
+    "name": "Payload",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Количество награды и необязательный класс оружия.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupRadius",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Радиус сферы подбора, см. Применяется из настроек актора.",
+    "stage": "R22"
+  },
+  {
+    "name": "bDestroyOnPickup",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Уничтожает предмет после успешного подбора.",
+    "stage": "R22"
+  },
+  {
+    "name": "RespawnDelay",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Время до повторного появления, с. Ноль оставляет предмет недоступным.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupMesh",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Меш предмета. При Construction и BeginPlay передаётся визуальному компоненту.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupMaterial",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Материал слота 0. Пустое поле сохраняет материал меша.",
+    "stage": "R22"
+  },
+  {
+    "name": "MeshScale",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Масштаб визуального меша.",
+    "stage": "R22"
+  },
+  {
+    "name": "MeshOffset",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Смещение меша относительно точки подбора, см.",
+    "stage": "R22"
+  },
+  {
+    "name": "MeshRotation",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Относительное вращение меша, градусы.",
+    "stage": "R22"
+  },
+  {
+    "name": "bAutoCenterMeshBounds",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Компенсирует смещение центра границ меша относительно его pivot.",
+    "stage": "R22"
+  },
+  {
+    "name": "HoverHeight",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Высота меша над точкой подбора, см.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupSound",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Audio",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "bAnimateIdle",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Animation",
+    "scope": "config",
+    "tip": "Разрешает покачивание и вращение предмета в зоне активации.",
+    "stage": "R22"
+  },
+  {
+    "name": "IdleUpdateInterval",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Animation",
+    "scope": "config",
+    "tip": "Интервал обновления анимации таймером, с.",
+    "stage": "R22"
+  },
+  {
+    "name": "AnimationRadius",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Animation",
+    "scope": "config",
+    "tip": "Радиус активации анимации, см. Ноль разрешает её в любом месте.",
+    "stage": "R22"
+  },
+  {
+    "name": "BobAmplitude",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Animation",
+    "scope": "config",
+    "tip": "Амплитуда вертикального покачивания, см.",
+    "stage": "R22"
+  },
+  {
+    "name": "BobSpeed",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Animation",
+    "scope": "config",
+    "tip": "Скорость фазы покачивания, рад/с.",
+    "stage": "R22"
+  },
+  {
+    "name": "SpinSpeedDeg",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Animation",
+    "scope": "config",
+    "tip": "Скорость вращения, град/с.",
+    "stage": "R22"
+  },
+  {
+    "name": "OnPickupCollected",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "OnPickupRespawned",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "CachedEffect",
+    "owner": "AelitePickupBase",
+    "system": "Pickups",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "Amount",
+    "owner": "AelitePickupPayload",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AmmoType",
+    "owner": "AelitePickupPayload",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CustomAmmoType",
+    "owner": "AelitePickupPayload",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Имя пользовательского пула патронов. / Custom ammo pool identifier.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AnimationSphere",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "IdleAnimationInterval",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "AnimationRadius",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Радиус активации анимации, см. Ноль разрешает её в любом месте.",
+    "stage": "R22"
+  },
+  {
+    "name": "OnPickedUp",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupSphere",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "WeaponMesh",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WeaponClass",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Класс выдаваемого оружия. / Weapon class granted on pickup.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "PickupMesh",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Меш предмета. При Construction и BeginPlay передаётся визуальному компоненту.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupMeshOffset",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Смещение меша относительно точки подбора, см.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupMeshRotation",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Относительный поворот меша, градусы.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupMaterial",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup|Visual",
+    "scope": "config",
+    "tip": "Материал слота 0. Пустое поле сохраняет материал меша.",
+    "stage": "R22"
+  },
+  {
+    "name": "WeaponSlotIndex",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Предпочтительный индекс слота от 0 до 9. Фактический слот определяет инвентарь.",
+    "stage": "R22"
+  },
+  {
+    "name": "DisplayName",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "MeshScale",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Масштаб визуального меша.",
+    "stage": "R22"
+  },
+  {
+    "name": "HoverHeight",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Высота меша над точкой подбора, см.",
+    "stage": "R22"
+  },
+  {
+    "name": "PickupRadius",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Радиус сферы подбора, см. Применяется из настроек актора.",
+    "stage": "R22"
+  },
+  {
+    "name": "bAnimateIdle",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Разрешает покачивание и вращение предмета в зоне активации.",
+    "stage": "R22"
+  },
+  {
+    "name": "BobAmplitude",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Амплитуда вертикального покачивания, см.",
+    "stage": "R22"
+  },
+  {
+    "name": "BobSpeed",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Скорость фазы покачивания, рад/с.",
+    "stage": "R22"
+  },
+  {
+    "name": "SpinSpeedDeg",
+    "owner": "AeliteWeaponPickup",
+    "system": "Pickups",
+    "category": "Aelite|Pickup",
+    "scope": "config",
+    "tip": "Скорость вращения, град/с.",
+    "stage": "R22"
+  },
+  {
+    "name": "OnSwayJumped",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Sway",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnSwayDashed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Sway",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnWeaponChanged",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnDashChargesChanged",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Movement",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnMeatHookStateChanged",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnMantleStarted",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnMantleFinished",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnTacticalMenuChanged",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|UI",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnMeleeHit",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnWeaponWheelChanged",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "OnInventoryChanged",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "WeaponPivot",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Sway",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "WeaponSwayComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Sway",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "HealthComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Components",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "FirstPersonCamera",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Camera",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "FirstPersonArms",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Viewmodel",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "AnimatedView",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Animation",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R18"
+  },
+  {
+    "name": "StartingWeaponAsset",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "StartingWeaponSlot",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "DuplicatePickupAmmo",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "bPreloadWeaponAnimations",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "bStartUnarmed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "Spawn unarmed in boxing stance until picking up a weapon in the world",
+    "stage": "R22"
+  },
+  {
+    "name": "WeaponSlots",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "Десять слотов оружия. Первый элемент массива соответствует слоту 1.",
+    "stage": "R22"
+  },
+  {
+    "name": "OwnedWeapons",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "WeaponWheelTimeDilation",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "Slow-motion time scale while holding Q weapon wheel",
+    "stage": "R22"
+  },
+  {
+    "name": "MeleeDamage",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "Урон одного удара кулаком.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeleeRange",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "Дальность удара кулаком.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeleeCooldown",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "Минимальное время между ударами кулаком.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeleeTraceRadius",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "Радиус сферы проверки попадания кулаком.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeleeTraceChannel",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "Канал коллизии удара кулаком.",
+    "stage": "R17"
+  },
+  {
+    "name": "BoxerArmsMesh",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "Меш рук в режиме кулаков.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "BoxerAnimClass",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WalkSpeed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Movement",
+    "scope": "config",
+    "tip": "Скорость ходьбы, см/с. Сейчас при BeginPlay перезаписывает Max Walk Speed компонента движения и применяется при окончании дэша.",
+    "stage": "R17"
+  },
+  {
+    "name": "MaxJumpCount",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Movement",
+    "scope": "config",
+    "tip": "Максимум прыжков. При BeginPlay передаётся в JumpMaxCount персонажа.",
+    "stage": "R17"
+  },
+  {
+    "name": "AirJumpZVelocity",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Movement",
+    "scope": "config",
+    "tip": "Вертикальная скорость дополнительного прыжка, см/с. Ноль использует Jump Z Velocity компонента движения.",
+    "stage": "R17"
+  },
+  {
+    "name": "MaxDashCharges",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Dash",
+    "scope": "config",
+    "tip": "Максимальное количество зарядов рывка.",
+    "stage": "R17"
+  },
+  {
+    "name": "DashSpeed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Dash",
+    "scope": "config",
+    "tip": "Скорость рывка, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "DashDuration",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Dash",
+    "scope": "config",
+    "tip": "Длительность активного рывка.",
+    "stage": "R17"
+  },
+  {
+    "name": "DashRechargeTime",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Dash",
+    "scope": "config",
+    "tip": "Время восстановления одного заряда рывка.",
+    "stage": "R17"
+  },
+  {
+    "name": "bAllowAirDash",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Dash",
+    "scope": "config",
+    "tip": "Разрешает рывок в воздухе.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookRange",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Максимальная дальность крюка.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookConeDegrees",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Половина угла поиска целей вокруг прицела.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookPullSpeed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Скорость притяжения к цели, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookStrafeSpeed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Боковая скорость раскачивания, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookVerticalLift",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Вертикальный подъём при притяжении, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookUpwardBoost",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Дополнительная вертикальная скорость при движении вперёд на крюке, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookJumpBoost",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Дополнительная скорость вверх при отцеплении прыжком, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookReleaseDistance",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Дистанция автоматического отцепления от центра цели, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookCooldown",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Задержка до повторного использования крюка.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookMaxDuration",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Предельное время зацепа, с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookInertiaAccel",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Скорость сглаживания боковой инерции крюка.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookMinRange",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Цели ближе этой дистанции не захватываются.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookDistanceWeight",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Вес дистанции при оценке подходящей цели.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookReleaseUpMultiplier",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Множитель вертикального движения при отцеплении.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookTraceChannel",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Канал проверки препятствий на пути к цели.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookTargetTypes",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Объектные каналы, используемые поиском цели.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookTargetTag",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Необязательный тег актора, за который можно зацепиться.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookSocket",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Сокет начала визуальной цепи на FP-меше.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookChainOffset",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Смещение начала визуальной цепи камеры при отсутствии сокета.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookChainThickness",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Множитель толщины визуальной цепи.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookChainMeshLength",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "config",
+    "tip": "Длина исходного меша цепи для вычисления масштаба, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookChain",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "bEnableMantle",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Разрешает автоматический подъём на уступ.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleDuration",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Длительность подъёма на уступ.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleReach",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Дальность поиска уступа вперёд.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleMinHeight",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Минимальная высота уступа над стопами.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleMaxHeight",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Максимальная высота уступа над стопами.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleExitSpeed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Скорость выхода на уступ, см/с.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleProbeInterval",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Интервал поиска уступа при движении вперёд в воздухе.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleForwardThreshold",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Минимальная величина ввода вперёд для проверки уступа.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleChestHeight",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Высота передней проверки стены над стопами, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleWallNormalMaxZ",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Максимальная вертикальная составляющая нормали препятствия.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleTopNormalMinZ",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Минимальная вертикальная составляющая нормали поверхности приземления.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleTopProbeRadiusFactor",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Множитель радиуса проверки поверхности уступа.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleTopProbeOffset",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Смещение точки верхней проверки, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleTopProbeExtraHeight",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Дополнительная высота верхней проверки, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleTopProbeBelow",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Глубина поиска поверхности ниже контрольной точки, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleLandingGap",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Отступ капсулы от поверхности уступа, см.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleClearanceScale",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Масштаб капсулы при проверке свободного места.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleVerticalEase",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Показатель интерполяции вертикального подъёма.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleForwardEase",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Показатель интерполяции перемещения вперёд.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleForwardDelay",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Доля времени подъёма до начала перемещения вперёд.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleVerticalSpeedMultiplier",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Множитель хода вертикальной интерполяции.",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleTraceChannel",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "config",
+    "tip": "Канал поиска стены и верха уступа.",
+    "stage": "R17"
+  },
+  {
+    "name": "MouseSensitivity",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Camera",
+    "scope": "config",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "bEnableRecoilCompensation",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "Включает автоматический возврат камеры после отдачи.",
+    "stage": "R17"
+  },
+  {
+    "name": "RecoilCompensationFraction",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "Доля компенсируемой отдачи. Ноль отключает компенсацию, единица возвращает полный угол.",
+    "stage": "R17"
+  },
+  {
+    "name": "RecoilCompensationDelay",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "Задержка перед автокомпенсацией в секундах.",
+    "stage": "R17"
+  },
+  {
+    "name": "RecoilCompensationSpeed",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "Скорость плавной компенсации отдачи.",
+    "stage": "R17"
+  },
+  {
+    "name": "bEnableFireCameraShake",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Enable procedural camera shake when firing weapons.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeIntensity",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Множитель амплитуды тряски камеры при выстреле.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeDuration",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Длительность тряски при выстреле.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeFrequency",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Частота колебаний камеры при выстреле, Гц.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeLocationAxes",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Смещение камеры по локальным осям в сантиметрах: X вперёд, Y вправо, Z вверх.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeRotationAxes",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Амплитуда наклона, поворота и крена камеры в градусах.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeDecayExponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Показатель затухания тряски. Значение 1 даёт линейное затухание.",
+    "stage": "R17"
+  },
+  {
+    "name": "FireShakeStackLimit",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "config",
+    "tip": "Предел накопления тряски при серии выстрелов.",
+    "stage": "R17"
+  },
+  {
+    "name": "DashComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Dash",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "CameraFeedbackComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|CameraShake",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "MeatHookComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|MeatHook",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "MantleComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Parkour",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "WeaponInventoryComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "MeleeComponent",
+    "owner": "AeliteCharacter",
+    "system": "Player",
+    "category": "Aelite|Melee",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "SlotName",
+    "owner": "AeliteWeaponSlotStub",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WeaponAsset",
+    "owner": "AeliteWeaponSlotStub",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "PreviewMeshAsset",
+    "owner": "AeliteWeaponSlotStub",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bAvailableAtStart",
+    "owner": "AeliteWeaponSlotStub",
+    "system": "Player",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "Make this slot selectable from spawn. Its weapon is created only on first selection.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "Timing",
+    "owner": "AeliteMeleeComponent",
+    "system": "Player",
+    "category": "Aelite|Melee|Timing",
+    "scope": "config",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "HitMontage",
+    "owner": "AeliteMeleeComponent",
+    "system": "Player",
+    "category": "Aelite|Melee|Timing",
+    "scope": "config",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "ActionPlayback",
+    "owner": "AeliteMeleeComponent",
+    "system": "Player",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R17"
+  },
+  {
+    "name": "EquippedWeapon",
+    "owner": "AeliteWeaponInventoryComponent",
+    "system": "Player",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "AvailableSlotClasses",
+    "owner": "AeliteWeaponInventoryComponent",
+    "system": "Player",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R22"
+  },
+  {
+    "name": "Slots",
+    "owner": "AeliteDecalSubsystem",
+    "system": "Subsystems",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R24"
+  },
+  {
+    "name": "bUseDesignerAppearance",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "Aelite|HUD Appearance",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleGroup",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleImage",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleShadow",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleGlowImage",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HookGroup",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HookImage",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HookShadow",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HookGlowImage",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CompassGroup",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CompassLine",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ObjectiveMarker",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ObjectiveLabel",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CompassTicks",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CompassLabels",
+    "owner": "AeliteCombatOverlayWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bUseDesignerAppearance",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "Aelite|HUD Appearance",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "EmptyDashPip",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "Aelite|HUD Appearance",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RootRetainer",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "LayoutCanvas",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "VitalsGroup",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoGroup",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RetainerMID",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HpBarGlow",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HpBarFill",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorBarGlow",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorBarFill",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HpValueText",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorValueText",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashGlow0",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashGlow1",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashGlow2",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashPip0",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashPip1",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashPip2",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashGlows",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashPips",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoGlowImg",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MagValueText",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ResValueText",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoBottomLabel",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "BulletIconImage",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "FallbackText",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CachedPipFull",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CachedPipEmpty",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DesignerReadyPips",
+    "owner": "AeliteCurvedHUDWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "OnRespawnRequested",
+    "owner": "AeliteDeathScreenWidget",
+    "system": "UI",
+    "category": "Aelite|UI",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DeathTitleText",
+    "owner": "AeliteDeathScreenWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RespawnFrame",
+    "owner": "AeliteDeathScreenWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RespawnButton",
+    "owner": "AeliteDeathScreenWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RespawnButtonText",
+    "owner": "AeliteDeathScreenWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "VisorFrame",
+    "owner": "AeliteScreenFeedbackWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HealthFlashGroup",
+    "owner": "AeliteScreenFeedbackWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorFlashGroup",
+    "owner": "AeliteScreenFeedbackWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HitMarkerGroup",
+    "owner": "AeliteScreenFeedbackWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "KillMarkerGroup",
+    "owner": "AeliteScreenFeedbackWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawNativeHUD",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Visibility",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawVisor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "Показывает рамку визора вне вкладки Tab.",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawCompass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Visibility",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReferenceHUDScale",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "Overall scale multiplier for the minimalist visor HUD.",
+    "stage": "R23"
+  },
+  {
+    "name": "VisorCurveIntensity",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "HUDGlowIntensity",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "bUseCurvedRetainerHUD",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|CurvedHUD",
+    "scope": "config",
+    "tip": "Wrap outer HUD elements (HP/ARMOR/DASH & AMMO) in a URetainerBox with curved UV distortion.",
+    "stage": "R23"
+  },
+  {
+    "name": "CurvedHUDMaterial",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Материал ретейнера для совместимого вида. В Designer-режиме используется материал виджета.",
+    "stage": "R23"
+  },
+  {
+    "name": "CurvedHUDWidgetClass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|CurvedHUD",
+    "scope": "config",
+    "tip": "Widget Blueprint панели здоровья, брони, дэша и патронов. Пустое поле оставляет исходную раскладку.",
+    "stage": "R23"
+  },
+  {
+    "name": "CombatOverlayWidgetClass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "Widget Blueprint прицела, крюка, компаса и цели. Пустое поле скрывает виджет.",
+    "stage": "R23"
+  },
+  {
+    "name": "ScreenFeedbackWidgetClass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponWheelWidgetClass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "Widget Blueprint колеса оружия. Пустое поле скрывает виджет.",
+    "stage": "R23"
+  },
+  {
+    "name": "DeathScreenWidgetClass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "Widget Blueprint экрана смерти. Пустое поле скрывает виджет.",
+    "stage": "R23"
+  },
+  {
+    "name": "TacticalMenuWidgetClass",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CurvedHUDAmount",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Кривизна совместимого вида. В Designer-режиме настраивается материал RetainerBox.",
+    "stage": "R23"
+  },
+  {
+    "name": "CurvedHUDEdgeZoom",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Масштаб по краям совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "VitalsOffset",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Смещение нижней панели совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "VitalsScale",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Масштаб нижней панели совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "HPGlow",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Свечение здоровья совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorGlow",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Свечение брони совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "DashGlow",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Свечение зарядов совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoOffset",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Смещение панели патронов совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoScale",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Масштаб панели патронов совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoGlow",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Свечение патронов совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleOffset",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Смещение прицела совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleScale",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Масштаб прицела совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleGlow",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Свечение прицела совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Цвет прицела совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookEmblemOffset",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Смещение значка крюка совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookEmblemScale",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Масштаб значка крюка совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookEmblemGlow",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Свечение значка крюка совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookEmblemColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Legacy Widget Appearance",
+    "scope": "config",
+    "tip": "Цвет значка крюка совместимого вида.",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawReticle",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Visibility",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawDamageFlash",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "Показывает вспышки потери HP и поглощения урона бронёй.",
+    "stage": "R23"
+  },
+  {
+    "name": "HUDSmallFont",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HUDLargeFont",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PanelColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "BarColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "FrameColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TextColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HealthColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "AccentColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CriticalColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DimColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Style",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HUDMargin",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HealthPanelSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "AmmoPanelSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "BottomPanelOffset",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "CompassHalfWidth",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WheelCardSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WheelDeadZone",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponMenuColumns",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bUseCustomWeaponMenuEntries",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponMenuEntries",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "Display order and placement of real weapon slots. Enable Use Custom Weapon Menu Entries to use this list.",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponMenuRowHeight",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponMenuCellGap",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bCustomPreviewPanel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DefaultWeaponMenuSlot",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewPanelPosition",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewPanelSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bCustomDetailsPanel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DetailsPanelPosition",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DetailsPanelSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawHitMarker",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "Показывает маркер нанесённого урона активного оружия.",
+    "stage": "R23"
+  },
+  {
+    "name": "bDrawHookBar",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Reticle",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleRadius",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleArmLength",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleArmGap",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "ReticleThickness",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookBarSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookBarOffset",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "MapTabLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponsTabLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CharacterTabLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ReloadingLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "UnarmedLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DashLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "HookedLabel",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "HealthBarSegments",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorBarSegments",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "MaxAmmoBarSegments",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Compatibility",
+    "scope": "config",
+    "tip": "Совместимое поле. Подтверждённого нативного потребителя нет. Сохранено для существующих Blueprint до R23.",
+    "stage": "R23"
+  },
+  {
+    "name": "WheelRadiusFraction",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Layout",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HitMarkerDuration",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "Время отображения маркера после попадания или добивания.",
+    "stage": "R23"
+  },
+  {
+    "name": "HealthFlashDuration",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "Длительность затухания вспышки здоровья.",
+    "stage": "R23"
+  },
+  {
+    "name": "ArmorFlashDuration",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "Длительность затухания вспышки брони.",
+    "stage": "R23"
+  },
+  {
+    "name": "CriticalHealthFraction",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WarningHealthFraction",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Feedback",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DeathTitle",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RespawnTitle",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DefaultObjectiveText",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Text",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bIncludeWorldStaticMeshes",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapIncludeTag",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapExcludeTag",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapMaxBoxes",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapMinimumBoxSize",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapInitialRotation",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapRollSpeed",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapFitFraction",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapOrbitKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapResetKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapRollLeftKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapRollRightKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapZoomInKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapZoomOutKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanUpKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanDownKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanLeftKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanRightKey",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapZoomMin",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapZoomMax",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapZoomStep",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanSpeed",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapOrbitSensitivity",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Map",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponSpinSensitivity",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioLightIntensity",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioZoomFactor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioWidth",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioHeight",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponCaptureRate",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioFOV",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioLightColor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponPreviewPitchLimit",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "Aelite|UI|Weapons",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CombatOverlayWidget",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ScreenFeedbackWidget",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponWheelWidget",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DeathScreenWidget",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TacticalMenuWidget",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CachedMenuEntries",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SelectedPreviewMesh",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SelectedPreviewTexture",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudGlowSoftTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudBarFillTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudBarGlowTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudPipFullTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudPipEmptyTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudCrosshairTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudHookIconTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudHookArcSegTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudHookArcFrameTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudBulletIconTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "HudVisorOverlayTex",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CurvedHUDWidget",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioActor",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioPivot",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioMesh",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioCapture",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioLight",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponStudioRT",
+    "owner": "AeliteWeaponTestHUD",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WheelGuides",
+    "owner": "AeliteWeaponWheelWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CenterTitle",
+    "owner": "AeliteWeaponWheelWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CenterHint",
+    "owner": "AeliteWeaponWheelWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "Cards",
+    "owner": "AeliteWeaponWheelWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CardFills",
+    "owner": "AeliteWeaponWheelWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CardLabels",
+    "owner": "AeliteWeaponWheelWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "Index",
+    "owner": "AeliteTacticalButton",
+    "system": "UI",
+    "category": "Aelite|Menu",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "OnIndexClicked",
+    "owner": "AeliteTacticalButton",
+    "system": "UI",
+    "category": "Aelite|Menu",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bUseDesignerWeaponLayout",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu",
+    "scope": "config",
+    "tip": "Использовать позиции и размеры элементов Designer для вкладки WEAPONS.",
+    "stage": "R23"
+  },
+  {
+    "name": "bUseHUDStyle",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "OnTabSelected",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "OnWeaponSelected",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PixelLayout",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MenuBackground",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TabGroup",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPanel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPlot",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapSurface",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapSectorLabel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPositionLabel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapHelpLabel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MapPlayerLabel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponsPanel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SkillsPanel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewPanel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DetailsPanel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewSurface",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewLoading",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewStatus",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewHint",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "EmptyWeapons",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "RigLabel",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DetailsText",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponTitle",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponAvailability",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponAmmo",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponMode",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "WeaponDamage",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TabButtons",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TabLabels",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TabLines",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TabGlows",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SlotButtons",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SlotLabels",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SlotLines",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SlotGlows",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "CurrentPreview",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "FrameColor",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu|Palette",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "DimColor",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu|Palette",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "TextColor",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu|Palette",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "AccentColor",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu|Palette",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PanelColor",
+    "owner": "AeliteTacticalMenuWidget",
+    "system": "UI",
+    "category": "Aelite|Menu|Palette",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "SlotNumber",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Weapon Menu",
+    "scope": "config",
+    "tip": "Actual inventory slot: 1 to 10 (key 0 selects slot 10).",
+    "stage": "R23"
+  },
+  {
+    "name": "bVisible",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Weapon Menu",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "LabelOverride",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Weapon Menu",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bCustomPlacement",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Weapon Menu",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "Position",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Weapon Menu",
+    "scope": "config",
+    "tip": "Normalized position within the entire WEAPONS content area, top left = (0,0).",
+    "stage": "R23"
+  },
+  {
+    "name": "Size",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Weapon Menu",
+    "scope": "config",
+    "tip": "Normalized button width and height within the WEAPONS content area.",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewMeshAsset",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewTextureAsset",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewMeshOverride",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "PreviewTexture",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "bUseTexturePreview",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MeshScale",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "MeshOffset",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "Additional mesh translation after automatic centering, in preview studio world units.",
+    "stage": "R23"
+  },
+  {
+    "name": "InitialRotation",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "ZoomMultiplier",
+    "owner": "AeliteWeaponMenuEntry",
+    "system": "UI",
+    "category": "Preview",
+    "scope": "config",
+    "tip": "",
+    "stage": "R23"
+  },
+  {
+    "name": "OnDryFire",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Animation",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "OnAmmoChanged",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "OnFired",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "OnPump",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Sway",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "OnImpact",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AnimationSet",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Animation",
+    "scope": "config",
+    "tip": "Combined mesh, Animation Blueprint, clips and visual timing. Clear to use the standard viewmodel.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "SwayProfile",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Sway",
+    "scope": "config",
+    "tip": "Optional procedural viewmodel profile for this weapon.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WeaponName",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "Имя оружия в интерфейсе.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bSupportsMeatHook",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bTestPlaceholder",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "Визуальная заглушка слота. Выстрел и перезарядка отключены.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bMagazineReload",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Перезаряжает магазин одной операцией. Без флага патроны вставляются по одному.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WeaponRoot",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "WeaponMesh",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "Muzzle",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AlternateHookKey",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Modes",
+    "scope": "config",
+    "tip": "Клавиша крюка для второго режима только с этим оружием. / Use this hook key for secondary fire only while equipped.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "EmptyReloadSeconds",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Время перезарядки пустого магазина, с. Ноль оставляет обычное время. / Empty magazine reload time in seconds, zero uses the regular delay.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bUseAimOriginForProjectiles",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Weapon",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "DamageTypeClass",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Damage",
+    "scope": "config",
+    "tip": "Класс типа урона по умолчанию, если режим его не задаёт. / Default damage type class when mode leaves it empty.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "FireInterval",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Shotgun",
+    "scope": "config",
+    "tip": "Минимальный интервал между подтверждёнными выстрелами обоих режимов.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MagazineCapacity",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Максимум патронов в магазине.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bAutoReload",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Запускает перезарядку при пустом магазине и наличии запаса.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bManualReloadAllowed",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Разрешает перезарядку по команде игрока.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AmmoType",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Выберите общий пул из AmmoPoolComponent игрока. / Choose a shared pool on the player’s AmmoPoolComponent.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CustomAmmoType",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Имя пользовательского пула патронов. / Custom ammo pool identifier.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bDrawDirectlyFromPool",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Включено — расход из Ammo Pool игрока за выстрел без магазина. Выключено — пул пополняет магазин при перезарядке. / On spends the player pool per shot. Off draws from the pool when refilling the magazine.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MultiBarrelKickMultiplier",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "PumpDelay",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Shotgun",
+    "scope": "config",
+    "tip": "Задержка перед звуком помпы в процедурном режиме.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bEnablePump",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Shotgun",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "ReloadStartDelay",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Время до первой вставки при перезарядке таймером.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "ShellInsertTime",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "config",
+    "tip": "Интервал между вставками при поштучной перезарядке.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CameraKickPitch",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CameraKickYaw",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Recoil",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "FireSound",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Audio",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "PumpSound",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Audio",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "ReloadSound",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Audio",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "DrySound",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Audio",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleFlashLight",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleEffect",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bEnableMuzzleLight",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Emit a brief dynamic point light when firing.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bUseMuzzleLightComponentSettings",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleLightColor",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Цвет вспышки. / Flash color.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleLightIntensity",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Яркость в канделах при настройке светом из оружия. / Flash intensity in candelas when using weapon settings.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleLightRadius",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Радиус действия вспышки, см. / Flash attenuation radius, cm.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleLightSourceRadius",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Радиус источника вспышки, см. / Flash source radius, cm.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleLightDuration",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Длительность подсветки после выстрела.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleLightLocalOffset",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Effects|MuzzleLight",
+    "scope": "config",
+    "tip": "Смещение источника вспышки относительно направления выстрела, см.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bFireOnNotify",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Animation|Action Timing",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "FireActionMontage",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Animation|Action Timing",
+    "scope": "config",
+    "tip": "Монтаж при выстреле по маркеру Fire.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bReloadOnNotify",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Animation|Action Timing",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "ReloadActionMontage",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Animation|Action Timing",
+    "scope": "config",
+    "tip": "Монтаж перезарядки с маркером InsertRound.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "PrimaryFireMode",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Modes",
+    "scope": "config",
+    "tip": "Класс основного режима огня (UAeliteProjectileFireMode / UAeliteHitscanFireMode и их Blueprint-наследники).",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AlternateFireMode",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Modes",
+    "scope": "config",
+    "tip": "Необязательный класс режима для вызова Try Alternate Fire.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "OwningCharacter",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MagazineAmmo",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bReloading",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "Aelite|Ammo",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "ActionPlayback",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "PrimaryModeInstance",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AlternateModeInstance",
+    "owner": "AeliteWeaponBase",
+    "system": "Weapons",
+    "category": "",
+    "scope": "state",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "ImpactEffect",
+    "owner": "AeliteHitscanFireMode",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Impact",
+    "scope": "config",
+    "tip": "",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactDecal",
+    "owner": "AeliteHitscanFireMode",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Impact",
+    "scope": "config",
+    "tip": "",
+    "stage": "R19"
+  },
+  {
+    "name": "ProjectileClass",
+    "owner": "AeliteProjectileFireMode",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Projectile",
+    "scope": "config",
+    "tip": "Класс физического снаряда этого режима.",
+    "stage": "R19"
+  },
+  {
+    "name": "ProjectilesPerShot",
+    "owner": "AeliteProjectileFireMode",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Projectile",
+    "scope": "config",
+    "tip": "Число снарядов за выстрел. Расход патронов задаётся отдельно.",
+    "stage": "R19"
+  },
+  {
+    "name": "ProjectileSpeed",
+    "owner": "AeliteProjectileFireMode",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Projectile",
+    "scope": "config",
+    "tip": "Начальная скорость снаряда, см/с.",
+    "stage": "R19"
+  },
+  {
+    "name": "ProjectileLifetime",
+    "owner": "AeliteProjectileFireMode",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Projectile",
+    "scope": "config",
+    "tip": "Предельное время жизни снаряда.",
+    "stage": "R19"
+  },
+  {
+    "name": "RoundsPerShot",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode",
+    "scope": "config",
+    "tip": "Количество патронов на одно подтверждённое выполнение.",
+    "stage": "R19"
+  },
+  {
+    "name": "AimRange",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode",
+    "scope": "config",
+    "tip": "Дальность поиска точки прицеливания.",
+    "stage": "R19"
+  },
+  {
+    "name": "Damage",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode",
+    "scope": "config",
+    "tip": "Урон одной дробины или одного попадания лучом.",
+    "stage": "R19"
+  },
+  {
+    "name": "SpreadHalfAngle",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode",
+    "scope": "config",
+    "tip": "Половина угла конуса разброса.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MuzzleSocket",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Presentation",
+    "scope": "config",
+    "tip": "Необязательный сокет дула. По умолчанию используется компонент Muzzle.",
+    "stage": "R19"
+  },
+  {
+    "name": "ShotMontage",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Presentation",
+    "scope": "config",
+    "tip": "Монтаж выстрела этого режима. Может содержать маркер Fire.",
+    "stage": "R19"
+  },
+  {
+    "name": "ShotSound",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Presentation",
+    "scope": "config",
+    "tip": "Переопределяет основной звук выстрела.",
+    "stage": "R19"
+  },
+  {
+    "name": "ShotEffect",
+    "owner": "AeliteWeaponFireModeBase",
+    "system": "Weapons",
+    "category": "Aelite|Fire Mode|Presentation",
+    "scope": "config",
+    "tip": "Переопределяет эффект вспышки у дула.",
+    "stage": "R19"
+  },
+  {
+    "name": "CollisionSphere",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Projectile",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R19"
+  },
+  {
+    "name": "PelletVisual",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Projectile",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R19"
+  },
+  {
+    "name": "ProjectileMovement",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Projectile",
+    "scope": "visible",
+    "tip": "",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactSound",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Звук столкновения дробины.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactSoundConcurrency",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Ограничение одновременных звуков попадания.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactSoundVolume",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Множитель громкости попадания.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactPitchRange",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Диапазон случайной высоты тона попадания.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactDecalSizeRange",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Минимальный и максимальный размер декали, см.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactDecalDepth",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Глубина проекции декали, см.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactDecalOffset",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Смещение декали по нормали поверхности, см.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactEffectOffset",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Смещение эффекта по нормали поверхности, см.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactEffectScale",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Масштаб эффекта попадания.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactDecalMaterial",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Материал декали на статической геометрии.",
+    "stage": "R19"
+  },
+  {
+    "name": "ImpactEffect",
+    "owner": "AeliteProjectile",
+    "system": "Weapons",
+    "category": "Aelite|Impact",
+    "scope": "config",
+    "tip": "Эффект попадания.",
+    "stage": "R19"
+  },
+  {
+    "name": "bRefillAllAmmo",
+    "owner": "AeliteCustomPickupEffect",
+    "system": "Pickups",
+    "category": "Ammo",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AmmoAmount",
+    "owner": "AeliteCustomPickupEffect",
+    "system": "Pickups",
+    "category": "Ammo",
+    "scope": "config",
+    "tip": "Количество патронов для добавления (0 = не трогать патроны). / Number of rounds to add (0 = skip ammo).",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AmmoType",
+    "owner": "AeliteCustomPickupEffect",
+    "system": "Pickups",
+    "category": "Ammo",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CustomAmmoType",
+    "owner": "AeliteCustomPickupEffect",
+    "system": "Pickups",
+    "category": "Ammo",
+    "scope": "config",
+    "tip": "Имя пользовательского пула патронов. / Custom ammo pool identifier.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "UpgradeId",
+    "owner": "AeliteUpgradeTotem",
+    "system": "Progression",
+    "category": "Aelite|Totem",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AmmoType",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Тип общего пула патронов. / Shared ammo pool type.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CustomAmmoName",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Имя пользовательского пула патронов. / Custom ammo pool identifier.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CurrentAmmo",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Текущее количество патронов в пуле. / Current ammo count in this pool.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "MaxAmmo",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Максимальная вместимость пула. / Maximum ammo capacity for this pool.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "Pools",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Список общих пулов патронов игрока. / List of shared ammo pools for the player.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "bAutoCreateMissingPool",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Автоматически создавать отсутствующий пул при пополнении. / Auto-create a missing pool when adding ammo.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AutoCreatedPoolMaxAmmo",
+    "owner": "AeliteAmmoPoolComponent",
+    "system": "Player",
+    "category": "Aelite|AmmoPool",
+    "scope": "config",
+    "tip": "Максимальный запас для автоматически созданного пула. / Max capacity for an auto-created pool.",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "AmmoType",
+    "owner": "AeliteProgressionComponent",
+    "system": "Progression",
+    "category": "Aelite|Progression|Upgrades",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  },
+  {
+    "name": "CustomAmmoName",
+    "owner": "AeliteProgressionComponent",
+    "system": "Progression",
+    "category": "Aelite|Progression|Upgrades",
+    "scope": "config",
+    "tip": "",
+    "stage": "Pool / Boxer"
+  }
+]

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Уровни, арены и волны · Aelite · coldwake</title>
+  <meta name="description" content="Уровни, арены и волны. Руководства по игровым системам Aelite для геймдизайнеров.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#090e18">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <script>try{const d=document.documentElement;for(const key of ['theme','rail','view']){const value=localStorage.getItem('cw.'+key);if(value)d.dataset[key]=value}}catch{}</script>
+  <link rel="stylesheet" href="assets/style.css">
+  
+  <script src="assets/app.js" defer></script>
+</head>
+<body id="top" data-page="guide-02" data-title="Уровни, арены и волны" data-public="https://vergil-lab.github.io/ColdWake-Docx/">
+  <a href="#main" class="skip">Перейти к содержанию</a>
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol><symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></symbol><symbol id="i-book-a" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="m8 13 4-7 4 7" /><path d="M9.1 11h5.7" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></symbol><symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" /><path d="m7 16.5-4.74-2.85" /><path d="m7 16.5 5-3" /><path d="M7 16.5v5.17" /><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" /><path d="m17 16.5-5-3" /><path d="m17 16.5 4.74-2.85" /><path d="M17 16.5v5.17" /><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" /><path d="M12 8 7.26 5.15" /><path d="m12 8 4.74-2.85" /><path d="M12 13.5V8" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-corner-down-left" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" /><path d="m9 10-5 5 5 5" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol><symbol id="i-github" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"></path></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol><symbol id="i-layers-3" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><path d="M2 5h20" /><path d="M6 12h12" /><path d="M9 19h6" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-notebook-tabs" viewBox="0 0 24 24"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-panel-left-close" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m16 15-3-3 3-3" /></symbol><symbol id="i-panel-left-open" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="m14 9 3 3-3 3" /></symbol><symbol id="i-panels-top-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></symbol><symbol id="i-person-standing" viewBox="0 0 24 24"><path d="M12 8v6" /><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21" /><path d="M5 6s3.5 2 7 2 7-2 7-2" /><circle cx="12" cy="4" r="1" fill="currentColor" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol><symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5" /><path d="M19 7h-9" /><circle cx="17" cy="17" r="3" /><circle cx="7" cy="7" r="3" /></symbol><symbol id="i-skull" viewBox="0 0 24 24"><path d="m12.5 17-.5-1-.5 1z" /><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="12" r="1" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol></svg>
+  <aside id="sidebar" aria-label="Навигация по документации">
+    <div class="brand-row"><a href="index.html" class="brand"><img src="assets/mark.svg" alt="" width="40" height="37">coldwake</a>
+      <button type="button" class="icon-button mobile-only" aria-label="Закрыть меню" title="Закрыть меню" data-close-nav><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <nav id="sections" aria-label="Разделы">
+      <div class="nav-group">
+        <a class="nav-link " href="index.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layout-grid"/></svg><span>Обзор</span></a><a class="nav-link " href="start.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-rocket"/></svg><span>Быстрый старт</span></a>
+        <div class="nav-folder parent-active">
+      <div class="nav-parent"><a class="nav-link " href="manual.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-open"/></svg><span>Руководство</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Руководство»" title="Подразделы «Руководство»" data-toggle="nav-manual" aria-controls="nav-manual" aria-expanded="true"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-manual" ><a class="nav-link " href="guide-01.html"><span>01  Карта проекта и первая проверка</span></a><a class="nav-link " href="guide-02.html" aria-current="page"><span>02  Уровни, арены и волны</span></a><a class="nav-link " href="guide-03.html"><span>03  Персонаж, камера и ближний бой</span></a><a class="nav-link " href="guide-04.html"><span>04  Здоровье, награды и прогресс</span></a><a class="nav-link " href="guide-05.html"><span>05  Оружие, слоты и боезапас</span></a><a class="nav-link " href="guide-06.html"><span>06  Модели и анимация</span></a><a class="nav-link " href="guide-07.html"><span>07  Враги, атаки и боссы</span></a><a class="nav-link " href="guide-08.html"><span>08  Подбор, добыча и объекты мира</span></a><a class="nav-link " href="guide-09.html"><span>09  Интерфейс DarkMateria</span></a><a class="nav-link " href="guide-10.html"><span>10  Музыка и настройки</span></a><a class="nav-link " href="guide-11.html"><span>11  Проверка перед передачей</span></a><a class="nav-link " href="guide-12.html"><span>12  Звук в игре и интерфейсе</span></a><a class="nav-link " href="guide-13.html"><span>13  Контроллеры, анимация и проверка настроек</span></a><a class="nav-link " href="guide-14.html"><span>14  Стандарт Unreal-First: настройка без C++</span></a></div>
+    </div>
+        <a class="nav-link " href="tasks.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-zap"/></svg><span>Быстрые ответы</span></a>
+      </div>
+      <div class="nav-group"><h2>Игровые системы</h2>
+      <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
+    </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="ui.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panels-top-left"/></svg><span>Интерфейс</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Интерфейс»" title="Подразделы «Интерфейс»" data-toggle="nav-ui" aria-controls="nav-ui" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-ui" hidden><a class="nav-link " href="darkmateria.html"><span>Виджеты DarkMateria</span></a></div>
+    </div><a class="nav-link " href="audio.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-audio-lines"/></svg><span>Звук</span></a><a class="nav-link " href="settings.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span>Настройки</span></a></div>
+      <div class="nav-group"><h2>Справочники</h2>
+        <a class="nav-link " href="cheatsheet.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-notebook-tabs"/></svg><span>Шпаргалка</span></a><a class="nav-link " href="glossary.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-book-a"/></svg><span>Словарь</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="details.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-settings-2"/></svg><span>Панель Details</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Панель Details»" title="Подразделы «Панель Details»" data-toggle="nav-details" aria-controls="nav-details" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-details" hidden><a class="nav-link " href="properties.html"><span>Свойства Details</span></a><a class="nav-link " href="priorities.html"><span>Приоритеты настроек</span></a></div>
+    </div>
+        <a class="nav-link " href="authoring.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-boxes"/></svg><span>Создание контента</span></a>
+        <div class="nav-folder">
+      <div class="nav-parent"><button class="nav-link nav-toggle" data-toggle="nav-development" aria-controls="nav-development" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-code-xml"/></svg><span>Разработка</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-development" hidden><a class="nav-link " href="structure.html"><span>Структура проекта</span></a><a class="nav-link " href="classes.html"><span>Карта классов</span></a><a class="nav-link " href="architecture.html"><span>Архитектура</span></a><a class="nav-link " href="unreal-first.html"><span>Инструменты Unreal</span></a><a class="nav-link " href="standards.html"><span>Стандарты C++ и Blueprint</span></a><a class="nav-link " href="build.html"><span>Сборка и тестирование</span></a><a class="nav-link " href="maintenance.html"><span>Сопровождение</span></a><a class="nav-link " href="acceptance.html"><span>Ручная проверка</span></a></div>
+    </div>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://github.com/Vergil-lab/ColdWake-Docx" class="repo" target="_blank" rel="noopener noreferrer" aria-label="Репозиторий на GitHub, новая вкладка"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <button type="button" class="icon-button desktop-only" aria-label="Свернуть меню" title="Свернуть меню" data-collapse><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panel-left-close"/></svg></button>
+    </div>
+  </aside><div class="scrim" data-close-nav hidden></div>
+  <div class="shell">
+    <header class="topbar"><div class="bar-content">
+    <button type="button" class="icon-button mobile-only" aria-label="Открыть меню" title="Открыть меню" data-open-nav aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand mobile-only" href="index.html"><img src="assets/mark.svg" width="32" height="30" alt="">coldwake</a>
+    <button type="button" class="icon-button open-rail" aria-label="Развернуть меню" title="Развернуть меню" data-collapse><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-panel-left-open"/></svg></button>
+    <button class="search-launch" data-search aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+      <svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-search"/></svg><span>Поиск по документации</span> <kbd>Ctrl K</kbd>
+    </button>
+    <div class="top-actions">
+      <a aria-label="Закладки" class="bookmarks-link" href="saved.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"/></svg><span>Закладки</span><small id="save-count" hidden></small></a>
+      <span class="divider"></span>
+      <button type="button" class="icon-button theme" data-theme-button title="Светлая тема" aria-label="Светлая тема"><svg width="20" height="20" class="icon for-dark" aria-hidden="true"><use href="#i-sun"/></svg><svg width="20" height="20" class="icon for-light" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div></header>
+    <main id="main" tabindex="-1" class="content reading"><div class="reading-layout">
+      <header class="page-head">
+    <div class="page-tools"><nav aria-label="Хлебные крошки" class="crumbs"><a class="" href="index.html">Обзор</a><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg><a class="" href="manual.html">Руководство</a><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg><span>Глава 02</span></nav><div class="page-buttons"><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="" data-label="" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"/></svg></button><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link=""><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"/></svg></button></div></div>
+    <h1>Уровни, арены и волны</h1>
+  </header>
+      <aside class="on-page">
+    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#21-как-собрать-уровень-с-двумя-аренами">2.1 Как собрать уровень с двумя аренами</a><a class="toc-level-0" href="#22-точка-появления-и-контроль-прохода">2.2 Точка появления и контроль прохода</a><a class="toc-level-0" href="#23-как-настроить-темп-и-состав-волн">2.3 Как настроить темп и состав волн</a><a class="toc-level-1" href="#примеры-данных-из-encountersdata">Примеры данных из Encounters/Data</a><a class="toc-level-0" href="#24-как-связать-цель-ворота-и-выход">2.4 Как связать цель, ворота и выход</a><a class="toc-level-0" href="#25-события-и-восстановление-боя">2.5 События и восстановление боя</a><a class="toc-level-0" href="#26-training--маршрут-бои-и-добыча">2.6 Training · маршрут, бои и добыча</a><a class="toc-level-1" href="#как-изменить-маршрут-и-не-перекрыть-проход">Как изменить маршрут и не перекрыть проход</a><a class="toc-level-1" href="#где-настроить-бой-и-возврат-после-смерти">Где настроить бой и возврат после смерти</a><a class="toc-level-1" href="#как-менять-стационарные-предметы-и-дроп-отдельно">Как менять стационарные предметы и дроп отдельно</a><a class="toc-level-0" href="#27-training--старт-оружие-и-тотем">2.7 Training · старт, оружие и тотем</a><a class="toc-level-1" href="#как-разместить-оружие">Как разместить оружие</a><a class="toc-level-1" href="#как-настроить-один-выбор-за-победу">Как настроить один выбор за победу</a><a class="toc-level-1" href="#как-проверить-результат">Как проверить результат</a><a class="toc-level-0" href="#28-training--стычки-без-ворот">2.8 Training · стычки без ворот</a><a class="toc-level-1" href="#как-перенести-стычку-на-другой-участок">Как перенести стычку на другой участок</a><a class="toc-level-1" href="#как-проверить-награду">Как проверить награду</a></nav></details>
+    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#21-как-собрать-уровень-с-двумя-аренами">2.1 Как собрать уровень с двумя аренами</a><a class="toc-level-0" href="#22-точка-появления-и-контроль-прохода">2.2 Точка появления и контроль прохода</a><a class="toc-level-0" href="#23-как-настроить-темп-и-состав-волн">2.3 Как настроить темп и состав волн</a><a class="toc-level-1" href="#примеры-данных-из-encountersdata">Примеры данных из Encounters/Data</a><a class="toc-level-0" href="#24-как-связать-цель-ворота-и-выход">2.4 Как связать цель, ворота и выход</a><a class="toc-level-0" href="#25-события-и-восстановление-боя">2.5 События и восстановление боя</a><a class="toc-level-0" href="#26-training--маршрут-бои-и-добыча">2.6 Training · маршрут, бои и добыча</a><a class="toc-level-1" href="#как-изменить-маршрут-и-не-перекрыть-проход">Как изменить маршрут и не перекрыть проход</a><a class="toc-level-1" href="#где-настроить-бой-и-возврат-после-смерти">Где настроить бой и возврат после смерти</a><a class="toc-level-1" href="#как-менять-стационарные-предметы-и-дроп-отдельно">Как менять стационарные предметы и дроп отдельно</a><a class="toc-level-0" href="#27-training--старт-оружие-и-тотем">2.7 Training · старт, оружие и тотем</a><a class="toc-level-1" href="#как-разместить-оружие">Как разместить оружие</a><a class="toc-level-1" href="#как-настроить-один-выбор-за-победу">Как настроить один выбор за победу</a><a class="toc-level-1" href="#как-проверить-результат">Как проверить результат</a><a class="toc-level-0" href="#28-training--стычки-без-ворот">2.8 Training · стычки без ворот</a><a class="toc-level-1" href="#как-перенести-стычку-на-другой-участок">Как перенести стычку на другой участок</a><a class="toc-level-1" href="#как-проверить-награду">Как проверить награду</a></div>
+      <a class="jump-up" href="#top"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg>К началу</a>
+    </nav></aside>
+      <article class="article">
+<h2 id="21-как-собрать-уровень-с-двумя-аренами">2.1 Как собрать уровень с двумя аренами<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="21-как-собрать-уровень-с-двумя-аренами"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="21-как-собрать-уровень-с-двумя-аренами" data-label="2.1 Как собрать уровень с двумя аренами" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p><strong>Цель</strong> — пройти из комнаты A в B и открыть финальный выход. Для первого прогона достаточно одного врага в каждой комнате. Так проще отличить ошибку маршрута от ошибки сложной волны.</p>
+<ol>
+<li>Создай карту через <strong>File → New Level</strong> или копию тестовой карты. Сохрани её под собственным именем. У копии проверь уже размещённые директоры, триггеры и цели в World Outliner.</li>
+<li>В <strong>World Settings → <a class="term" href="glossary.html#gamemode" data-note="Класс с правилами игры для карты. В его поле Default Pawn Class выбирают персонажа, за которого начнётся игра." data-term="GameMode" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">GameMode</a> Override</strong> выбери <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteGameMode</code> или его дочерний класс. Для проверки своего персонажа задай его в <strong>Default Pawn Class</strong> дочернего GameMode.</li>
+<li>Сделай две комнаты с проходом. Поставь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">PlayerStart</code> до входа в A. Проверь, что капсула свободна, пол блокирует Pawn, а игрок не появляется внутри триггера.</li>
+<li>Накрой обе комнаты и проход <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">NavMeshBoundsVolume</code>. Нажми P во вьюпорте вне <a class="term" href="glossary.html#pie" data-note="Запуск игры в редакторе Unreal Engine. В Debug Filter можно выбрать активного персонажа и проверить, какой Blueprint используется." data-term="PIE" data-detail="health.html#настройка-в-unreal-editor" aria-haspopup="dialog">PIE</a>. Убедись, что зелёная область непрерывна в дверном проёме и под точками появления.</li>
+<li>Создай два <a class="term" href="glossary.html#data-asset" data-note="Ресурс с настройками, который можно использовать в нескольких местах. Например, две арены могут брать состав волн из одного файла и вести бой независимо." data-term="Data Asset" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Data Asset</a> типа <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounterData</code>. В Waves → Enemy Assets добавь по одному классу из <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Development/Enemies/TestKit/Training</code>. В A выбери <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Melee</code>, в B — <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Ranged</code>.</li>
+<li>Размести <strong>Aelite <a class="term" href="glossary.html#encounter-director" data-note="Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора." data-term="Encounter Director" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Encounter Director</a></strong> и <strong>Aelite Enemy Spawner</strong> в каждой комнате. Назови их так, чтобы различать A и B. Назначь каждому директору его данные и локальные точки в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SpawnPoints</code> через пипетку.</li>
+<li>У обоих директоров включи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bStartOnOverlap</code>. Передвинь и растяни коробку <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StartTrigger</code> поперёк входа в свою комнату. Для запуска по сценарию выключи флаг и вызови <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StartEncounter</code> с живым персонажем.</li>
+<li>Поставь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterGate</code> в проходе и укажи директор A. У финального <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterExit</code> укажи B. Связи целей и переход на другую карту разобраны в <a href="guide-02.html#24-как-связать-цель-ворота-и-выход" title="2.4 Как связать цель, ворота и выход">§2.4</a>.</li>
+</ol>
+<h2 id="22-точка-появления-и-контроль-прохода">2.2 Точка появления и контроль прохода<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="22-точка-появления-и-контроль-прохода"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="22-точка-появления-и-контроль-прохода" data-label="2.2 Точка появления и контроль прохода" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 1 · Что проверить, Что должно произойти"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Что проверить</th>
+<th scope="col" role="columnheader">Что должно произойти</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Что проверить" role="cell">Transform спавнера</td>
+<td data-label="Что должно произойти" role="cell">Масштаб 1, 1, 1. Стрелка определяет поворот. Вокруг достаточно места для капсулы выбранного врага.</td>
+</tr>
+<tr role="row">
+<td data-label="Что проверить" role="cell">Spawn Points</td>
+<td data-label="Что должно произойти" role="cell">Первый враг каждой волны начинает с первой точки. Если врагов больше, точки используются по кругу. Повтор ссылки меняет частоту появления в этой точке.</td>
+</tr>
+<tr role="row">
+<td data-label="Что проверить" role="cell">Коллизия при спавне</td>
+<td data-label="Что должно произойти" role="cell">Проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">EnemySpawnCollisionHandling</code>. Строгий запрет спавна при пересечении может прервать встречу. Освободи точку или выбери подходящее правило.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><strong>Приёмка</strong></p>
+<p>В A появляется один боец ближнего боя. Победа открывает проход. В B появляется стрелок. Победа включает выход. Если обе волны запустились вместе, проверь границы StartTrigger и ссылки на директоров.</p>
+</blockquote>
+<h2 id="23-как-настроить-темп-и-состав-волн">2.3 Как настроить темп и состав волн<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="23-как-настроить-темп-и-состав-волн"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="23-как-настроить-темп-и-состав-волн" data-label="2.3 Как настроить темп и состав волн" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_FoundryWaves</code> или свою копию. В <strong>Waves</strong> порядок элементов задаёт последовательность волн. В каждом элементе <code>Name</code> задаёт название, а <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">EnemyAssets</code> содержит упорядоченные ссылки на классы <a class="term" href="glossary.html#blueprint" data-note="Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint." data-term="Blueprint" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">Blueprint</a>. Повтори один класс трижды, чтобы создать трёх врагов этого типа.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Поле, Стартовое значение, Действие"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Поле</th>
+<th scope="col" role="columnheader">Стартовое значение</th>
+<th scope="col" role="columnheader">Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SpawnIntervalSeconds</code></td>
+<td data-label="Стартовое значение" role="cell">0 с</td>
+<td data-label="Действие" role="cell">Ноль создаёт доступную группу сразу. При 1 с первый враг появляется сразу, следующий через секунду.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MaxConcurrentEnemies</code></td>
+<td data-label="Стартовое значение" role="cell">0</td>
+<td data-label="Действие" role="cell">Ноль снимает лимит живых в этой волне. При 2 остальные ждут свободного места.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WaveDelay</code></td>
+<td data-label="Стартовое значение" role="cell">6 с</td>
+<td data-label="Действие" role="cell">Пауза между волнами всего набора. Для валидации укажи не менее 0,1 с.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WaveHeal</code></td>
+<td data-label="Стартовое значение" role="cell">35 HP</td>
+<td data-label="Действие" role="cell">При завершении волны лечит живого участника до его максимума. Ноль отключает выдачу.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WaveAmmo</code></td>
+<td data-label="Стартовое значение" role="cell">15</td>
+<td data-label="Действие" role="cell">Wave Ammo Type выбирает пул. Награда поступает один раз за волну даже без оружия. Ноль отключает выдачу.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bForceEngageSpawnedEnemies</code></td>
+<td data-label="Стартовое значение" role="cell">Включено</td>
+<td data-label="Действие" role="cell">Директор сразу передаёт участника боя контроллеру созданного врага.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Как проверить интервал.</strong> На копии арены задай пять одинаковых врагов, интервал 1 с и лимит 0. Не убивай их первые пять секунд. Должны появиться все пять. Затем повтори с лимитом 2. Третий ждёт гибели одного из первых двух и очередного интервала.</p>
+<p><strong>Как читать счётчик.</strong> <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetRemainingEnemies</code> складывает живых и очередь. При лимите 2 в начале из пяти врагов можно видеть двух при счётчике 5. Для числа живых возьми длину <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetActiveEnemies</code>.</p>
+<h3 id="примеры-данных-из-encountersdata">Примеры данных из Encounters/Data<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="примеры-данных-из-encountersdata"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="примеры-данных-из-encountersdata" data-label="Примеры данных из Encounters/Data" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Набор, Точки, Состав, Всего, Пауза"><table data-cols="5" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Набор</th>
+<th scope="col" role="columnheader">Точки</th>
+<th scope="col" role="columnheader">Состав</th>
+<th scope="col" role="columnheader">Всего</th>
+<th scope="col" role="columnheader">Пауза</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Набор" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Training/DA_Training_01…05</code></td>
+<td data-label="Точки" role="cell">5 × 8</td>
+<td data-label="Состав" role="cell">2 / 2 / 3 / 3 / 3 волны</td>
+<td data-label="Всего" role="cell">107</td>
+<td data-label="Пауза" role="cell">5 с</td>
+</tr>
+<tr role="row">
+<td data-label="Набор" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_FoundryWaves</code></td>
+<td data-label="Точки" role="cell">9</td>
+<td data-label="Состав" role="cell">5, 6, 6, 7, 8, 5</td>
+<td data-label="Всего" role="cell">37</td>
+<td data-label="Пауза" role="cell">8 с</td>
+</tr>
+</tbody>
+</table></div>
+<p>В Training пять основных арен (<a href="guide-02.html#26-training--маршрут-бои-и-добыча" title="2.6 Training · маршрут, бои и добыча">§2.6</a>) и четыре стычки по желанию (<a href="guide-02.html#28-training--стычки-без-ворот" title="2.8 Training · стычки без ворот">§2.8</a>). В шестой волне Foundry выходят Warden, Gunner и три Runner.</p>
+<blockquote class="note">
+<p><strong>Что считать</strong></p>
+<p>107 и 37 — состав основных арен. Ещё 17 врагов в Training вызывают тотемы (<a href="guide-02.html#28-training--стычки-без-ворот" title="2.8 Training · стычки без ворот">§2.8</a>). Сверь Spawn Points директора. Враги, поставленные вручную, в его счётчик не входят.</p>
+</blockquote>
+<h2 id="24-как-связать-цель-ворота-и-выход">2.4 Как связать цель, ворота и выход<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="24-как-связать-цель-ворота-и-выход"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="24-как-связать-цель-ворота-и-выход" data-label="2.4 Как связать цель, ворота и выход" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<ol>
+<li>Размести <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterGate</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterObjective</code>. Укажи Encounter через пипетку. Там, где нужен выход, добавь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterExit</code> с тем же Encounter и выбери его в поле Exit цели.</li>
+<li>Настрой положение ворот и границы Box выхода. Ворота реагируют на завершение встречи. Выход должен сработать один раз после входа живого игрока в активную область.</li>
+<li>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterObjective</code> задай тексты ожидания, боя, паузы и выхода. Для босса проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BossDisplayName</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">PhaseOneText</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">EnragedText</code>. Цель передаётся через GameMode в <a class="term" href="glossary.html#hud" data-note="Интерфейс поверх игрового мира. За боевые индикаторы Dark Materia отвечает виджет WBP_DarkMateriaHUD." data-term="HUD" data-detail="ui.html#активный-интерфейс-dark-materia" aria-haspopup="dialog">HUD</a>.</li>
+<li>Для перехода на Foundry введи в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">NextMap</code> полный путь пакета без расширения и суффикса объекта. Для финала на той же карте оставь поле пустым и используй <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnExitReached</code>.</li>
+</ol>
+<p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Maps/Slice/L_Slice02_Foundry</code></p>
+<blockquote class="note">
+<p><strong>Несколько арен</strong></p>
+<p>У GameMode одна текущая цель. Дай право обновлять её только активной арене. При параллельных боях заранее определи приоритет сообщений и условие передачи управления следующей цели.</p>
+</blockquote>
+<h2 id="25-события-и-восстановление-боя">2.5 События и восстановление боя<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="25-события-и-восстановление-боя"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="25-события-и-восстановление-боя" data-label="2.5 События и восстановление боя" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 4 · Событие директора, Когда реагировать"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Событие директора</th>
+<th scope="col" role="columnheader">Когда реагировать</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnEncounterStarted</code></td>
+<td data-label="Когда реагировать" role="cell">Старт принят. Здесь удобно сменить цель и начать боевую музыку.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnEnemySpawned</code></td>
+<td data-label="Когда реагировать" role="cell">Получен конкретный Enemy. Здесь можно подписаться на его здоровье и фазу.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnWaveChanged</code></td>
+<td data-label="Когда реагировать" role="cell">Номер волны от 1 и число оставшихся меняются также после убийств. Пара 0, 0 при сбое не означает победу.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnWaveCompleted</code></td>
+<td data-label="Когда реагировать" role="cell">Завершена одна волна. Если она последняя, следом придёт завершение встречи.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnEncounterCompleted</code></td>
+<td data-label="Когда реагировать" role="cell">Все волны пройдены. Разреши выход или продолжение сценария.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnEncounterFailed</code></td>
+<td data-label="Когда реагировать" role="cell">Прочитай Reason. При неудачном создании или неожиданном уничтожении врага очередь очищается. Награда за сорванную волну не выдаётся.</td>
+</tr>
+<tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnEncounterReset</code></td>
+<td data-label="Когда реагировать" role="cell">Директор в Ready, таймеры и участники очищены. Сбрось локальные индикаторы и номер прошлой волны.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p><strong>Проба повторного старта</strong></p>
+<p>На тестовой карте вызови <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ResetEncounter</code> и проверь состояние Ready. Если игрок уже внутри, выйди и войди снова или явно вызови <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StartEncounter(Player)</code>. Для повтора после Failed подключи этот сценарий к событию директора.</p>
+</blockquote>
+<h2 id="26-training--маршрут-бои-и-добыча">2.6 Training · маршрут, бои и добыча<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="26-training--маршрут-бои-и-добыча"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="26-training--маршрут-бои-и-добыча" data-label="2.6 Training · маршрут, бои и добыча" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Maps/Slice/L_Slice01_Training</code>. В World Outliner раскрой Training. Папки 01…05 содержат арены, Link — участки между ними. Жёлтые стрелки ведут к выходу. Надписи SECRET 01…09 отмечают места для будущих наград.</p>
+<h3 id="как-изменить-маршрут-и-не-перекрыть-проход">Как изменить маршрут и не перекрыть проход<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-изменить-маршрут-и-не-перекрыть-проход"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-изменить-маршрут-и-не-перекрыть-проход" data-label="Как изменить маршрут и не перекрыть проход" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>До места выдачи <a class="term" href="glossary.html#db-666" data-note="Двустволка с автоматической перезарядкой из общего запаса Shells. При двух заряженных стволах выпускает 20 дробин, при одном — 10." data-term="DB-666" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">DB-666</a> за воротами 02 используй рампы, прыжки и Shift. Дальше на маршруте есть 34 статических якоря. В Training → Mobility перемещай саму сферу вместе со скобами. Проверь видимость и дальность до 2 600 см.</p>
+<h3 id="где-настроить-бой-и-возврат-после-смерти">Где настроить бой и возврат после смерти<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="где-настроить-бой-и-возврат-после-смерти"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="где-настроить-бой-и-возврат-после-смерти" data-label="Где настроить бой и возврат после смерти" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 5 · Выбор в редакторе, Что проверить"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Выбор в редакторе</th>
+<th scope="col" role="columnheader">Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Выбор в редакторе" role="cell">Encounter → Director</td>
+<td data-label="Что проверить" role="cell"><a class="term" href="glossary.html#encounter-data" data-note="Ресурс с составом волн, паузами и наградами за их прохождение. Одинаковые записи в Enemy Assets добавляют несколько врагов одного класса." data-term="Encounter Data" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Encounter Data</a> ведёт в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/Data/Training</code>. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Training_01</code>…05 меняй Waves и Enemy Assets. В зонах 16, 16, 24, 25 и 26 врагов. Оставь по восемь свободных Spawn Points.</td>
+</tr>
+<tr role="row">
+<td data-label="Выбор в редакторе" role="cell">Respawn Point</td>
+<td data-label="Что проверить" role="cell">Выбери Target Point у входа до триггера. Вход в бой меняет место возрождения в текущей сессии. Пустое поле оставляет прежнюю точку. Начальный Player Start остаётся один.</td>
+</tr>
+<tr role="row">
+<td data-label="Выбор в редакторе" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TestKit/Training</code></td>
+<td data-label="Что проверить" role="cell">В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Development/Enemies/TestKit/Training</code> открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Fan</code> или Lance. В RangedTurret меняй Origin Offsets, Spread Degrees и <a class="term" href="glossary.html#projectile" data-note="Режим стрельбы, в котором оружие создаёт летящий снаряд. Для него задают класс снаряда, скорость и время жизни." data-term="Projectile" data-detail="weapons.html#51-назначить-projectile-и-hitscan" aria-haspopup="dialog">Projectile</a> Speed. У Regent проверь вторую фазу при 50% HP.</td>
+</tr>
+<tr role="row">
+<td data-label="Выбор в редакторе" role="cell">Выход</td>
+<td data-label="Что проверить" role="cell">В первых четырёх секторах выходом служит проход за воротами. Только в пятом есть <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_EncounterExit</code>. Оставь Next Map пустым. В зоне Extraction должна появиться финальная цель.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="как-менять-стационарные-предметы-и-дроп-отдельно">Как менять стационарные предметы и дроп отдельно<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-менять-стационарные-предметы-и-дроп-отдельно"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-менять-стационарные-предметы-и-дроп-отдельно" data-label="Как менять стационарные предметы и дроп отдельно" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>На карту поставь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Supply</code> из <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Pickups/Supplies</code>. Это непрозрачный ящик, аптечка или бронепластина. Они ждут подбора. В <a class="term" href="glossary.html#class-defaults" data-note="Значения по умолчанию для всего класса Blueprint. Если правка не видна на карте, проверь, нет ли своего значения у выбранного экземпляра." data-term="Class Defaults" data-detail="details.html" aria-haspopup="dialog">Class Defaults</a> задай Pickup Mesh и Payload → Amount. По умолчанию это 18 Shells, 28 HP или 22 брони. Проверь, что при полном запасе предмет остаётся.</p>
+<p>В таблицах <a class="term" href="glossary.html#testkit" data-note="Набор шаблонов врагов для проверки боя. Противники Training основаны на бойце ближнего боя, стрелке и тяжёлом враге из этого набора." data-term="TestKit" data-detail="enemies.html#группа-training" aria-haspopup="dialog">TestKit</a> назначай <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Loot</code> из <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Pickups/Drops</code>. Жёлтый патрон даёт 6 Shells, синий плюс — 12 HP, зелёный щит — 10 брони. Pickup Material задаёт полупрозрачность. Initial Life Span ограничивает время на земле и в полёте до 38 с.</p>
+<p>У врага в Drop Component настрой Scatter Impulse и Scatter Lift. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Loot</code> → Flight меняй Bounciness и Friction. Убей врага на расстоянии. Предмет отскакивает от пола, пропускает выстрел и подбирается при подходе. После смерти маркеры головы и турели исчезают сразу.</p>
+<h2 id="27-training--старт-оружие-и-тотем">2.7 Training · старт, оружие и тотем<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="27-training--старт-оружие-и-тотем"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="27-training--старт-оружие-и-тотем" data-label="2.7 Training · старт, оружие и тотем" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Запусти <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">L_Slice01_Training</code> через Play от Player Start. В World Settings → GameMode Override проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteGameMode_Training</code>. В начале видны кулаки. Нажми ЛКМ для удара. Проверь 100 HP, 50 брони и пустые слоты.</p>
+<h3 id="как-разместить-оружие">Как разместить оружие<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-разместить-оружие"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-разместить-оружие" data-label="Как разместить оружие" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>В World Outliner открой Training → Rewards. Перед входом в Dock стоит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_WeaponPickup_VesperD12</code>, за воротами Split — <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_WeaponPickup_DB666</code>. Подойди к модели. Оружие выбирается автоматически. Клавиши 1 и 5 возвращают его после смены.</p>
+<p>В пикапе назначь Weapon Class и <a class="term" href="glossary.html#pickup" data-note="Предмет на карте, который можно подобрать. Сам предмет задаёт вид и радиус подбора, а эффект определяет награду." data-term="Pickup" data-detail="pickups.html#1-назначение" aria-haspopup="dialog">Pickup</a> Mesh. Weapon Slot Index равен 0 или 4. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Player/BP_AeliteCharacter</code> включи Start Unarmed. Оставь Starting Weapon Asset и ссылки Weapon Asset в десяти слотах пустыми. Для готового набора выбери <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Development/Core/BP_AeliteGameMode_LoadoutTest</code>.</p>
+<h3 id="как-настроить-один-выбор-за-победу">Как настроить один выбор за победу<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-настроить-один-выбор-за-победу"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-настроить-один-выбор-за-победу" data-label="Как настроить один выбор за победу" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>Перетащи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Progression/BP_UpgradeTotem</code> между воротами босса и триггером выхода. В Required Encounter пипеткой выбери директора Zenith. Разверни надписи к входу. Подойди на 6 м, наведи центр экрана на предмет и нажми ЛКМ.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 6 · Поле, Что проверить в Details"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Поле</th>
+<th scope="col" role="columnheader">Что проверить в Details</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Options → Upgrade Id</code></td>
+<td data-label="Что проверить в Details" role="cell">Выбери в списке слева направо <a class="term" href="glossary.html#shells" data-note="Общий запас патронов двух дробовиков. Vesper D12 списывает патроны при выстреле, а DB-666 берёт их из запаса при перезарядке." data-term="Shells" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">SHELLS</a>, ARMOR, HEALTH. Источник — Progression Component → Upgrades персонажа из GameMode карты.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell">Stat Type и Value Per Level</td>
+<td data-label="Что проверить в Details" role="cell">SHELLS → Ammo Capacity, Ammo Type = Shells, шаг 12. ARMOR → Max Armor, шаг 25. HEALTH → Max Health, шаг 25.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell">Label и Mesh</td>
+<td data-label="Что проверить в Details" role="cell">Подпиши величину бонуса. При смене модели подстрой Display Transform. Границы наведения задаёт Target Extent.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell">Use Radius и Spacing</td>
+<td data-label="Что проверить в Details" role="cell">Радиус взаимодействия 650 см, шаг между моделями 270 см. Оставь место для обхода сбоку. Проверь прямую видимость.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="как-проверить-результат">Как проверить результат<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-проверить-результат"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-проверить-результат" data-label="Как проверить результат" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<p>За один проход доступна одна бесплатная награда. Лимит Shells увеличится с 48 до 60 и запас получит 12 патронов. Другие варианты поднимают максимум брони до 75 или HP до 125. Сверь валюту и повтори клик. У выбранной модели появится UPGRADED.</p>
+<p>Потрать патрон и проверь остаток после Respawn. Для другого выбора перезапусти Play. Если бонус не выдан, проверь завершение боя, Id, Current Level и Max Level, а для патронов ещё и тип общего пула.</p>
+<h2 id="28-training--стычки-без-ворот">2.8 Training · стычки без ворот<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="28-training--стычки-без-ворот"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="28-training--стычки-без-ворот" data-label="2.8 Training · стычки без ворот" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Пройди первую арену. Под рампой в переходе найди фиолетовый ромб с надписью SKIRMISH. Можно пройти мимо. Чтобы вызвать врагов, подойди на 5,6 м, наведи центр экрана на ромб и нажми ЛКМ. При активации выстрела нет.</p>
+<h3 id="как-перенести-стычку-на-другой-участок">Как перенести стычку на другой участок<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-перенести-стычку-на-другой-участок"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-перенести-стычку-на-другой-участок" data-label="Как перенести стычку на другой участок" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>В World Outliner открой Training → <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">01_Link</code> → Skirmish. Скопируй тотем, директора, четыре точки Spawn и оформление вместе. В поле Encounter нового тотема пипеткой укажи копию директора. Проверь ссылки Spawn Points.</li>
+<li>У директора отключи Start On Overlap и очисти Respawn Point. Оставь проход открытым. Проверь, что от каждой точки на зелёной сетке навигации можно дойти до тотема. Клавиша P показывает сетку.</li>
+<li>Скопируй <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/Data/Training/DA_Skirmish_01</code> и назначь копию в Encounter Data. В Waves → Enemy Assets меняй состав. У четырёх тотемов по одной волне из 3, 4, 5 и 5 врагов TestKit. Интервал 0,85 с, одновременно живы до трёх.</li>
+</ol>
+<h3 id="как-проверить-награду">Как проверить награду<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-проверить-награду"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-проверить-награду" data-label="Как проверить награду" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 7 · Проверка, Что должно произойти"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Проверка</th>
+<th scope="col" role="columnheader">Что должно произойти</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Проверка" role="cell">До старта</td>
+<td data-label="Что должно произойти" role="cell">Запомни число ядер в Tab. Обычная арена и контрольная точка остаются прежними.</td>
+</tr>
+<tr role="row">
+<td data-label="Проверка" role="cell">Отойди дальше 36,5 м</td>
+<td data-label="Что должно произойти" role="cell">Combat Radius ограничивает бой. Противники исчезают, ядер нет. Можно начать заново. Так же проверь смерть.</td>
+</tr>
+<tr role="row">
+<td data-label="Проверка" role="cell">Заверши волну</td>
+<td data-label="Что должно произойти" role="cell">Reward Cores прибавит одно ядро. Проверь Tab и надпись на тотеме. Повторно награда не выдаётся.</td>
+</tr>
+<tr role="row">
+<td data-label="Проверка" role="cell">Смени оружие и возродись</td>
+<td data-label="Что должно произойти" role="cell">Ядро остаётся в прогрессе игрока. Для чистого прогона перезапусти Play.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use Radius задаёт дистанцию нажатия в см. Если меняешь Reward Cores, поправь Ready Label. В Completed Label оставь {Count}. Тотем за Zenith по-прежнему даёт отдельный выбор из <a href="guide-02.html#27-training--старт-оружие-и-тотем" title="2.7 Training · старт, оружие и тотем">§2.7</a>.</p>
+
+        <nav class="chapter-nav" aria-label="Соседние главы"><a href="guide-01.html" class="prev"><small>← Назад</small><span>01 · Карта проекта и первая проверка</span></a><a href="guide-03.html" class="next"><small>Далее →</small><span>03 · Персонаж, камера и ближний бой</span></a></nav>
+      </article>
+    </div></main>
+  </div>
+    <a href="#top" id="back-up" class="icon-button" aria-label="К началу страницы" hidden><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    <dialog id="search-dialog" aria-label="Поиск по документации">
+    <div class="dialog-input"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-search"/></svg><input id="query" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" aria-label="Поисковый запрос" placeholder="Раздел, параметр или Blueprint" type="text" autocomplete="off" spellcheck="false">
+      <button data-close-search><kbd>Esc</kbd> <span class="sr-only">Закрыть поиск</span><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="search-label" id="search-status" role="status"></div>
+    <div id="results" role="listbox" aria-label="Результаты поиска"></div>
+    <div class="search-help"><span>↑ ↓ &nbsp; Выбрать</span><span>↵ &nbsp; Открыть</span><span>Esc &nbsp; Закрыть</span></div>
+  </dialog>
+  <div id="definition" class="popover" role="dialog" aria-labelledby="term-title" hidden>
+    <div class="item-head"><strong id="term-title"></strong><button type="button" class="icon-button" aria-label="Закрыть подсказку" title="Закрыть подсказку" data-close-term><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p></p><a class="text-link">Подробнее<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body></html>

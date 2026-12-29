@@ -1,0 +1,474 @@
+[
+  {
+    "title": "Изменить скорость бега",
+    "category": "Игрок",
+    "path": "BP_AeliteCharacter → Components → Character Movement → Max Walk Speed",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "2. Игрок (HP, броня, движение, добивания, Mantle)",
+    "aliases": [
+      "бег",
+      "ходьба",
+      "движение",
+      "CharacterMovement"
+    ]
+  },
+  {
+    "title": "Настроить двойной прыжок",
+    "category": "Игрок",
+    "path": "BP_AeliteCharacter → Class Defaults → Jump Max Count, Air Jump Z Velocity",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "2. Игрок (HP, броня, движение, добивания, Mantle)",
+    "aliases": [
+      "прыжок в воздухе",
+      "высота прыжка",
+      "двойной прыжок"
+    ]
+  },
+  {
+    "title": "Задать стартовое здоровье и броню",
+    "category": "Игрок",
+    "path": "BP_AeliteCharacter → Components → Health Component → Starting Health, Starting Armor",
+    "file": "Health.md",
+    "section": "Настройка в Unreal Editor",
+    "aliases": [
+      "HP игрока",
+      "стартовые HP",
+      "жизни",
+      "защита",
+      "броня"
+    ]
+  },
+  {
+    "title": "Изменить число зарядов рывка",
+    "category": "Игрок",
+    "path": "BP_AeliteCharacter → Class Defaults → Aelite / Dash → MaxDashCharges",
+    "file": "Player.md",
+    "section": "4. Параметры и где их менять",
+    "aliases": [
+      "дэш",
+      "даш",
+      "Dash",
+      "заряды",
+      "рывок"
+    ]
+  },
+  {
+    "title": "Переместить точку захвата крюка",
+    "category": "Игрок",
+    "path": "World Outliner → Training/Mobility → TR_HookAnchor_XX",
+    "file": "Player.md",
+    "section": "Сферы крюка",
+    "aliases": [
+      "MeatHook",
+      "сфера",
+      "якорь",
+      "крюк",
+      "BP_HookAnchor"
+    ]
+  },
+  {
+    "title": "Добавить оружие в тестовый слот",
+    "category": "Оружие",
+    "path": "BP_AeliteCharacter_LoadoutTest → Class Defaults → Weapon Slots → Weapon Asset",
+    "file": "Player.md",
+    "section": "6.1 Добавить оружие в слот",
+    "aliases": [
+      "стартовое оружие",
+      "инвентарь",
+      "выдать оружие",
+      "слоты",
+      "Available At Start"
+    ]
+  },
+  {
+    "title": "Изменить общий запас патронов",
+    "category": "Оружие",
+    "path": "BP_AeliteCharacter → Components → Ammo Pool Component → Pools → Current Ammo, Max Ammo",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "2. Игрок (HP, броня, движение, добивания, Mantle)",
+    "aliases": [
+      "Shells",
+      "боезапас",
+      "резерв",
+      "дробь",
+      "AmmoPoolComponent"
+    ]
+  },
+  {
+    "title": "Настроить расход патронов и разброс",
+    "category": "Оружие",
+    "path": "Blueprint от AeliteProjectileFireMode → Class Defaults → Rounds Per Shot, Spread Half Angle",
+    "file": "Weapons.md",
+    "section": "5.1 Назначить Projectile и Hitscan",
+    "aliases": [
+      "залп",
+      "дробовик",
+      "расход",
+      "Projectiles Per Shot",
+      "разброс дроби"
+    ]
+  },
+  {
+    "title": "Изменить размер Vesper D12 в кадре",
+    "category": "Оружие",
+    "path": "DA_FP_VesperD12 → View → View FOV",
+    "file": "Weapons.md",
+    "section": "1.1 Vesper D12 и DB-666",
+    "aliases": [
+      "поле зрения",
+      "масштаб",
+      "вид от первого лица",
+      "View Height Offset"
+    ]
+  },
+  {
+    "title": "Изменить цвет кольца при выстреле Vesper D12",
+    "category": "Оружие",
+    "path": "MI_NS_VesperD12_Primary_Ring → Vector Parameter → Energy",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "4. VFX (Niagara) и Camera Shake",
+    "aliases": [
+      "кольцо",
+      "вспышка",
+      "свет",
+      "яркость",
+      "ЛКМ",
+      "Niagara",
+      "VFX"
+    ]
+  },
+  {
+    "title": "Задать здоровье врага",
+    "category": "Враги",
+    "path": "Blueprint врага → Components → Health → Max Health, Starting Health",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "1. Враги (TestKit и Training)",
+    "aliases": [
+      "HP врага",
+      "жизни врага",
+      "здоровье противника"
+    ]
+  },
+  {
+    "title": "Настроить урон и паузу между атаками",
+    "category": "Враги",
+    "path": "Blueprint врага → Components → PrimaryMeleeAttack → Damage, Cooldown",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "1. Враги (TestKit и Training)",
+    "aliases": [
+      "урон врага",
+      "кулдаун",
+      "ближний бой",
+      "перезарядка атаки"
+    ]
+  },
+  {
+    "title": "Ограничить число одновременных атак",
+    "category": "Враги",
+    "path": "BP_AeliteGameMode → bEnableAttackTokens",
+    "file": "Enemies.md",
+    "section": "Кто расходует токены",
+    "aliases": [
+      "токены",
+      "лимит атак",
+      "Token Pool",
+      "стрелки",
+      "бюджет атак"
+    ]
+  },
+  {
+    "title": "Настроить длительность оглушения",
+    "category": "Враги",
+    "path": "Blueprint врага → Components → Stagger → Stagger Duration",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "1. Враги (TestKit и Training)",
+    "aliases": [
+      "стан",
+      "добивание",
+      "оглушение",
+      "Glory Kill"
+    ]
+  },
+  {
+    "title": "Изменить радиус обзора врага",
+    "category": "Враги",
+    "path": "BP_TestKitEnemyController → Class Defaults → Aelite | AI → Sight Radius",
+    "file": "DESIGNER_CHEATSHEET_RU.md",
+    "section": "1. Враги (TestKit и Training)",
+    "aliases": [
+      "зрение ИИ",
+      "обнаружение",
+      "агр",
+      "видимость",
+      "TestKit"
+    ]
+  },
+  {
+    "title": "Изменить состав волны",
+    "category": "Арены",
+    "path": "AeliteEncounterData → Aelite / Wave → Waves → Enemy Assets",
+    "file": "Encounters.md",
+    "section": "Создание арены в Unreal Editor",
+    "aliases": [
+      "волны",
+      "враги на арене",
+      "состав боя",
+      "спавн врагов"
+    ]
+  },
+  {
+    "title": "Назначить точки появления врагов",
+    "category": "Арены",
+    "path": "AeliteEncounterDirector → Spawn Points → AeliteEnemySpawner",
+    "file": "Encounters.md",
+    "section": "Создание арены в Unreal Editor",
+    "aliases": [
+      "спавнер",
+      "точки спавна",
+      "порядок появления"
+    ]
+  },
+  {
+    "title": "Открыть ворота после боя",
+    "category": "Арены",
+    "path": "BP_EncounterGate → Details → Encounter",
+    "file": "Encounters.md",
+    "section": "Ворота, выход и цель уровня",
+    "aliases": [
+      "дверь",
+      "ворота",
+      "выход",
+      "проход",
+      "завершение арены"
+    ]
+  },
+  {
+    "title": "Изменить награду за стычку",
+    "category": "Арены",
+    "path": "BP_SkirmishTotem → Reward Cores",
+    "file": "Encounters.md",
+    "section": "Training · добровольные стычки",
+    "aliases": [
+      "дополнительный бой",
+      "ядра",
+      "тотем",
+      "Training",
+      "UpgradeCores"
+    ]
+  },
+  {
+    "title": "Задать количество HP для новой аптечки",
+    "category": "Пикапы",
+    "path": "BP_Pickup_Health → Class Defaults → Aelite | Pickup → Payload.Amount",
+    "file": "Pickups.md",
+    "section": "5.1 Новая аптечка / броня / патроны (без кода)",
+    "aliases": [
+      "аптечка",
+      "лечение",
+      "восстановление HP",
+      "количество здоровья"
+    ]
+  },
+  {
+    "title": "Вернуть предмет через 30 секунд после подбора",
+    "category": "Пикапы",
+    "path": "BP → bDestroyOnPickup = false, RespawnDelay = 30",
+    "file": "Pickups.md",
+    "section": "5.2 Респавнящийся пикап",
+    "aliases": [
+      "респавн",
+      "повторное появление предмета",
+      "возрождение",
+      "таймер подбора",
+      "повторный подбор"
+    ]
+  },
+  {
+    "title": "Настроить добычу за добивание",
+    "category": "Пикапы",
+    "path": "BP_TestEnemy_Ranged → Drop Component → FinisherDropTable",
+    "file": "Pickups.md",
+    "section": "9. Добыча после смерти и добивания",
+    "aliases": [
+      "дроп",
+      "шанс выпадения",
+      "лут",
+      "Glory Kill",
+      "награда за убийство"
+    ]
+  },
+  {
+    "title": "Заменить улучшения у тотема",
+    "category": "Пикапы",
+    "path": "BP_UpgradeTotem → Options → Upgrade Id",
+    "file": "Player.md",
+    "section": "Старт и одноразовый выбор",
+    "aliases": [
+      "прогрессия",
+      "бонус",
+      "награда",
+      "Zenith",
+      "апгрейд"
+    ]
+  },
+  {
+    "title": "Переместить элемент боевого HUD",
+    "category": "Интерфейс",
+    "path": "WBP_DarkMateriaHUD → Designer → Hierarchy → Details → Slot → Position X/Y",
+    "file": "DarkMateria_UI_Guide.md",
+    "section": "2. Как менять расположение, размеры, шрифты и прозрачность",
+    "aliases": [
+      "раскладка",
+      "положение",
+      "UMG",
+      "размер виджета",
+      "панель здоровья"
+    ]
+  },
+  {
+    "title": "Изменить цвет маркера попадания",
+    "category": "Интерфейс",
+    "path": "WBP_ScreenFeedback → Designer → HitMarkerGroup → Color and Opacity",
+    "file": "UI.md",
+    "section": "Маркер попадания, вспышки и визор",
+    "aliases": [
+      "хитмаркер",
+      "прицел",
+      "отклик",
+      "Hit Marker"
+    ]
+  },
+  {
+    "title": "Добавить запись в журнал",
+    "category": "Интерфейс",
+    "path": "UI/Data/DA_DarkMateriaLogs → Entries",
+    "file": "UI.md",
+    "section": "Как добавить запись LOGS",
+    "aliases": [
+      "текст",
+      "LOGS",
+      "изображение",
+      "меню Tab",
+      "журнал"
+    ]
+  },
+  {
+    "title": "Добавить переназначаемую клавишу",
+    "category": "Интерфейс",
+    "path": "UI/Menus/Settings/DA_SettingsConfig",
+    "file": "Settings.md",
+    "section": "3. Как править без кода",
+    "aliases": [
+      "раскладка клавиш",
+      "управление",
+      "привязки",
+      "бинды",
+      "настройки"
+    ]
+  },
+  {
+    "title": "Заменить анимацию залпа Vesper D12",
+    "category": "Анимация",
+    "path": "ABP_VesperD12 → AnimGraph → WeaponActions → FirePair",
+    "file": "Animation.md",
+    "section": "Дробовики в AnimBP",
+    "aliases": [
+      "AnimBP",
+      "клип",
+      "ПКМ",
+      "парный залп"
+    ]
+  },
+  {
+    "title": "Настроить покачивание оружия при ходьбе",
+    "category": "Анимация",
+    "path": "Animation Set → Sway → Bob",
+    "file": "Animation.md",
+    "section": "Слои Sway и клипы",
+    "aliases": [
+      "качание",
+      "Sway Profile",
+      "анимация ходьбы",
+      "шаги"
+    ]
+  },
+  {
+    "title": "Привязать удар к кадру анимации",
+    "category": "Анимация",
+    "path": "Anim Montage → Add Notify → Montage Notify → Notify Name = Hit",
+    "file": "Animation.md",
+    "section": "Игровые маркеры и окна Montage",
+    "aliases": [
+      "маркер удара",
+      "момент попадания",
+      "синхронизация",
+      "Timing"
+    ]
+  },
+  {
+    "title": "Задать окно попадания",
+    "category": "Анимация",
+    "path": "Anim Montage → Add Notify State → Montage Notify Window",
+    "file": "Animation.md",
+    "section": "Игровые маркеры и окна Montage",
+    "aliases": [
+      "интервал атаки",
+      "анимационное окно",
+      "длительность удара",
+      "AnimNotifyState"
+    ]
+  },
+  {
+    "title": "Заменить звук шагов",
+    "category": "Звук",
+    "path": "BP_AeliteCharacter → Components → FootstepComponent → Aelite → Footsteps → Footstep Cue",
+    "file": "Audio.md",
+    "section": "12.2 Движение персонажа",
+    "aliases": [
+      "шаги",
+      "ботинки",
+      "SC_ArmorFootsteps",
+      "Sound Cue"
+    ]
+  },
+  {
+    "title": "Синхронизировать шаги с анимацией",
+    "category": "Звук",
+    "path": "Animation Set → Timing → Step Contact Phase",
+    "file": "Audio.md",
+    "section": "12.2 Движение персонажа",
+    "aliases": [
+      "касание",
+      "фаза шага",
+      "опора",
+      "шаги"
+    ]
+  },
+  {
+    "title": "Заменить боевую музыку в Training",
+    "category": "Звук",
+    "path": "World Outliner → Training → Audio → TR_LevelMusic → Combat → Track",
+    "file": "Audio.md",
+    "section": "Музыка в Training",
+    "aliases": [
+      "музыка боя",
+      "переходы",
+      "трек",
+      "саундтрек"
+    ]
+  },
+  {
+    "title": "Изменить звук нажатия кнопки",
+    "category": "Звук",
+    "path": "Designer → Button → Details → Style → Sound → Pressed Sound",
+    "file": "Audio.md",
+    "section": "Как заменить звук одной кнопки",
+    "aliases": [
+      "клик",
+      "нажатие",
+      "меню",
+      "озвучка интерфейса",
+      "UMG"
+    ]
+  }
+]
