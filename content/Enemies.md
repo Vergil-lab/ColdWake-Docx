@@ -41,6 +41,9 @@ Blueprint врагов находятся в `/Game/Aelite/Enemies/<Тип>/`, �
   - **Keep Body Indefinitely** (`false` по умолчанию) — отменяет автоматическое удаление (`SetLifeSpan(0)`).
   - При **Hide Actor On Death = false** становятся доступны **Death Montage**, **Death Montage Play Rate**, **Extend Life Span For Death Montage** (`true`), **Enable Ragdoll On Death** (`false`), **Ragdoll After Death Montage** (`false`), **Death Ragdoll Impulse** (`0 см/с`, в TestKit настроено `160 см/с`), **Ragdoll Collision Profile** (`Ragdoll`), а также параметры стабильного рэгдолла и инерции по попаданию:
     - **Use Hit Point For Ragdoll Impulse** (`true`) — использует точную кость, точку и направление последнего выстрела (`OnTakePointDamage` / `RecordLastImpact`).
+    - **Ragdoll Blend In Time** (0,16 с) задаёт длительность смешивания последней позы с физикой. Ноль включает мгновенный переход.
+    - **Ragdoll Movement Retention** (0,75) переносит долю скорости персонажа до остановки AI при немедленной смерти. После завершения Death Montage исходная скорость не переносится.
+    - **Max Ragdoll Downward Ratio** (0,1) ограничивает вертикальную часть толчка вниз. [Пример настройки TestKit](designer.md#как-сделать-падение-врага-плавнее).
     - **Max Ragdoll Upward Ratio** (`0.2`) — ограничивает подъём вверх, чтобы тела не взлетали в воздух.
     - **Ragdoll Body Transfer Fraction** (`0.25`) — доля инерции, передаваемая на корпус при попадании в конечность.
     - **Ragdoll Max Depenetration Velocity** (`80 см/с`) — гасит выталкивание PhysX при пересечении капсул тела и пола.

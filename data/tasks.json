@@ -288,7 +288,41 @@
     ]
   },
   {
-    "title": "Изменить существующую арену через Combat Designer",
+    "title": "Изменить стычку Training в Combat Designer",
+    "category": "Арены",
+    "path": "Outliner → ACD_… → Combat Designer → Открыть → Сохранить → Запечь новую стычку Aelite",
+    "file": "designer.md",
+    "section": "Как изменить стычку Training в Combat Designer",
+    "aliases": [
+      "L_Slice01_Training",
+      "редактировать волны",
+      "Dock",
+      "Split",
+      "Reactor",
+      "Freight",
+      "Zenith",
+      "ACD_Skirmish",
+      "запечь стычку",
+      "подкрепления"
+    ]
+  },
+  {
+    "title": "Настроить плавность падения врага",
+    "category": "Враги",
+    "path": "BP_Training_* → Class Defaults → Aelite → Enemy → Death",
+    "file": "designer.md",
+    "section": "Как сделать падение врага плавнее",
+    "aliases": [
+      "рэгдолл",
+      "ragdoll",
+      "смерть врага",
+      "тело улетает вниз",
+      "Ragdoll Blend In Time",
+      "Ragdoll Movement Retention"
+    ]
+  },
+  {
+    "title": "Применить состав к обычному директору через Combat Designer",
     "category": "Арены",
     "path": "Window → Aelite → Импортировать стычку Aelite → Применить состав к директору",
     "file": "designer.md",

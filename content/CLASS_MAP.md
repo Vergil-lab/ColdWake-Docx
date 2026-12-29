@@ -32,7 +32,7 @@
 | Вес/покачивание оружия, ходьба | `DA_Sway_*` (`Sway\|Bob`, `Sway\|Reload`), `DA_FP_*` (`WalkCycleDistance`) |
 | Настроить 3D-карту / превью пушки в Tab | Дочерний BP от HUD → `Aelite\|UI\|Map` / `Aelite\|UI\|Weapons` |
 | Задать волны новой арены | `UAeliteEncounterData`, `AAeliteEncounterDirector` и `AAeliteEnemySpawner`. Для примера возьми [Foundry](Encounters.md) |
-| Настроить стычку без ворот | `BP_SkirmishTotem` → `Encounter` указывает на отдельного директора с выключенным `Start On Overlap`. Состав волны хранит `DA_Skirmish_*`, награду задаёт `Reward Cores` тотема |
+| Настроить стычку без ворот | На Training открой `ACD_Skirmish_01…04` в Combat Designer. `BP_SkirmishTotem` → `Encounter` связан с игровым директором. Награду задаёт `Reward Cores` тотема |
 | Зона урона на уровне | Поставь `AAeliteDamageZone` (таймер работает, только когда игрок внутри) |
 | Дать актору здоровье | Добавь `UAeliteHealthComponent` (броня съедает урон первой) |
 | Отреагировать на событие в UI/BP | Подпишись на делегат: `OnArmorChanged`, `OnMeatHookStateChanged`, `OnMantleStarted`, `OnPickupCollected` … |
@@ -133,7 +133,7 @@
 
 | Класс | Родитель | Роль | Где подключается | Ст. |
 |---|---|---|---|---|
-| `AAeliteEnemy` | ACharacter | Жизненный цикл, босс и фаза, выбор атаки, проверка компонентов Blueprint и отключение слабых точек при смерти | BP врагов. Для токенов используй TestKit | ✅ |
+| `AAeliteEnemy` | ACharacter | Жизненный цикл, босс и фаза, выбор атаки, проверка компонентов Blueprint, отключение слабых точек и плавный переход к физике при смерти | BP врагов. Для токенов используй TestKit | ✅ |
 | `UAeliteDismemberComponent` | UActorComponent | `Enemies/Components/AeliteDismemberComponent.h/.cpp`. Проверяет кость, тело и сустав. Вызывает `OnPartDetached` после успешного отделения | TestKit. `Tools/ConfigureTestKitRagdoll.py` по умолчанию показывает план. Флаг `--reset-testkit-ragdoll` перезапишет физику и настройки пяти BP | ✅ |
 | `UAeliteEnemyAttackComponent` | UActorComponent | `Enemies/Attacks/AeliteEnemyAttackComponent.h/.cpp`. Замах, кулдаун, выбор доступности, Montage и события атаки | Blueprint API конкретного компонента | ✅ R11 |
 | `UAeliteEnemyMeleeAttackComponent` | UActorComponent | `Enemies/Attacks/AeliteEnemyMeleeAttackComponent.h/.cpp`. Урон одной цели | Aelite Melee Attack | ✅ R11 |
@@ -163,9 +163,9 @@
 | `UAeliteEncounterData` | UDataAsset | `Encounters/AeliteEncounterData.h/.cpp`: описание волн, задержка, однократная награда в `WaveAmmoType` за каждую волну, валидация (`DA_TrainingWaves`, `DA_FoundryWaves`) | Поле `EncounterData` директора | ✅ A2.1 |
 | `FAeliteWave` | USTRUCT | Основной состав, `SpawnIntervalSeconds`, `MaxConcurrentEnemies`, `StartNextWaveWhenRemaining` и `ReinforcementGroups` | `Encounter Data → Waves` | ✅ |
 | `FAeliteReinforcementGroup` | USTRUCT | Индексы конкретных лидеров, классы подкреплений, интервал и предел живых бойцов | `Waves → Reinforcement Groups` | ✅ |
-| `AAeliteDesignerDirector` | AAeliteEncounterDirector | Сохраняет отдельные точки и задержки волн, выпускает предметы по событиям. Общие правила боя выполняет базовый директор | [Запекание в Combat Designer](designer.md#создать-новую-арену-с-расстановкой) | ✅ |
+| `AAeliteDesignerDirector` | AAeliteEncounterDirector | Исполняет запечённые волны, точки и предметы. Девять боёв Training связаны с авторскими акторами по GUID | [Настройки Training](designer.md#как-изменить-стычку-training-в-combat-designer) | ✅ |
 | `UACDEncounterAsset` | UDataAsset | Шаблон плагина с привязками к записям. При применении редактор создаёт отдельный `UAeliteEncounterData` | `Window → Aelite` | ✅ |
-| `AAeliteEncounterDirector` | AActor | `Encounters/AeliteEncounterDirector.h/.cpp`: переходы по порогу, учёт участников и наград по волнам, спавнеры, события и RespawnPoint. Подкрепления в `AeliteEncounterReinforcements.cpp` | Один или несколько на уровне; настройки в Details | ✅ A2.2 |
+| `AAeliteEncounterDirector` | AActor | `Encounters/AeliteEncounterDirector.h/.cpp`: переходы по порогу, учёт участников и наград по волнам, спавнеры, события и RespawnPoint. Подкрепления в `AeliteEncounterReinforcements.cpp`. Замеры запуска волны и спавна в CSV `AeliteEncounters` | Один или несколько на уровне; настройки в Details | ✅ A2.2 |
 | `EAeliteEncounterState` | UENUM | Состояние конкретного столкновения (`Encounters/AeliteEncounterDirector.h`) | `GetState()` | ✅ A2.2 |
 | `AAeliteSkirmishTotem` | AActor | `Encounters/AeliteSkirmishTotem.h/.cpp`. По ЛКМ запускает добровольный бой. Смерть или уход за `Combat Radius` сбрасывает попытку. Победа один раз пополняет `UpgradeCores` | `Encounters/BP_SkirmishTotem` → `Encounter` | ✅ |
 | `BP_EncounterGate` | AStaticMeshActor | Открывает проход по событию завершения столкновения | `/Game/Aelite/Encounters`; `Encounter`, меш и материалы экземпляра | ✅ A2.3 |

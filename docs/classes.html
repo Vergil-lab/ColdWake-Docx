@@ -160,7 +160,7 @@
 </tr>
 <tr role="row">
 <td data-label="Хочу" role="cell">Настроить стычку без ворот</td>
-<td data-label="Куда идти" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_SkirmishTotem</code> → <code>Encounter</code> указывает на отдельного директора с выключенным <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Start On Overlap</code>. Состав волны хранит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Skirmish_*</code>, награду задаёт <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Reward Cores</code> тотема</td>
+<td data-label="Куда идти" role="cell">На Training открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ACD_Skirmish_01…04</code> в Combat Designer. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_SkirmishTotem</code> → <code>Encounter</code> связан с игровым директором. Награду задаёт <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Reward Cores</code> тотема</td>
 </tr>
 <tr role="row">
 <td data-label="Хочу" role="cell">Зона урона на уровне</td>
@@ -646,7 +646,7 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteEnemy</code></td>
 <td data-label="Родитель" role="cell">ACharacter</td>
-<td data-label="Роль" role="cell">Жизненный цикл, босс и фаза, выбор атаки, проверка компонентов Blueprint и отключение слабых точек при смерти</td>
+<td data-label="Роль" role="cell">Жизненный цикл, босс и фаза, выбор атаки, проверка компонентов Blueprint, отключение слабых точек и плавный переход к физике при смерти</td>
 <td data-label="Где подключается" role="cell">BP врагов. Для токенов используй <a class="term" href="glossary.html#testkit" data-note="Набор шаблонов врагов для проверки боя. Противники Training основаны на бойце ближнего боя, стрелке и тяжёлом враге из этого набора." data-term="TestKit" data-detail="enemies.html#группа-training" aria-haspopup="dialog">TestKit</a></td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
@@ -822,8 +822,8 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteDesignerDirector</code></td>
 <td data-label="Родитель" role="cell"><a class="term" href="glossary.html#encounter-director" data-note="Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора." data-term="Encounter Director" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">AAeliteEncounterDirector</a></td>
-<td data-label="Роль" role="cell">Сохраняет отдельные точки и задержки волн, выпускает предметы по событиям. Общие правила боя выполняет базовый директор</td>
-<td data-label="Где подключается" role="cell"><a href="designer.html#создать-новую-арену-с-расстановкой">Запекание в Combat Designer</a></td>
+<td data-label="Роль" role="cell">Исполняет запечённые волны, точки и предметы. Девять боёв Training связаны с авторскими акторами по GUID</td>
+<td data-label="Где подключается" role="cell"><a href="designer.html#как-изменить-стычку-training-в-combat-designer">Настройки Training</a></td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
@@ -836,7 +836,7 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteEncounterDirector</code></td>
 <td data-label="Родитель" role="cell">AActor</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/AeliteEncounterDirector.h/.cpp</code>: переходы по порогу, учёт участников и наград по волнам, спавнеры, события и RespawnPoint. Подкрепления в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounterReinforcements.cpp</code></td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/AeliteEncounterDirector.h/.cpp</code>: переходы по порогу, учёт участников и наград по волнам, спавнеры, события и RespawnPoint. Подкрепления в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounterReinforcements.cpp</code>. Замеры запуска волны и спавна в CSV <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounters</code></td>
 <td data-label="Где подключается" role="cell">Один или несколько на уровне; настройки в <a class="term" href="glossary.html#details" data-note="Панель свойств выделенного объекта. На карте здесь можно переопределить параметры одного экземпляра, оставив остальные без изменений." data-term="Details" data-detail="details.html" aria-haspopup="dialog">Details</a></td>
 <td data-label="Ст." role="cell">✅ A2.2</td>
 </tr>

@@ -193,11 +193,11 @@
 </thead>
 <tbody>
 <tr role="row">
-<td data-label="Набор" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Training/DA_Training_01…05</code></td>
-<td data-label="Точки" role="cell">5 × 8</td>
+<td data-label="Набор" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_ACD_01_Dock</code> … <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_ACD_05_Zenith</code></td>
+<td data-label="Точки" role="cell">107 записей</td>
 <td data-label="Состав" role="cell">2 / 2 / 3 / 3 / 3 волны</td>
-<td data-label="Всего" role="cell">107</td>
-<td data-label="Пауза" role="cell">5 с</td>
+<td data-label="Всего" role="cell">107 + подкрепления</td>
+<td data-label="Пауза" role="cell">1,6–2,4 с</td>
 </tr>
 <tr role="row">
 <td data-label="Набор" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_FoundryWaves</code></td>
@@ -211,7 +211,7 @@
 <p>В Training пять основных арен (<a href="guide-02.html#26-training--маршрут-бои-и-добыча" title="2.6 Training · маршрут, бои и добыча">§2.6</a>) и четыре стычки по желанию (<a href="guide-02.html#28-training--стычки-без-ворот" title="2.8 Training · стычки без ворот">§2.8</a>). В шестой волне Foundry выходят Warden, Gunner и три Runner.</p>
 <blockquote class="note">
 <p><strong>Что считать</strong></p>
-<p>107 и 37 — состав основных арен. Ещё 17 врагов в Training вызывают тотемы (<a href="guide-02.html#28-training--стычки-без-ворот" title="2.8 Training · стычки без ворот">§2.8</a>). Сверь Spawn Points директора. Враги, поставленные вручную, в его счётчик не входят.</p>
+<p>107 и 37 — основные составы. Тотемы Training вызывают ещё 17 противников. Подкрепления у лидеров считаются отдельно. <a href="designer.html#как-изменить-стычку-training-в-combat-designer">Пороги, интервалы и лимиты девяти боёв</a>.</p>
 </blockquote>
 <h2 id="24-как-связать-цель-ворота-и-выход">2.4 Как связать цель, ворота и выход<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="24-как-связать-цель-ворота-и-выход"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="24-как-связать-цель-ворота-и-выход" data-label="2.4 Как связать цель, ворота и выход" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 
@@ -288,8 +288,8 @@
 </thead>
 <tbody>
 <tr role="row">
-<td data-label="Выбор в редакторе" role="cell">Encounter → Director</td>
-<td data-label="Что проверить" role="cell"><a class="term" href="glossary.html#encounter-data" data-note="Ресурс с составом волн, паузами и наградами за их прохождение. Одинаковые записи в Enemy Assets добавляют несколько врагов одного класса." data-term="Encounter Data" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Encounter Data</a> ведёт в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/Data/Training</code>. В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Training_01</code>…05 меняй Waves и Enemy Assets. В зонах 16, 16, 24, 25 и 26 врагов. Оставь по восемь свободных Spawn Points.</td>
+<td data-label="Выбор в редакторе" role="cell">Combat Designer</td>
+<td data-label="Что проверить" role="cell">Выбери в Outliner авторский актор <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ACD_01_Dock</code> … <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ACD_05_Zenith</code> и нажми <strong>Открыть</strong>. В секторах 16, 16, 24, 25 и 26 базовых врагов. Перемещай маркеры в плагине, затем сохрани и повторно запеки стычку.</td>
 </tr>
 <tr role="row">
 <td data-label="Выбор в редакторе" role="cell">Respawn Point</td>
@@ -351,9 +351,9 @@
 <p>Пройди первую арену. Под рампой в переходе найди фиолетовый ромб с надписью SKIRMISH. Можно пройти мимо. Чтобы вызвать врагов, подойди на 5,6 м, наведи центр экрана на ромб и нажми ЛКМ. При активации выстрела нет.</p>
 <h3 id="как-перенести-стычку-на-другой-участок">Как перенести стычку на другой участок<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-перенести-стычку-на-другой-участок"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-перенести-стычку-на-другой-участок" data-label="Как перенести стычку на другой участок" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
 <ol>
-<li>В World Outliner открой Training → <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">01_Link</code> → Skirmish. Скопируй тотем, директора, четыре точки Spawn и оформление вместе. В поле Encounter нового тотема пипеткой укажи копию директора. Проверь ссылки Spawn Points.</li>
-<li>У директора отключи Start On Overlap и очисти Respawn Point. Оставь проход открытым. Проверь, что от каждой точки на зелёной сетке навигации можно дойти до тотема. Клавиша P показывает сетку.</li>
-<li>Скопируй <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/Data/Training/DA_Skirmish_01</code> и назначь копию в Encounter Data. В Waves → Enemy Assets меняй состав. У четырёх тотемов по одной волне из 3, 4, 5 и 5 врагов TestKit. Интервал 0,85 с, одновременно живы до трёх.</li>
+<li>Для правки существующей стычки в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Training → 01_Link → Skirmish</code> выбери <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ACD_Skirmish_01</code>. Открой её в Combat Designer. Для отдельного боя создай независимый шаблон и поставь свой тотем.</li>
+<li>Используй <strong>Manual</strong> и оставь <strong>Respawn Point</strong> пустым. Расставь маркеры, проверь путь до тотема по зелёной сетке навигации (клавиша P).</li>
+<li>В Training у тотемов по одной волне из 3, 4, 5 и 5 врагов TestKit с такими же лимитами и интервалом 0,85 с. У четвёртого тотема Heavy вызывает одного Melee каждые 7,5 с, пока есть место и жив лидер. Сохрани, запеки и в <strong>Encounter</strong> тотема укажи игровой директор.</li>
 </ol>
 <h3 id="как-проверить-награду">Как проверить награду<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-проверить-награду"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-проверить-награду" data-label="Как проверить награду" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 7 · Проверка, Что должно произойти"><table data-cols="2" role="table">

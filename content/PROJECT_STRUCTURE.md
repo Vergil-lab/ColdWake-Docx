@@ -40,7 +40,7 @@
 
 ### Открытые стычки, крюк и звук
 
-- В папках уровня `Training/01_Link/Skirmish` … `Training/04_Link/Skirmish` стоят экземпляры `Encounters/BP_SkirmishTotem`, отдельные директоры и точки появления. Наборы для них лежат в `Encounters/Data/Training/DA_Skirmish_01…04`.
+- На Training пять основных стычек и четыре тотема в `Training/01_Link/Skirmish` … `Training/04_Link/Skirmish`. Авторские шаблоны находятся в `Encounters/CombatDesigner/Instances/`, игровые снимки в `Encounters/CombatDesigner/Baked/`. Для [правки боёв](designer.md#как-изменить-стычку-training-в-combat-designer) открывай акторы `ACD_…` в плагине. Старые `Encounters/Data/Training/` сохранены как исходные данные.
 - В `Training/Mobility` лежат 34 экземпляра `World/Hook/BP_HookAnchor` с дочерними скобами. Они стоят на маршруте только после места выдачи DB-666 за воротами 02.
 - `Training/Audio/TR_LevelMusic` использует `Audio/Music/Training/BP_LevelMusic_Training`. WAV находятся в `ArtSource/Audio/Music/Training`, `ArtSource/Audio/Player/Footsteps`, `ArtSource/Audio/Player/Movement` и `ArtSource/Audio/UI`. Импортированные звуки лежат в таких же папках под `Content/Aelite/Audio`. Там же в корне Audio лежат `SC_Music`, `SC_Effects`, `SC_UI` и `SMix_Aelite`. См. [Audio.md](Audio.md).
 - Исходники кулаков и подъёма на уступ (`FP_BoxMantle.fbx`) лежат в `ArtSource/Player/Arden/Boxer`. Переимпорт выполняется в `Content/Aelite/Player/Arden/Boxer` с сохранением скелета Arden. Там же находятся `ABP_Boxer` и `ABP_Mantle`. Оружейные автоматы лежат в `Weapons/VesperD12/FirstPerson/ABP_VesperD12` и `Weapons/Shotgun/FirstPerson/ABP_FirstPerson`. См. [Animation](Animation.md).
