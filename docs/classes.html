@@ -808,14 +808,35 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteWave</code></td>
 <td data-label="Родитель" role="cell">USTRUCT</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/AeliteWave.h/.cpp</code>. Имя, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">EnemyAssets</code>, интервал <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SpawnIntervalSeconds</code> и лимит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MaxConcurrentEnemies</code></td>
-<td data-label="Где подключается" role="cell">Массив <code>Waves</code></td>
+<td data-label="Роль" role="cell">Основной состав, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SpawnIntervalSeconds</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MaxConcurrentEnemies</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StartNextWaveWhenRemaining</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ReinforcementGroups</code></td>
+<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounter Data → Waves</code></td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteReinforcementGroup</code></td>
+<td data-label="Родитель" role="cell">USTRUCT</td>
+<td data-label="Роль" role="cell">Индексы конкретных лидеров, классы подкреплений, интервал и предел живых бойцов</td>
+<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Waves → Reinforcement Groups</code></td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteDesignerDirector</code></td>
+<td data-label="Родитель" role="cell"><a class="term" href="glossary.html#encounter-director" data-note="Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора." data-term="Encounter Director" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">AAeliteEncounterDirector</a></td>
+<td data-label="Роль" role="cell">Сохраняет отдельные точки и задержки волн, выпускает предметы по событиям. Общие правила боя выполняет базовый директор</td>
+<td data-label="Где подключается" role="cell"><a href="designer.html#создать-новую-арену-с-расстановкой">Запекание в Combat Designer</a></td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UACDEncounterAsset</code></td>
+<td data-label="Родитель" role="cell">UDataAsset</td>
+<td data-label="Роль" role="cell">Шаблон плагина с привязками к записям. При применении редактор создаёт отдельный <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteEncounterData</code></td>
+<td data-label="Где подключается" role="cell"><code>Window → Aelite</code></td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteEncounterDirector</code></td>
 <td data-label="Родитель" role="cell">AActor</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/AeliteEncounterDirector.h/.cpp</code>: отдельное состояние волн, спавнеры, награды, события и опциональный RespawnPoint на входе</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Encounters/AeliteEncounterDirector.h/.cpp</code>: переходы по порогу, учёт участников и наград по волнам, спавнеры, события и RespawnPoint. Подкрепления в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounterReinforcements.cpp</code></td>
 <td data-label="Где подключается" role="cell">Один или несколько на уровне; настройки в <a class="term" href="glossary.html#details" data-note="Панель свойств выделенного объекта. На карте здесь можно переопределить параметры одного экземпляра, оставив остальные без изменений." data-term="Details" data-detail="details.html" aria-haspopup="dialog">Details</a></td>
 <td data-label="Ст." role="cell">✅ A2.2</td>
 </tr>

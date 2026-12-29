@@ -161,8 +161,11 @@
 | Класс | Родитель | Роль | Где подключается | Ст. |
 |---|---|---|---|---|
 | `UAeliteEncounterData` | UDataAsset | `Encounters/AeliteEncounterData.h/.cpp`: описание волн, задержка, однократная награда в `WaveAmmoType` за каждую волну, валидация (`DA_TrainingWaves`, `DA_FoundryWaves`) | Поле `EncounterData` директора | ✅ A2.1 |
-| `FAeliteWave` | USTRUCT | `Encounters/AeliteWave.h/.cpp`. Имя, `EnemyAssets`, интервал `SpawnIntervalSeconds` и лимит `MaxConcurrentEnemies` | Массив `Waves` | ✅ |
-| `AAeliteEncounterDirector` | AActor | `Encounters/AeliteEncounterDirector.h/.cpp`: отдельное состояние волн, спавнеры, награды, события и опциональный RespawnPoint на входе | Один или несколько на уровне; настройки в Details | ✅ A2.2 |
+| `FAeliteWave` | USTRUCT | Основной состав, `SpawnIntervalSeconds`, `MaxConcurrentEnemies`, `StartNextWaveWhenRemaining` и `ReinforcementGroups` | `Encounter Data → Waves` | ✅ |
+| `FAeliteReinforcementGroup` | USTRUCT | Индексы конкретных лидеров, классы подкреплений, интервал и предел живых бойцов | `Waves → Reinforcement Groups` | ✅ |
+| `AAeliteDesignerDirector` | AAeliteEncounterDirector | Сохраняет отдельные точки и задержки волн, выпускает предметы по событиям. Общие правила боя выполняет базовый директор | [Запекание в Combat Designer](designer.md#создать-новую-арену-с-расстановкой) | ✅ |
+| `UACDEncounterAsset` | UDataAsset | Шаблон плагина с привязками к записям. При применении редактор создаёт отдельный `UAeliteEncounterData` | `Window → Aelite` | ✅ |
+| `AAeliteEncounterDirector` | AActor | `Encounters/AeliteEncounterDirector.h/.cpp`: переходы по порогу, учёт участников и наград по волнам, спавнеры, события и RespawnPoint. Подкрепления в `AeliteEncounterReinforcements.cpp` | Один или несколько на уровне; настройки в Details | ✅ A2.2 |
 | `EAeliteEncounterState` | UENUM | Состояние конкретного столкновения (`Encounters/AeliteEncounterDirector.h`) | `GetState()` | ✅ A2.2 |
 | `AAeliteSkirmishTotem` | AActor | `Encounters/AeliteSkirmishTotem.h/.cpp`. По ЛКМ запускает добровольный бой. Смерть или уход за `Combat Radius` сбрасывает попытку. Победа один раз пополняет `UpgradeCores` | `Encounters/BP_SkirmishTotem` → `Encounter` | ✅ |
 | `BP_EncounterGate` | AStaticMeshActor | Открывает проход по событию завершения столкновения | `/Game/Aelite/Encounters`; `Encounter`, меш и материалы экземпляра | ✅ A2.3 |

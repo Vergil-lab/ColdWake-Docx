@@ -245,16 +245,73 @@
     ]
   },
   {
-    "title": "Разобраться с переходом между волнами",
+    "title": "Начать следующую волну при заданном числе живых",
     "category": "Арены",
-    "path": "Encounter Data → Wave Delay после зачистки. Порог по живым пока недоступен.",
+    "path": "Encounter Data → Waves → Start Next Wave When Remaining на уходящей волне",
     "file": "designer.md",
-    "section": "Можно ли начать следующую волну при трёх живых",
+    "section": "Как начать следующую волну раньше",
     "aliases": [
+      "порог",
       "осталось три",
       "очередь",
       "следующая волна",
-      "подкрепления"
+      "StartNextWaveWhenRemaining",
+      "Wave Delay"
+    ]
+  },
+  {
+    "title": "Бесконечно выпускать мелких врагов до смерти босса",
+    "category": "Арены",
+    "path": "Waves → Reinforcement Groups → Leader Indices, Enemy Assets, Max Alive, Spawn Interval Seconds",
+    "file": "designer.md",
+    "section": "Как пополнять отряд до смерти босса",
+    "aliases": [
+      "бесконечный спавн",
+      "подкрепления",
+      "лидер",
+      "ReinforcementGroups",
+      "босс"
+    ]
+  },
+  {
+    "title": "Назначить отдельную свиту каждому боссу",
+    "category": "Арены",
+    "path": "По одной группе на каждого босса. В Combat Designer выбери лидеров флажками.",
+    "file": "designer.md",
+    "section": "Как настроить несколько боссов",
+    "aliases": [
+      "два босса",
+      "четыре босса",
+      "общая группа",
+      "отряд",
+      "Max Alive"
+    ]
+  },
+  {
+    "title": "Изменить существующую арену через Combat Designer",
+    "category": "Арены",
+    "path": "Window → Aelite → Импортировать стычку Aelite → Применить состав к директору",
+    "file": "designer.md",
+    "section": "Изменить бой на существующей карте",
+    "aliases": [
+      "плагин",
+      "импорт",
+      "ApplyNative",
+      "Training"
+    ]
+  },
+  {
+    "title": "Создать и запечь бой через Combat Designer",
+    "category": "Арены",
+    "path": "Window → Aelite → Combat Designer → Создать → Проверить для Aelite → Запечь новую стычку Aelite",
+    "file": "designer.md",
+    "section": "Создать новую арену с расстановкой",
+    "aliases": [
+      "плагин",
+      "запечь",
+      "BakeNative",
+      "точки",
+      "Zone"
     ]
   },
   {

@@ -70,8 +70,11 @@ prepare('content/ACCEPTANCE.md',
 const fields = parse(read('DETAILS_PROPERTIES.csv'), { delimiter: ';', columns: true }).map(row => {
   const header = row['Header (Source/Aelite)'];
   if (!header || !row.Property || !row.Scope) throw Error('Изменились столбцы ведомости свойств');
+  // Both the wave and its reinforcement group have EnemyAssets and SpawnIntervalSeconds.
+  const owner = row['Confirmed priority / note']?.startsWith('FAeliteReinforcementGroup.')
+    ? 'AeliteReinforcementGroup' : path.posix.basename(header, '.h');
   return {
-    name: row.Property, owner: path.posix.basename(header, '.h'), system: header.split('/')[0],
+    name: row.Property, owner, system: header.split('/')[0],
     category: row.Category, scope: row.Scope, tip: row.Metadata.match(/ToolTip\s*=\s*"([^"]*)"/)?.[1] || '',
     stage: row['Review stage'].split(' (')[0],
   };

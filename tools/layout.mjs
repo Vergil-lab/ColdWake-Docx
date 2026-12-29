@@ -187,8 +187,8 @@ function properties(p) {
     `<div class="property-list">${fields.map(f=>`<section class="property filter-item" id="${esc(f.id)}" data-cat="${esc(f.system)}" data-scope="${esc(f.scope)}">
       <div class="item-head"><h2><code data-code role="button" tabindex="0" title="Скопировать имя">${esc(f.name)}</code></h2>${tools(f.id,f.name+' · '+f.owner)}</div>
       <div class="field-meta">${esc(f.system)} / ${esc(f.owner)} · ${esc(labels[f.scope])} · ${esc(f.stage)}</div>
-      ${f.category ? `<div class="field-cat">${esc(f.category.replaceAll('|',' → '))}</div>` : ''}
-      ${f.tip ? `<p>${esc(f.tip)}</p>` : ''}
+${f.category ? `      <div class="field-cat">${esc(f.category.replaceAll('|',' → '))}</div>` : ''}
+${f.tip ? `      <p>${esc(f.tip)}</p>` : ''}
     </section>`).join('')}</div>${noMatch()}`;
 }
 

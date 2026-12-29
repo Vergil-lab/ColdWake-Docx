@@ -124,7 +124,7 @@
 <p>В A появляется один боец ближнего боя. Победа открывает проход. В B появляется стрелок. Победа включает выход. Если обе волны запустились вместе, проверь границы StartTrigger и ссылки на директоров.</p>
 </blockquote>
 <h2 id="23-как-настроить-темп-и-состав-волн">2.3 Как настроить темп и состав волн<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="23-как-настроить-темп-и-состав-волн"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="23-как-настроить-темп-и-состав-волн" data-label="2.3 Как настроить темп и состав волн" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
-<p><a href="designer.html#как-выпустить-босса-с-группой">Примеры для Training</a> показывают, как выпустить босса с группой, создать резерв и назначить мелким врагам выпадение здоровья. Переход к следующей волне требует пустой очереди и полной зачистки.</p>
+<p><a href="designer.html#как-выпустить-босса-с-группой">Примеры для Training</a> показывают, как выпустить босса с группой, создать резерв и назначить мелким врагам выпадение здоровья. После выхода основного состава директор ждёт выбранного числа выживших. <a href="designer.html#как-настроить-несколько-боссов">Как настроить нескольких боссов и Combat Designer</a>.</p>
 
 <p>Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_FoundryWaves</code> или свою копию. В <strong>Waves</strong> порядок элементов задаёт последовательность волн. В каждом элементе <code>Name</code> задаёт название, а <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">EnemyAssets</code> содержит упорядоченные ссылки на классы <a class="term" href="glossary.html#blueprint" data-note="Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint." data-term="Blueprint" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">Blueprint</a>. Повтори один класс трижды, чтобы создать трёх врагов этого типа.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Поле, Стартовое значение, Действие"><table data-cols="3" role="table">
@@ -147,9 +147,19 @@
 <td data-label="Действие" role="cell">Ноль снимает лимит живых в этой волне. При 2 остальные ждут свободного места.</td>
 </tr>
 <tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StartNextWaveWhenRemaining</code></td>
+<td data-label="Стартовое значение" role="cell">0</td>
+<td data-label="Действие" role="cell">Порог выживших на уходящей волне. 0 ждёт зачистки. На последней волне обязательно добить всех.</td>
+</tr>
+<tr role="row">
+<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ReinforcementGroups</code></td>
+<td data-label="Стартовое значение" role="cell">Пусто</td>
+<td data-label="Действие" role="cell">Для каждого отряда выбери лидеров, классы мелких, лимит и интервал. В редакторе плагина лидеры отмечаются флажками.</td>
+</tr>
+<tr role="row">
 <td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WaveDelay</code></td>
 <td data-label="Стартовое значение" role="cell">6 с</td>
-<td data-label="Действие" role="cell">Пауза между волнами всего набора. Для валидации укажи не менее 0,1 с.</td>
+<td data-label="Действие" role="cell">Пауза после достижения порога. Для валидации укажи не менее 0,1 с.</td>
 </tr>
 <tr role="row">
 <td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WaveHeal</code></td>
@@ -234,12 +244,16 @@
 <td data-label="Когда реагировать" role="cell">Получен конкретный Enemy. Здесь можно подписаться на его здоровье и фазу.</td>
 </tr>
 <tr role="row">
+<td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnWaveStarted</code></td>
+<td data-label="Когда реагировать" role="cell">Волна начала выпуск участников. Номер с единицы.</td>
+</tr>
+<tr role="row">
 <td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnWaveChanged</code></td>
 <td data-label="Когда реагировать" role="cell">Номер волны от 1 и число оставшихся меняются также после убийств. Пара 0, 0 при сбое не означает победу.</td>
 </tr>
 <tr role="row">
 <td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnWaveCompleted</code></td>
-<td data-label="Когда реагировать" role="cell">Завершена одна волна. Если она последняя, следом придёт завершение встречи.</td>
+<td data-label="Когда реагировать" role="cell">Зачищен состав одной волны, включая её подкрепления. При пересечении волн порядок наград зависит от очередности зачистки.</td>
 </tr>
 <tr role="row">
 <td data-label="Событие директора" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnEncounterCompleted</code></td>

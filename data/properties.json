@@ -1464,7 +1464,7 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "Волны в порядке запуска. Повтор класса добавляет ещё одного врага.",
-    "stage": "R21 / R22"
+    "stage": "Waves / UAeliteEncounterData"
   },
   {
     "name": "WaveDelay",
@@ -1472,8 +1472,8 @@
     "system": "Encounters",
     "category": "Aelite|Wave",
     "scope": "config",
-    "tip": "Пауза между волнами.",
-    "stage": "R21 / R22"
+    "tip": "Пауза от достижения порога Start Next Wave When Remaining до старта следующей волны.",
+    "stage": "Waves / UAeliteEncounterData"
   },
   {
     "name": "WaveHeal",
@@ -1482,7 +1482,7 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "Награда здоровья после волны. Ноль отключает выдачу.",
-    "stage": "R21 / R22"
+    "stage": "Waves / UAeliteEncounterData"
   },
   {
     "name": "WaveAmmo",
@@ -1491,7 +1491,7 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "Награда патронов после волны. Ноль отключает выдачу.",
-    "stage": "Pool / Boxer"
+    "stage": "Waves / UAeliteEncounterData"
   },
   {
     "name": "WaveAmmoType",
@@ -1500,7 +1500,7 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "",
-    "stage": "Pool / Boxer"
+    "stage": "Waves / UAeliteEncounterData"
   },
   {
     "name": "WaveCustomAmmoType",
@@ -1509,7 +1509,7 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "",
-    "stage": "Pool / Boxer"
+    "stage": "Waves / UAeliteEncounterData"
   },
   {
     "name": "SceneRoot",
@@ -1518,7 +1518,7 @@
     "category": "Aelite|Encounter",
     "scope": "visible",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "StartTrigger",
@@ -1527,7 +1527,7 @@
     "category": "Aelite|Encounter|Activation",
     "scope": "visible",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "bStartOnOverlap",
@@ -1536,7 +1536,34 @@
     "category": "Aelite|Encounter|Activation",
     "scope": "config",
     "tip": "Запускает бой, когда живой игрок входит в триггер.",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "RespawnPoint",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Activation",
+    "scope": "config",
+    "tip": "Target Point у входа. При старте боя становится точкой возрождения до следующей отметки. Пустое поле оставляет прежнюю точку.",
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "bForceEngageSpawnedEnemies",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter",
+    "scope": "config",
+    "tip": "Принудительно отправлять врагов волны в бой с игроком. / Force spawned wave enemies to engage the player immediately.",
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "bFailOnUnexpectedEnemyLoss",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter",
+    "scope": "config",
+    "tip": "Переводить арену в Failed при неожиданном удалении врага (например, KillZ). / Fail encounter if an active enemy is destroyed unexpectedly.",
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "EncounterData",
@@ -1545,7 +1572,7 @@
     "category": "Aelite|Encounter",
     "scope": "config",
     "tip": "Данные волн и наград для этой арены.",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "SpawnPoints",
@@ -1554,7 +1581,7 @@
     "category": "Aelite|Encounter|Spawn",
     "scope": "config",
     "tip": "Точки появления этой арены. Используются в порядке массива.",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "OnEncounterStarted",
@@ -1563,7 +1590,16 @@
     "category": "Aelite|Encounter|Events",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "OnWaveStarted",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "OnEnemySpawned",
@@ -1572,7 +1608,7 @@
     "category": "Aelite|Encounter|Events",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "OnWaveChanged",
@@ -1581,7 +1617,7 @@
     "category": "Aelite|Encounter|Events",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "OnWaveCompleted",
@@ -1590,7 +1626,7 @@
     "category": "Aelite|Encounter|Events",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "OnEncounterCompleted",
@@ -1599,7 +1635,16 @@
     "category": "Aelite|Encounter|Events",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "OnEncounterReset",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "Aelite|Encounter|Events",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "OnEncounterFailed",
@@ -1608,7 +1653,7 @@
     "category": "Aelite|Encounter|Events",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
   },
   {
     "name": "ActiveEnemies",
@@ -1617,7 +1662,61 @@
     "category": "",
     "scope": "runtime/API",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "PendingSpawnQueue",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "ResidentReinforcements",
+    "owner": "AeliteEncounterDirector",
+    "system": "Encounters",
+    "category": "",
+    "scope": "runtime/API",
+    "tip": "",
+    "stage": "Waves / AAeliteEncounterDirector"
+  },
+  {
+    "name": "LeaderIndices",
+    "owner": "AeliteReinforcementGroup",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Позиции боссов в основном Enemy Assets этой волны, начиная с 0. Группа действует, пока жив хотя бы один из них.",
+    "stage": "Waves / FAeliteReinforcementGroup"
+  },
+  {
+    "name": "EnemyAssets",
+    "owner": "AeliteReinforcementGroup",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Кого выпускать по кругу, пока жив лидер. Эти бойцы не становятся лидерами.",
+    "stage": "Waves / FAeliteReinforcementGroup"
+  },
+  {
+    "name": "MaxAlive",
+    "owner": "AeliteReinforcementGroup",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Сколько бойцов группы может жить одновременно. Действует также общий лимит текущей волны.",
+    "stage": "Waves / FAeliteReinforcementGroup"
+  },
+  {
+    "name": "SpawnIntervalSeconds",
+    "owner": "AeliteReinforcementGroup",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Пауза перед первым бойцом и между пополнениями при наличии места, в секундах.",
+    "stage": "Waves / FAeliteReinforcementGroup"
   },
   {
     "name": "EnemyAssets",
@@ -1626,16 +1725,7 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "",
-    "stage": "R21 / R22"
-  },
-  {
-    "name": "Enemies",
-    "owner": "AeliteWave",
-    "system": "Encounters",
-    "category": "Aelite|Wave",
-    "scope": "config",
-    "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / FAeliteWave"
   },
   {
     "name": "Name",
@@ -1644,7 +1734,70 @@
     "category": "Aelite|Wave",
     "scope": "config",
     "tip": "",
-    "stage": "R21 / R22"
+    "stage": "Waves / FAeliteWave"
+  },
+  {
+    "name": "SpawnIntervalSeconds",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Пауза между спавном врагов волны (0 = все сразу). / Delay between spawning individual enemies (0 = instant batch).",
+    "stage": "Waves / FAeliteWave"
+  },
+  {
+    "name": "MaxConcurrentEnemies",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Общий лимит, включая выживших и подкрепления. 0 снимает ограничение.",
+    "stage": "Waves / FAeliteWave"
+  },
+  {
+    "name": "StartNextWaveWhenRemaining",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Когда основная очередь пуста и осталось не больше указанного числа живых, начнётся Wave Delay. 0 ждёт зачистки. Последняя волна всегда требует полной зачистки.",
+    "stage": "Waves / FAeliteWave"
+  },
+  {
+    "name": "ReinforcementGroups",
+    "owner": "AeliteWave",
+    "system": "Encounters",
+    "category": "Aelite|Wave",
+    "scope": "config",
+    "tip": "Подкрепления до гибели указанных лидеров. Для независимых отрядов добавь отдельную группу каждому боссу.",
+    "stage": "Waves / FAeliteWave"
+  },
+  {
+    "name": "DesignerSourceId",
+    "owner": "AeliteDesignerDirector",
+    "system": "Encounters",
+    "category": "Aelite|Designer",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Waves / AAeliteDesignerDirector"
+  },
+  {
+    "name": "WaveBindings",
+    "owner": "AeliteDesignerDirector",
+    "system": "Encounters",
+    "category": "Aelite|Designer",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Waves / AAeliteDesignerDirector"
+  },
+  {
+    "name": "Items",
+    "owner": "AeliteDesignerDirector",
+    "system": "Encounters",
+    "category": "Aelite|Designer",
+    "scope": "visible",
+    "tip": "",
+    "stage": "Waves / AAeliteDesignerDirector"
   },
   {
     "name": "OnDefeated",

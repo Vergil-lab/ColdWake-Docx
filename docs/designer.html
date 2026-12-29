@@ -78,16 +78,152 @@
     <h1>Обновления для дизайнера</h1>
   </header>
       <aside class="on-page">
-    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#как-выпустить-босса-с-группой">Как выпустить босса с группой</a><a class="toc-level-0" href="#почему-появляются-только-три-врага">Почему появляются только три врага</a><a class="toc-level-0" href="#как-давать-здоровье-за-мелких-врагов">Как давать здоровье за мелких врагов</a><a class="toc-level-0" href="#можно-ли-начать-следующую-волну-при-трёх-живых">Можно ли начать следующую волну при трёх живых</a><a class="toc-level-0" href="#как-безопасно-редактировать-подсказки-в-umg">Как безопасно редактировать подсказки в UMG</a><a class="toc-level-0" href="#где-менять-звуки">Где менять звуки</a></nav></details>
-    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#как-выпустить-босса-с-группой">Как выпустить босса с группой</a><a class="toc-level-0" href="#почему-появляются-только-три-врага">Почему появляются только три врага</a><a class="toc-level-0" href="#как-давать-здоровье-за-мелких-врагов">Как давать здоровье за мелких врагов</a><a class="toc-level-0" href="#можно-ли-начать-следующую-волну-при-трёх-живых">Можно ли начать следующую волну при трёх живых</a><a class="toc-level-0" href="#как-безопасно-редактировать-подсказки-в-umg">Как безопасно редактировать подсказки в UMG</a><a class="toc-level-0" href="#где-менять-звуки">Где менять звуки</a></div>
+    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#как-начать-следующую-волну-раньше">Как начать следующую волну раньше</a><a class="toc-level-0" href="#как-пополнять-отряд-до-смерти-босса">Как пополнять отряд до смерти босса</a><a class="toc-level-0" href="#как-настроить-несколько-боссов">Как настроить несколько боссов</a><a class="toc-level-0" href="#как-использовать-combat-designer">Как использовать Combat Designer</a><a class="toc-level-1" href="#изменить-бой-на-существующей-карте">Изменить бой на существующей карте</a><a class="toc-level-1" href="#создать-новую-арену-с-расстановкой">Создать новую арену с расстановкой</a><a class="toc-level-0" href="#как-выпустить-босса-с-группой">Как выпустить босса с группой</a><a class="toc-level-0" href="#почему-появляются-только-три-врага">Почему появляются только три врага</a><a class="toc-level-0" href="#как-давать-здоровье-за-мелких-врагов">Как давать здоровье за мелких врагов</a><a class="toc-level-0" href="#как-безопасно-редактировать-подсказки-в-umg">Как безопасно редактировать подсказки в UMG</a><a class="toc-level-0" href="#где-менять-звуки">Где менять звуки</a></nav></details>
+    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#как-начать-следующую-волну-раньше">Как начать следующую волну раньше</a><a class="toc-level-0" href="#как-пополнять-отряд-до-смерти-босса">Как пополнять отряд до смерти босса</a><a class="toc-level-0" href="#как-настроить-несколько-боссов">Как настроить несколько боссов</a><a class="toc-level-0" href="#как-использовать-combat-designer">Как использовать Combat Designer</a><a class="toc-level-1" href="#изменить-бой-на-существующей-карте">Изменить бой на существующей карте</a><a class="toc-level-1" href="#создать-новую-арену-с-расстановкой">Создать новую арену с расстановкой</a><a class="toc-level-0" href="#как-выпустить-босса-с-группой">Как выпустить босса с группой</a><a class="toc-level-0" href="#почему-появляются-только-три-врага">Почему появляются только три врага</a><a class="toc-level-0" href="#как-давать-здоровье-за-мелких-врагов">Как давать здоровье за мелких врагов</a><a class="toc-level-0" href="#как-безопасно-редактировать-подсказки-в-umg">Как безопасно редактировать подсказки в UMG</a><a class="toc-level-0" href="#где-менять-звуки">Где менять звуки</a></div>
       <a class="jump-up" href="#top"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg>К началу</a>
     </nav></aside>
       <article class="article">
-<p><strong>29 декабря 2026</strong> · В меню обновлены подсказки кнопок, у игрока и интерфейса заменены звуки. Параметры боёв Training остались прежними. Ниже приведены примеры для копии арены.</p>
+<p><strong>29 декабря 2026</strong> · В каждой волне теперь можно задать свой порог перехода и группы подкреплений. У старых арен порог остаётся равным нулю, списки подкреплений пусты. Ни один бой Training автоматически не изменился.</p>
+<h2 id="как-начать-следующую-волну-раньше">Как начать следующую волну раньше<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-начать-следующую-волну-раньше"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-начать-следующую-волну-раньше" data-label="Как начать следующую волну раньше" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>Выбери директора нужной арены в <strong>World Outliner</strong>. Открой его <strong><a class="term" href="glossary.html#encounter-data" data-note="Ресурс с составом волн, паузами и наградами за их прохождение. Одинаковые записи в Enemy Assets добавляют несколько врагов одного класса." data-term="Encounter Data" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Encounter Data</a> → Waves</strong>. Если один ассет назначен нескольким аренам, сначала сделай дубликат и назначь его нужному директору.</p>
+<ol>
+<li>Раскрой волну, <strong>из которой уходишь</strong>. Например, для перехода с первой на вторую открой <code>Waves[0]</code>.</li>
+<li>В <strong>Start Next Wave When Remaining</strong> укажи любое целое число от нуля. Значение <code>0</code> требует зачистки, <code>1</code> оставляет одного живого, <code>5</code> допускает до пяти. Порог задаётся отдельно у каждой волны.</li>
+<li>В <strong>Wave Delay</strong> задай паузу от достижения порога до старта следующей волны. Минимум — 0,1 с. В обычном Encounter Data это одна пауза для всех переходов.</li>
+<li>Проверь <strong>Max Concurrent Enemies</strong> следующей волны. При пяти выживших и лимите восемь сразу доступны три места. Если лимит пять, волна начнётся, но первые новые враги подождут свободного места.</li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 1 · Волна, Порог, Что произойдёт"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Волна</th>
+<th scope="col" role="columnheader">Порог</th>
+<th scope="col" role="columnheader">Что произойдёт</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Волна" role="cell">1 из 4</td>
+<td data-label="Порог" role="cell">5</td>
+<td data-label="Что произойдёт" role="cell">Как только основная очередь пуста и осталось не больше пяти живых, начнётся отсчёт</td>
+</tr>
+<tr role="row">
+<td data-label="Волна" role="cell">2 из 4</td>
+<td data-label="Порог" role="cell">1</td>
+<td data-label="Что произойдёт" role="cell">Для перехода к третьей волне на арене должен остаться максимум один живой</td>
+</tr>
+<tr role="row">
+<td data-label="Волна" role="cell">3 из 4</td>
+<td data-label="Порог" role="cell">0</td>
+<td data-label="Что произойдёт" role="cell">Четвёртая волна начнётся после полной зачистки и паузы</td>
+</tr>
+<tr role="row">
+<td data-label="Волна" role="cell">4 из 4</td>
+<td data-label="Порог" role="cell">Любой</td>
+<td data-label="Что произойдёт" role="cell">Выход откроется только после гибели всех врагов этого директора</td>
+</tr>
+</tbody>
+</table></div>
+<p>Директор считает своих выживших из всех начатых волн, включая подкрепления. У другой арены свой счётчик. Пока в основной очереди остались враги, переход невозможен. Если порог не меньше числа живых при выходе последнего врага, отсчёт начнётся сразу. Для точки перехода ориентируйся на <strong>Get Active Enemies → Length</strong>. Счётчик <strong>Get Remaining Enemies</strong> также включает ещё не выпущенных обычных врагов.</p>
+<p><strong>Награда за зачистку</strong> приходит один раз, когда погиб весь состав конкретной волны вместе с её подкреплениями. Если вторая группа погибла раньше первой, награды могут прийти в обратном порядке. Ворота привязывай к <strong>On Encounter Completed</strong>.</p>
+<h2 id="как-пополнять-отряд-до-смерти-босса">Как пополнять отряд до смерти босса<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-пополнять-отряд-до-смерти-босса"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-пополнять-отряд-до-смерти-босса" data-label="Как пополнять отряд до смерти босса" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>Для первого опыта возьми копию <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Training_05</code> и открой <code>Waves[2]</code>. В <strong>Enemy Assets</strong> первым стоит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Regent</code>. Порядковый номер его записи в массиве Unreal равен <code>0</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Где, Что поставить для примера"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Где</th>
+<th scope="col" role="columnheader">Что поставить для примера</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Где" role="cell">Волна → Enemy Assets</td>
+<td data-label="Что поставить для примера" role="cell">Regent первым, затем пять мелких для начальной атаки</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Волна → Spawn Interval Seconds</td>
+<td data-label="Что поставить для примера" role="cell"><code>0</code>, чтобы выпустить стартовую группу сразу</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Волна → Max Concurrent Enemies</td>
+<td data-label="Что поставить для примера" role="cell"><code>8</code>, общий предел живых на арене</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Волна → Reinforcement Groups</td>
+<td data-label="Что поставить для примера" role="cell">Нажми <strong>+</strong> и раскрой группу</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Группа → Leader Indices</td>
+<td data-label="Что поставить для примера" role="cell">Добавь одно значение <code>0</code>, оно указывает на Regent в основном списке этой волны</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Группа → Enemy Assets</td>
+<td data-label="Что поставить для примера" role="cell">Добавь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Melee</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Ranged</code>. Классы будут чередоваться по кругу</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Группа → Max Alive</td>
+<td data-label="Что поставить для примера" role="cell"><code>2</code>, максимум двух живых бойцов именно этой группы</td>
+</tr>
+<tr role="row">
+<td data-label="Где" role="cell">Группа → Spawn Interval Seconds</td>
+<td data-label="Что поставить для примера" role="cell"><code>2</code> секунды до первого бойца и между пополнениями при наличии мест</td>
+</tr>
+</tbody>
+</table></div>
+<p>В начале появятся шесть обычных участников. Через две секунды выйдет первый боец подкрепления, ещё через две — второй. Убей одного из них и оставь босса в живых. Свободное место снова заполнится после интервала. Общего лимита на число пополнений нет. После смерти босса новые бойцы этой группы не появляются. Уже вышедшие остаются в бою. Для выпадения здоровья назначь в группе <a href="designer.html#как-давать-здоровье-за-мелких-врагов">дочерний класс с аптечкой</a>.</p>
+<p>На время <strong>Wave Delay</strong> пополнение приостанавливается. Если босс пережил переход, его группа продолжит работу на следующей волне. У обычной очереди есть приоритет на последнее свободное место. Когда места заканчиваются, директор ждёт события освобождения места.</p>
+<h2 id="как-настроить-несколько-боссов">Как настроить несколько боссов<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-настроить-несколько-боссов"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-настроить-несколько-боссов" data-label="Как настроить несколько боссов" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>Пусть в <strong>Enemy Assets</strong> в позициях <code>0</code>, <code>1</code>, <code>2</code> и <code>3</code> стоят четыре босса. Они могут быть разных классов или четырьмя экземплярами одного <a class="term" href="glossary.html#blueprint" data-note="Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint." data-term="Blueprint" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">Blueprint</a>. В Combat Designer заводи отдельную строку с <strong>Count = 1</strong> на каждого независимого босса и разнеси точки появления.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Цель, Настройка групп, Когда прекратится пополнение"><table data-cols="3" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Цель</th>
+<th scope="col" role="columnheader">Настройка групп</th>
+<th scope="col" role="columnheader">Когда прекратится пополнение</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Цель" role="cell">У каждого босса свой отряд</td>
+<td data-label="Настройка групп" role="cell">Четыре группы с одним индексом в каждой — <code>[0]</code>, <code>[1]</code>, <code>[2]</code>, <code>[3]</code></td>
+<td data-label="Когда прекратится пополнение" role="cell">Каждый отряд перестаёт пополняться при гибели своего босса</td>
+</tr>
+<tr role="row">
+<td data-label="Цель" role="cell">Один отряд на четверых</td>
+<td data-label="Настройка групп" role="cell">Одна группа с индексами <code>[0, 1, 2, 3]</code></td>
+<td data-label="Когда прекратится пополнение" role="cell">Когда погибнет последний из четырёх</td>
+</tr>
+<tr role="row">
+<td data-label="Цель" role="cell">Две пары боссов</td>
+<td data-label="Настройка групп" role="cell">Две группы с индексами <code>[0, 1]</code> и <code>[2, 3]</code></td>
+<td data-label="Когда прекратится пополнение" role="cell">Когда в соответствующей паре не останется живых</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для четырёх боссов и двух бойцов у каждого оставь минимум <strong>12</strong> мест, если все должны быть живы одновременно. Добавь места для стартовой свиты и выживших предыдущей волны. При лимите 4 все места займут сами боссы. Проверь, что у директора достаточно свободных <strong>Spawn Points</strong>.</p>
+<p>В обычном <a class="term" href="glossary.html#data-asset" data-note="Ресурс с настройками, который можно использовать в нескольких местах. Например, две арены могут брать состав волн из одного файла и вести бой независимо." data-term="Data Asset" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Data Asset</a> индексы считаются с нуля. После изменения порядка <strong>Enemy Assets</strong> проверь индексы. В Combat Designer достаточно поставить флажки напротив нужных строк. Если у одной строки <strong>Count = 4</strong>, её флажок связывает группу со всеми четырьмя экземплярами.</p>
+<h2 id="как-использовать-combat-designer">Как использовать Combat Designer<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-использовать-combat-designer"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-использовать-combat-designer" data-label="Как использовать Combat Designer" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+<p>Открой <strong>Window → Aelite</strong>. Для числовой правки одной волны можно остаться в обычном <strong>Encounter Data</strong>. Плагин удобен для выбора боссов по названиям и расстановки участников на уровне.</p>
+<h3 id="изменить-бой-на-существующей-карте">Изменить бой на существующей карте<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="изменить-бой-на-существующей-карте"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="изменить-бой-на-существующей-карте" data-label="Изменить бой на существующей карте" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>Выдели один обычный <strong>Aelite <a class="term" href="glossary.html#encounter-director" data-note="Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора." data-term="Encounter Director" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Encounter Director</a></strong> в World Outliner. Выбери <strong>Window → Aelite → Импортировать стычку Aelite</strong>. Сохрани предложенный шаблон. Он появится в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Encounters/CombatDesigner/Imports</code>.</li>
+<li>Открой созданный ассет в <strong>Content Browser</strong>. В <strong>Waves</strong> выбери волну, выставь <strong>Start Next Wave When Remaining</strong>, добавь <strong>Reinforcement Groups</strong>. Внутри группы отметь флажками боссов, задай классы, лимит и интервал. Сохрани шаблон.</li>
+<li>Выдели этот шаблон в Content Browser и исходного директора в Outliner. Нажми <strong>Window → Aelite → Применить состав к директору</strong>. Проверь сводку и подтверди действие.</li>
+<li>У директора появится отдельный <strong>Encounter Data</strong> в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Encounters/CombatDesigner/Baked</code>. Сохрани и новый ассет, и карту через <strong>Save All</strong>. Зона активации, точки, ворота и награды останутся у исходного директора. Для отмены назначения используй <strong>Ctrl+Z</strong>.</li>
+</ol>
+<p>При применении состава к обычному директору сохраняются его позиции. Установи одинаковый <strong>Delay</strong> для всех переходов. Для собственных точек каждой волны, разных задержек и предметов по событиям используй запекание новой арены.</p>
+<h3 id="создать-новую-арену-с-расстановкой">Создать новую арену с расстановкой<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="создать-новую-арену-с-расстановкой"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="создать-новую-арену-с-расстановкой" data-label="Создать новую арену с расстановкой" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
+<ol>
+<li>Открой <strong>Window → Aelite → Combat Designer → Создать</strong>. Задай имя и сохрани ассет. <strong>Открыть</strong> работает с авторским актором на уровне. Для копирования данных из ассета выбери его в Content Browser и нажми <strong>Загрузить шаблон…</strong>.</li>
+<li>Нажми <strong>Добавить волну</strong>. Выбери класс противника из библиотеки и поставь маркер на свободную поверхность. Для обычных бойцов и лидеров используй дочерние классы <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEnemy</code>. Первую волну запускай сразу, остальные после предыдущей (<strong>AfterWave</strong>). Для постепенного выхода выставь <strong>Spawn Interval Seconds</strong> на самой волне. Задержку отдельных записей оставь нулевой.</li>
+<li>Выбери строку волны и открой <strong>Aelite • Темп и подкрепления</strong>. Настрой порог и группы. Для старта при входе игрока выставь <strong>Activation → Zone</strong> и отрегулируй размер области. Для запуска из Blueprint используй <strong>Manual</strong> и вызов <strong>Start Encounter</strong> с живым персонажем.</li>
+<li>Оставь у авторского актора <strong>Authoring Only</strong> включённым. Выдели его в Outliner и выбери <strong>Window → Aelite → Проверить для Aelite</strong>, затем <strong>Запечь новую стычку Aelite</strong>. Сохрани предложенные изменения. Ворота и цель привяжи к игровому директору с пометкой <strong>[Aelite]</strong>.</li>
+<li>Нажми Play. Для нового изменения открой тот же авторский актор и повтори запекание. Повторный запуск обновляет связанного директора. Не размещай второй игровой директор поверх уже работающего боя.</li>
+</ol>
+<p><strong>Важно.</strong> Игра читает сохранённые данные игрового директора. После правок шаблона повтори <strong>Применить состав</strong> или <strong>Запечь</strong>. Изменения в одном шаблоне без этого шага не изменят запечённую стычку. Для проверки запускай бой заново. В игре параметры отряда фиксируются при старте его волны.</p>
 <h2 id="как-выпустить-босса-с-группой">Как выпустить босса с группой<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-выпустить-босса-с-группой"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-выпустить-босса-с-группой" data-label="Как выпустить босса с группой" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
-<p>В уровне выбери <strong><a class="term" href="glossary.html#encounter-director" data-note="Объект на карте, который управляет одним боем, его волнами и наградами. Для независимой второй арены поставь отдельного директора." data-term="Encounter Director" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Encounter Director</a></strong> нужной арены и открой указанный в <strong>Encounter Data</strong> ассет. Для эксперимента сделай копию ассета и назначь её этому директору. Данные Training лежат в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Encounters/Data/Training</code>.</p>
+<p>В уровне выбери <strong>Encounter Director</strong> нужной арены и открой указанный в <strong>Encounter Data</strong> ассет. Для эксперимента сделай копию ассета и назначь её этому директору. Данные Training лежат в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Encounters/Data/Training</code>.</p>
 <p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Training_05 → Waves[2]</code> находится третья волна <strong>ZENITH 03</strong>. В ней уже есть Regent и пять бойцов. Сейчас <strong>Spawn Interval Seconds</strong> равен 3,9 с, поэтому шестой враг выходит через 19,5 с после первого. Чтобы выпустить всю группу сразу, поставь интервал <strong>0</strong> и оставь <strong>Max Concurrent Enemies = 6</strong>.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 1 · Желаемый результат, Enemy Assets по порядку, Spawn Interval Seconds, Max Concurrent Enemies"><table data-cols="4" role="table">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 4 · Желаемый результат, Enemy Assets по порядку, Spawn Interval Seconds, Max Concurrent Enemies"><table data-cols="4" role="table">
 <thead>
 <tr role="row">
 <th scope="col" role="columnheader">Желаемый результат</th>
@@ -117,27 +253,24 @@
 </tr>
 </tbody>
 </table></div>
-<p>Каждая запись в <strong>Enemy Assets</strong> даёт одного врага. Классы лежат в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Development/Enemies/TestKit/Training</code>. В примере с резервом гибель любого участника освобождает место для следующего. Смерть босса тоже освобождает место. Когда список исчерпан, пополнение прекращается.</p>
+<p>Каждая запись в <strong>Enemy Assets</strong> даёт одного врага. Классы лежат в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Development/Enemies/TestKit/Training</code>. Это конечный резерв. В примере с резервом гибель любого участника освобождает место для следующего. Смерть босса тоже освобождает место. Когда список исчерпан, пополнение прекращается.</p>
 <h2 id="почему-появляются-только-три-врага">Почему появляются только три врага<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="почему-появляются-только-три-врага"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="почему-появляются-только-три-врага" data-label="Почему появляются только три врага" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 <p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Skirmish_01…04</code> одновременно живут до трёх врагов. В первой стычке в списке всего три записи. Чтобы выпустить шестерых одновременно, увеличь список до шести, поставь лимит 6 и интервал 0. Проверь <strong>Spawn Points</strong> у директора. В малых стычках по четыре точки, поэтому для шести разных мест добавь две свободные точки и включи их в массив.</p>
 <p><strong>Max Concurrent Enemies = 0</strong> снимает ограничение. <strong>Spawn Interval Seconds = 0</strong> сразу заполняет доступные места. Если оба значения равны нулю, директор выпускает весь список сразу.</p>
 <h2 id="как-давать-здоровье-за-мелких-врагов">Как давать здоровье за мелких врагов<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-давать-здоровье-за-мелких-врагов"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-давать-здоровье-за-мелких-врагов" data-label="Как давать здоровье за мелких врагов" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 <ol>
-<li>Создай дочерний <a class="term" href="glossary.html#blueprint" data-note="Шаблон игрового объекта с его параметрами, компонентами и поведением. Чтобы создать вариант персонажа и сохранить исходные настройки, используй дочерний Blueprint." data-term="Blueprint" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">Blueprint</a> от <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Melee</code> для этой роли. В <strong>Enemy Assets</strong> подставь его только на нужные позиции.</li>
+<li>Создай дочерний Blueprint от <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_Training_Melee</code> для этой роли. В <strong>Enemy Assets</strong> подставь его только на нужные позиции.</li>
 <li>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Development/Enemies/TestKit</code> сделай копию <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_Drop_TestEnemyAmmo</code>. В <strong>Entries</strong> оставь одну строку с <strong><a class="term" href="glossary.html#pickup" data-note="Предмет на карте, который можно подобрать. Сам предмет задаёт вид и радиус подбора, а эффект определяет награду." data-term="Pickup" data-detail="pickups.html#1-назначение" aria-haspopup="dialog">Pickup</a> Class</strong> → <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Pickups/Drops/BP_Loot_Health</code>. Укажи <strong>Chance = 1</strong>, <strong>Min Count = 1</strong>, <strong>Max Count = 1</strong>. Выключи <strong>Only On Finisher</strong> и <strong>Only On Normal Kill</strong>.</li>
 <li>В дочернем Blueprint выдели <strong>Drop Component</strong>, включи <strong>Auto Spawn On Death</strong> и назначь копию в <strong><a class="term" href="glossary.html#drop-table" data-note="Таблица добычи с шансами и количеством предметов. Для добивания можно назначить отдельную FinisherDropTable, иначе используется обычная таблица." data-term="Drop Table" data-detail="pickups.html#9-добыча-после-смерти-и-добивания" aria-haspopup="dialog">Drop Table</a></strong>. Для такого же результата при добивании очисти унаследованное поле <strong>Finisher Drop Table</strong>. Отдельная таблица добиваний имеет приоритет.</li>
-<li>Нажми <strong>Compile</strong> и <strong>Save</strong>. При неполном здоровье убей одного мелкого обычным выстрелом, второго добиванием. В обоих случаях должен выпасть один синий плюс на 12 HP. Игрок получает здоровье при подборе. <strong>Wave Heal</strong> выдаёт лечение после зачистки волны.</li>
+<li>Нажми <strong>Compile</strong> и <strong>Save</strong>. При неполном здоровье убей одного мелкого обычным выстрелом, второго добиванием. В обоих случаях должен выпасть один синий плюс на 12 HP. Игрок получает здоровье при подборе. <strong>Wave Heal</strong> выдаёт лечение после зачистки волны. Для бесконечного пополнения проверь время исчезновения лута и тел, чтобы они не накапливались на арене.</li>
 </ol>
-<h2 id="можно-ли-начать-следующую-волну-при-трёх-живых">Можно ли начать следующую волну при трёх живых<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="можно-ли-начать-следующую-волну-при-трёх-живых"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="можно-ли-начать-следующую-волну-при-трёх-живых" data-label="Можно ли начать следующую волну при трёх живых" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
-<p>Сейчас директор ждёт, пока погибнут все враги и опустеет очередь спавна. Затем начинается <strong>Wave Delay</strong>. Минимальная пауза после зачистки составляет 0,1 с. Отдельного порога по числу живых пока нет.</p>
-<p>Для непрерывного давления объедини две группы в одну волну и выставь общий лимит живых. Подкрепления будут выходить по мере освобождения мест. Вторая группа начнёт выходить по одному, без отдельной награды за первую группу. Одновременный запуск новой волны при трёх живых и бесконечное пополнение до смерти босса потребуют доработки директора.</p>
 <p>Подробнее о <a href="encounters.html">волнах и точках спавна</a> и <a href="pickups.html">добыче с врагов</a>.</p>
 <h2 id="как-безопасно-редактировать-подсказки-в-umg">Как безопасно редактировать подсказки в UMG<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-безопасно-редактировать-подсказки-в-umg"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-безопасно-редактировать-подсказки-в-umg" data-label="Как безопасно редактировать подсказки в UMG" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 <p>В <strong>Designer → Hierarchy</strong> выбери подсказку и проверь её класс. Используй <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/UI/Widgets/WBP_InputPrompt</code>. В этой сборке UE 4.27 вложенный C++ класс <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteInputPromptWidget</code> без Widget Blueprint может вызвать вылет при обновлении дерева, даже когда выделена соседняя кнопка.</p>
 <p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_MainMenu</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_SettingsHost</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaHUD</code> уже стоят экземпляры <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_InputPrompt</code>. Чтобы добавить подсказку, перетащи этот ассет из Content Browser. В <strong><a class="term" href="glossary.html#details" data-note="Панель свойств выделенного объекта. На карте здесь можно переопределить параметры одного экземпляра, оставив остальные без изменений." data-term="Details" data-detail="details.html" aria-haspopup="dialog">Details</a></strong> выбери <strong>Action Id</strong>, задай <strong>Caption Text</strong> и <strong>Show Caption</strong>. Значки клавиатуры и геймпада меняй в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/UI/Data/DA_InputGlyphs</code>. Изменение самого шаблона затронет все его экземпляры.</p>
 <p>После сохранения заново открой меню в Designer. Выбери <strong>CHARACTER</strong>, разверни соседние подсказки в Hierarchy и проверь появление Details. В игре проверь смену значков мыши и геймпада. Используй обычные <strong>Compile</strong> и <strong>Save</strong>. Принудительное пересоздание этих экранов старыми генераторами может вернуть нативные подсказки и сбросить стили кнопок.</p>
 <h2 id="где-менять-звуки">Где менять звуки<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="где-менять-звуки"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="где-менять-звуки" data-label="Где менять звуки" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Событие, Где менять, Что назначено"><table data-cols="3" role="table">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 5 · Событие, Где менять, Что назначено"><table data-cols="3" role="table">
 <thead>
 <tr role="row">
 <th scope="col" role="columnheader">Событие</th>
