@@ -1,5 +1,7 @@
 # Уровни, арены и волны
 
+[Combat Designer со скриншотами](../combat/combat-designer.md) · [Первый тест в Training](../combat/combat-first.md) · [Лидеры и подкрепления](../combat/combat-leaders.md)
+
 ## 2.1 Как собрать уровень с двумя аренами
 
 Для площадок, переходов и укрытий открой [Blockout Kit с размерами 85 мешей](../BLOCKOUT_KIT_RU.md).

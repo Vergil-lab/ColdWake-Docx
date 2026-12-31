@@ -1,6 +1,6 @@
 # coldwake · Документация Aelite
 
-**[Открыть справочник](https://vergil-lab.github.io/ColdWake-Docx/)**
+**[Открыть справочник](https://vergil-lab.github.io/ColdWake-Docx/)** · [Combat Designer — 8 уроков с примерами](https://vergil-lab.github.io/ColdWake-Docx/combat-designer.html)
 
 [Обновления для дизайнера](https://vergil-lab.github.io/ColdWake-Docx/designer.html) · [Быстрый старт](https://vergil-lab.github.io/ColdWake-Docx/start.html) · [Руководство](https://vergil-lab.github.io/ColdWake-Docx/manual.html) · [Быстрые ответы](https://vergil-lab.github.io/ColdWake-Docx/tasks.html) · [Свойства Details](https://vergil-lab.github.io/ColdWake-Docx/properties.html)
 
@@ -28,6 +28,10 @@
 Для обновления всех профильных статей и реестра свойств сохрани локальные правки в Git и выполни `npm run sync -- "../Aelite/docs"`. Список статей задан в `src/catalog.mjs` и `tools/sync.mjs`. Обычная синхронизация сохраняет главы в `content/manual/`.
 
 Только для полного переноса из Word доступна отдельная команда `python tools/import_manual.py "../Aelite/docs/AELITE_DESIGNER_MANUAL.docx"` (Python 3.9+). Она перезапишет главы руководства. Перед публикацией сверь изменения с Markdown. Исходные Word-файлы, внутренние отчёты, журнал и личные данные в публичный репозиторий не добавляй.
+
+### Combat Designer
+
+Уроки для плагина ведутся в `content/combat/`, порядок задаёт `combat` в `src/catalog.mjs`. Файлы PNG с окнами редактора лежат в `docs/assets/combat/`. Вставляйте снимок в отдельном абзаце Markdown в формате `![Что видно](assets/combat/example.png "Что сделать на этом шаге")`. Сборка добавит подпись и просмотр в исходном размере. Перед публикацией проверьте, что в кадр не попали личные данные и пути рабочего компьютера.
 
 ### Оформление
 

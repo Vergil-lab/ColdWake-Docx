@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { site } from '../src/catalog.mjs';
 const base = '/' + site.repo.split('/').pop() + '/';
 const folder = fileURLToPath(new URL('../docs/', import.meta.url));
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2'};
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain; charset=utf-8','.woff2':'font/woff2'};
 export function serve(port = 0) {
   const s = http.createServer((req,res)=>{
     try {

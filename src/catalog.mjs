@@ -55,7 +55,20 @@ export const hubs = [
   ['404', 'Страница не найдена', 'circle-help'],
 ].map(([id,title,icon])=>({id,title,icon,group:'Справочники'}));
 
-export const pages = [...hubs, ...systems.map(s => ({ ...s, group:'Игровые системы',
+// Site-native lessons have their own reading order, independent of the Word manual.
+export const combat = [
+  ['combat-designer', 'Combat Designer', 'Как устроен бой и что делает каждая кнопка'],
+  ['combat-first', 'Первый тест в Training', 'Открой Dock, измени лимит и проверь результат без запекания'],
+  ['combat-level', 'Своя арена и расстановка', 'Создай стычку, настрой вход, поставь врагов и награду'],
+  ['combat-waves', 'Волны и темп боя', 'Настрой число врагов, интервалы и переход между волнами'],
+  ['combat-leaders', 'Лидеры и подкрепления', 'Выбери главного врага и собери его отряд'],
+  ['combat-play', 'Тест, сохранение и Bake', 'Перенеси проверенный бой в обычный Play и проверь ворота'],
+  ['combat-recipes', 'Готовые сценарии', 'Повтори четыре боя по таблицам и сравни с Training'],
+  ['combat-fields', 'Поля и команды', 'Найди настройку по её названию в окне редактора'],
+  ['combat-help', 'Если что-то не работает', 'Разбери сообщение проверки и исправь причину']
+].map(([id,title,desc],step)=>({id,title,desc,step,file:'combat/'+id+'.md',icon:'swords',group:'Combat Designer'}));
+
+export const pages = [...hubs, ...combat, ...systems.map(s => ({ ...s, group:'Игровые системы',
   related: ['guide-' + String(s.guide).padStart(2, '0'), ...s.related] })), ...extra, ...guides];
 export const byId = new Map(pages.map(page => [page.id, page]));
 export const byFile = new Map(pages.filter(p => p.file).map(page => [page.file, page]));

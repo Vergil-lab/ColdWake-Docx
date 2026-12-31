@@ -312,6 +312,70 @@ const tableObserver=new ResizeObserver(entries=>{
 });
 $$('.table-wrap').forEach(el=>tableObserver.observe(el));
 
+// Screenshot links still open the original PNG without JavaScript.
+if ($('.combat-shot') && typeof HTMLDialogElement !== 'undefined') {
+  const view=make('dialog'), bar=make('div'), frame=make('div','','combat-image');
+  const zoom=make('button'), close=make('button','Закрыть'), caption=make('p'), picture=make('img');
+  view.id='combat-view';
+  view.setAttribute('aria-label','Скриншот Combat Designer');
+  caption.id='combat-caption';
+  view.setAttribute('aria-describedby',caption.id);
+  bar.append(zoom,close);
+  frame.append(picture);
+  view.append(bar,frame,caption);
+  document.body.append(view);
+  function scale(full) {
+    frame.classList.toggle('full',full);
+    zoom.textContent=full?'Вписать в окно':'Исходный размер';
+    frame.scrollTo(0,0);
+  }
+  for(const a of $$('.combat-shot a')) listen(a,'click',e=>{
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !view.showModal) return;
+    e.preventDefault();
+    picture.src=a.href;
+    picture.alt=$('img',a).alt;
+    caption.textContent=$('figcaption',a.parentNode).textContent;
+    view.showModal();
+    scale(false);
+  });
+  listen(zoom,'click',()=>scale(!frame.classList.contains('full')));
+  listen(picture,'click',()=>zoom.click());
+  listen(close,'click',()=>view.close());
+  listen(view,'click',e=>{if(e.target===view)view.close()});
+}
+
+// Locations on the original 1676×996 capture of Dock.
+const dockImage=$('.combat-shot img[src="assets/combat/overview.png"]');
+if(dockImage) {
+  const regions=[
+    ['Открыть',101,3,97,38,'В World Outliner выбери ACD_01_Dock, затем нажми «Открыть». Имя стычки появится рядом с «Настройки».'],
+    ['Волна',400,137,231,36,'Нажми «Настроить» под заголовком DOCK 01. Здесь задаются темп всей волны и состав отрядов.'],
+    ['Враг',400,259,701,46,'Нажми строку 03 Salvo. Справа появятся количество, координаты и кнопка «+ Свой отряд».'],
+    ['Темп',1129,215,542,134,'Выбери волну. В этом блоке меняется лимит живых, интервал выхода и порог перехода к следующей волне.'],
+    ['Проверка',169,752,105,31,'Нажми «Проверить» сверху, затем открой эту вкладку внизу. Здесь собраны ошибки и предупреждения.'],
+    ['Тест',514,2,140,39,'Зелёная кнопка запускает бой с начала. Для одной конкретной точки старта открой соседнее меню «Настройки» и выбери тест с выбранной волны.']
+  ];
+  const figure=dockImage.closest('figure'), frame=make('i','','combat-focus');
+  const controls=make('div','','combat-tour'), hint=make('div','','combat-hint');
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Показать на снимке');
+  hint.setAttribute('aria-live','polite');
+  frame.setAttribute('aria-hidden','true');
+  dockImage.after(frame);
+  figure.prepend(controls);
+  figure.querySelector('figcaption').before(hint);
+  for (const [label,x,y,w,h,tip] of regions) {
+    const button=make('button',label);
+    controls.append(button);
+    listen(button,'click',()=>{
+      for(const item of controls.children)item.setAttribute('aria-pressed',String(item===button));
+      Object.assign(frame.style,{left:x/1676*100+'%',top:y/996*100+'%',width:w/1676*100+'%',height:h/996*100+'%'});
+      hint.textContent=tip;
+    });
+  }
+  controls.firstElementChild.click();
+}
+
 // Full-text search, no network requests to third parties.
 const normalize = value => String(value).normalize('NFKC').toLowerCase().replaceAll('ё','е')
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();

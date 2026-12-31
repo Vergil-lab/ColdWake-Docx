@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { root, read, json } from './html.mjs';
-import { pages, site, guides } from '../src/catalog.mjs';
+import { pages, site, guides, combat } from '../src/catalog.mjs';
 import { Script } from 'node:vm';
 import assert from 'node:assert/strict';
 
@@ -76,6 +76,15 @@ for(const file of expected) {
   }
   for(const [name,sel] of [['tasks','task'],['glossary','definition'],['properties','property']]) {
     if(file===name+'.html')check(all('.filter-item.'+sel).length===json(name).length,'Количество записей в '+name);
+  }
+  if(file==='combat-designer.html'){
+    const lessons=all('.combat-lessons a').map(a=>a.getAttribute('href'));
+    check(lessons.join('|')===combat.slice(1).map(c=>c.id+'.html').join('|'),'Порядок уроков Combat Designer');
+    check(all('.combat-shot img[src="assets/combat/overview.png"][width="1676"][height="996"]').length===1,'Обновите координаты подсказок обзора Combat Designer');
+  }
+  for(const img of all('.combat-shot img')){
+    check(img.alt && img.width && img.height && img.closest('a')?.getAttribute('href')===img.getAttribute('src'),'Проверьте подпись и ссылку на скриншот');
+    check(img.closest('figure')?.querySelector('figcaption')?.textContent.trim(),'У скриншота нет пояснения');
   }
   if(file==='manual.html')check(all('.chapter-list a').length===guides.length,'Набор глав');
   check(!all('article a[href*=".md"], article a[href*=".docx"],article a[href*=".csv"]').length,'Ссылка на исходник');

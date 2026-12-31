@@ -232,6 +232,54 @@
     ]
   },
   {
+    "title": "Запустить бой без запекания",
+    "category": "Арены",
+    "path": "Combat Designer → Запустить тест. Для отдельной волны выбери Настройки → Тест с выбранной волны",
+    "file": "combat/combat-play.md",
+    "section": "Проверить правку без запекания",
+    "aliases": [
+      "PIE",
+      "запустить тест",
+      "проверить волну"
+    ]
+  },
+  {
+    "title": "Перенести правки в обычный Play",
+    "category": "Арены",
+    "path": "Сохранить → выбрать ACD_… в Outliner → Window → Aelite → Проверить для Aelite → Запечь новую стычку Aelite",
+    "file": "combat/combat-play.md",
+    "section": "Как обновить арену Training",
+    "aliases": [
+      "Bake Native",
+      "запекание",
+      "старые враги"
+    ]
+  },
+  {
+    "title": "Разобраться с полями Actor",
+    "category": "Арены",
+    "path": "В Aelite оставь Поведение и Parameters пустыми. Характеристики задаются в Blueprint врага",
+    "file": "combat/combat-fields.md",
+    "section": "Какие параметры можно добавить в Actor → Parameters",
+    "aliases": [
+      "метка группы",
+      "дополнительно",
+      "поведение"
+    ]
+  },
+  {
+    "title": "Понять, почему не выходит подкрепление",
+    "category": "Арены",
+    "path": "Проверь галочку лидера и свободные места в лимите волны",
+    "file": "combat/combat-help.md",
+    "section": "Помощники не приходят",
+    "aliases": [
+      "очередь подкреплений",
+      "классы по кругу",
+      "свита"
+    ]
+  },
+  {
     "title": "Изменить состав волны",
     "category": "Арены",
     "path": "AeliteEncounterData → Aelite / Wave → Waves → Enemy Assets",
@@ -290,9 +338,9 @@
   {
     "title": "Как назначить главного моба в Combat Designer",
     "category": "Арены",
-    "path": "Противник → Количество → Лидер и подкрепления → + Свой отряд → Добавить класс в очередь",
-    "file": "designer.md",
-    "section": "Как назначить главного моба в Combat Designer",
+    "path": "Противник → Количество → Лидер и подкрепления → + Свой отряд → Добавить тип врага в очередь",
+    "file": "combat/combat-leaders.md",
+    "section": "Один лидер и два помощника",
     "aliases": [
       "главный моб",
       "главный враг",
@@ -338,9 +386,9 @@
   {
     "title": "Изменить стычку Training в Combat Designer",
     "category": "Арены",
-    "path": "Outliner → ACD_… → Combat Designer → Открыть → Сохранить → Запечь новую стычку Aelite",
-    "file": "designer.md",
-    "section": "Как изменить стычку Training в Combat Designer",
+    "path": "Outliner → ACD_… → Combat Designer → Открыть → Настроить → Запустить тест",
+    "file": "combat/combat-first.md",
+    "section": "Шаг 1. Открой нужный объект",
     "aliases": [
       "L_Slice01_Training",
       "редактировать волны",

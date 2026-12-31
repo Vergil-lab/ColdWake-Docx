@@ -1,9 +1,10 @@
+import fs from 'node:fs';
 import MarkdownIt from 'markdown-it';
 import { JSDOM } from 'jsdom';
 import path from 'node:path';
 import GithubSlugger, { slug } from 'github-slugger';
-import { byId, byFile, pages } from '../src/catalog.mjs';
-import { read, json, clean, pageUrl, tools, action } from './html.mjs';
+import { byId, byFile, pages, combat } from '../src/catalog.mjs';
+import { read, json, clean, pageUrl, tools, action, root, esc, icon } from './html.mjs';
 
 export const tasks = json('tasks');
 export const glossary = json('glossary');
@@ -212,6 +213,24 @@ for (const p of articles) {
     }
   }
   annotate(p);
+  if (p.step !== undefined) {
+    for (const img of doc.querySelectorAll('p > img:only-child')) {
+      const file=img.getAttribute('src');
+      if(!/^assets\/combat\/[a-z-]+\.png$/.test(file) || !img.alt || !img.title) throw Error('Проверьте иллюстрацию '+file);
+      const bytes=fs.readFileSync(root+'docs/'+file);
+      const w=bytes.readUInt32BE(16), h=bytes.readUInt32BE(20);
+      const caption=img.title;
+      img.removeAttribute('title');
+      attributes(img,{width:w,height:h,loading:p.step===0?'eager':'lazy',decoding:'async'});
+      const fig=doc.ownerDocument.createElement('figure');
+      fig.className='combat-shot';
+      fig.innerHTML=`<a href="${file}" aria-label="Увеличить — ${esc(img.alt)}">${img.outerHTML}<span>${icon('zoom-in')}</span></a><figcaption>${esc(caption)}</figcaption>`;
+      img.parentElement.replaceWith(fig);
+    }
+    if(p.step===0) doc.getElementById('уроки').insertAdjacentHTML('afterend',
+      '<nav class="combat-lessons" aria-label="Уроки Combat Designer">'+combat.slice(1).map(c=>
+        `<a href="${pageUrl(c)}"><b>0${c.step}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.desc)}</small></span>${icon('chevron-right')}</a>`).join('')+'</nav>');
+  }
   for (const node of doc.querySelectorAll(headers)) node.insertAdjacentHTML('beforeend',tools(node.id,textOf(node)));
   const box=doc.ownerDocument.createElement('div');
   box.append(doc);
