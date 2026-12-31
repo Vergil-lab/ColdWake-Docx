@@ -260,6 +260,26 @@
     ]
   },
   {
+    "title": "Как назначить главного моба в Combat Designer",
+    "category": "Арены",
+    "path": "Противник → Количество → Лидер и подкрепления → + Свой отряд → Добавить класс в очередь",
+    "file": "designer.md",
+    "section": "Как назначить главного моба в Combat Designer",
+    "aliases": [
+      "главный моб",
+      "главный враг",
+      "главарь",
+      "количество боссов",
+      "лидер волны",
+      "сколько мобов",
+      "лимит живых",
+      "свита",
+      "отряд подкреплений",
+      "LeaderEntryIds",
+      "MaxAlive"
+    ]
+  },
+  {
     "title": "Бесконечно выпускать мелких врагов до смерти босса",
     "category": "Арены",
     "path": "Waves → Reinforcement Groups → Leader Indices, Enemy Assets, Max Alive, Spawn Interval Seconds",
