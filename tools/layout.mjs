@@ -36,7 +36,7 @@ function navigation(p) {
       </div>
       <div class="nav-group"><h2>Игровые системы</h2>
       ${systems.map(s => {
-        const subs = {player:['health'],pickups:['barrels'],ui:['darkmateria']}[s.id] || [];
+        const subs = {player:['health','arden-s7'],encounters:['blockout'],pickups:['barrels'],ui:['darkmateria']}[s.id] || [];
         return subs.length ? folder(s.id,subs,s.title,s.icon) : item(s.id);
       }).join('')}</div>
       <div class="nav-group"><h2>Справочники</h2>

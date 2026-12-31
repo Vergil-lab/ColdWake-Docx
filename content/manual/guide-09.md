@@ -4,16 +4,14 @@
 
 *Для поиска — BP_AeliteHUD, UMG Designer, BindWidget, HUD, главное меню, экран смерти, EQUIP, LOAD GAME*
 
-Для подсказок используй `UI/Widgets/WBP_InputPrompt`. Вложенный нативный класс может вызвать вылет при выборе элемента в Hierarchy. [Настройка и проверка подсказок](../designer.md#как-безопасно-редактировать-подсказки-в-umg).
-
-В `UI/HUD/BP_AeliteHUD` включён `bUseDarkMateriaUI`. Сначала проверь назначенный класс. Открой его в UMG Designer, выбери элемент в Hierarchy и проверь имя и тип до правки. Сохраняй привязанные имена. Даже необязательный элемент после переименования может перестать обновляться.
+В `UI/HUD/BP_AeliteHUD` проверь классы активных виджетов. Открой нужный виджет в UMG Designer, выбери элемент в Hierarchy и проверь имя и тип до правки. Сохраняй привязанные имена. После переименования даже необязательный элемент может перестать обновляться.
 
 | Что видит игрок | Где менять и как проверить |
 | --- | --- |
-| `WBP_DarkMateriaHUD` | Поля `HealthNormalColor`, `ArmorColor`, `RadarPlayerColor`, `RadarLineColor`. Проверь потерю брони, урон здоровью и изменение цели. |
-| `WBP_DarkMateriaMenu` | Tab открывает панели. Карточки CHARACTER читают Progression ([§4.2](guide-04.md#42-как-добавить-улучшение-костюма)). INVENTORY показывает тестовые слоты и превью. EQUIP пока заглушка. |
-| `WBP_MainMenu` | P в PIE, Escape в отдельном окне. В HUD есть `bShowMainMenuOnStart`. Из Player Controller доступны `OpenMainMenu` и `CloseMainMenu`. LOAD GAME пока заглушка. |
-| `WBP_DeathScreen` | Сохрани `DeathTitleText`, `RespawnButton`, `RespawnButtonText` и `RespawnFrame` с Canvas Panel Slot. Без них не проходит проверка `HasLayout`. |
+| `WBP_DarkMateriaHUD` | Ромб ярости заполняется красным. Гранаты над оружием. Для теста вызови SetGrenadeCount(3), затем SetGrenadeCount(0). Настрой цвета и проверь урон. |
+| `WBP_DarkMateriaMenu` | Tab открывает персонажа, оружие, карту, журнал и испытания. [Настройка Character](#94-как-настроить-вкладку-character-и-оформление-меню) и [выдача улучшений](guide-04.md#42-как-добавить-улучшение-костюма). |
+| `WBP_MainMenu` | Esc открывает паузу, в PIE используй P. Для запуска с главного меню включи `bShowMainMenuOnStart` в HUD. Контрольная точка действует в текущем сеансе. |
+| `WBP_DeathScreen` | Проверь обе кнопки, фокус и подсказки. В Designer положение задают `RespawnFrame` и `TitleMenuFrame`. [Настройки экрана смерти](../UI.md#3-колесо-оружия-и-экран-смерти). |
 | `WBP_WeaponWheel` | Открой Q, сравни расположение и доступность слотов. Проверь, что после закрытия вернулось управление мышью. |
 
 **Если изменения не видны.** `WBP_CurvedHUD`, `WBP_CombatOverlay` и `WBP_TacticalMenu` относятся к прежнему оформлению. Для активного интерфейса сверяй Gameplay HUD Widget Class и Dark Materia Menu Widget Class. Превью оружия проверь на открытии и после смены ячейки.
@@ -28,30 +26,50 @@
 
 ## 9.2 Как добавить запись в журнал
 
-*Для поиска — LOGS, DA_DarkMateriaLogs, LogDatabase, Image, записка, архив*
+В проекте текст и изображение лежат в таблице `/Game/Aelite/UI/Data/DT_DarkMateriaLogs`. Ассет `DA_DarkMateriaLogs` задаёт таблицу, подписи категорий и слот сохранения. Массив `Entries` используется только при отсутствии таблицы.
 
-1. В `UI/Data/DA_DarkMateriaLogs` открой **Entries**. В текущей базе пять записей. В меню шесть кнопок `LogBtn0` … `LogBtn5`. Для первой пробы добавь шестую запись.
-2. Заполни поля из примера. Сначала проверь вариант без иллюстрации, затем добавь ссылку. Для отдельной базы создай Data Asset класса `AeliteLogDatabase` и назначь её в `BP_AeliteHUD → LogDatabase`.
+1. Добавь строку в таблицу. Укажи постоянное имя в **Row Name**, например `REACTOR_NOTE_06`. Игра хранит прогресс по этому ключу. Если сменить ключ, игрок увидит новую запись.
+2. Заполни **Date Label**, **Title** и **Body**. Для иллюстрации задай текстуру в **Image**. Если оставить поле пустым, рамка скроется.
+3. Выбери **Category** и **Sort Order**. Внутри категории меньшие номера идут раньше. При равных номерах порядок задаёт **Row Name**.
+4. Для проверки включи **Found by Default** на новой строке и открой **Tab → LOGS**. Убедись, что текст помещается и открытая запись помечается прочитанной. Для реальной находки отключи флаг и вызови **Set Log Found** на экземпляре `WBP_DarkMateriaMenu` с тем же ключом и включённым **Found**.
 
-| Поле | Пример новой записи |
-| --- | --- |
-| `Id` | `REACTOR_NOTE_06`. Используй уникальное значение. |
-| `Title` | «Последний обход». Проверь ширину заголовка в списке. |
-| `Category` | «АРХИВ». Согласуй название с соседними записями. |
-| `DateLabel` | «Сектор 2 · 06». Подойдёт дата или код архива. |
-| `Body` | «Давление падает. Открой обходной клапан до запуска второй линии». Для длинного текста проверь переносы и прокрутку. |
-| `Image` | Необязательная Texture2D. Проверь быстрое переключение между записями с картинкой и без неё. |
-
-3. Открой **Tab → LOGS**. Щёлкни первую и шестую записи. Если видна другая база, проверь активную ссылку от HUD и резервную `DefaultLogDatabase` в меню. Для седьмой записи потребуется расширить список кнопок или добавить перелистывание.
+> **Проверка прогресса**
+>
+> Изменение **Found by Default** не сбрасывает сохранённый результат. Для чистого прогона используй отдельный слот. [Как проверить флаги, прокрутку и расположение журнала](../UI.md#logs-в-wbp_darkmateriamenu).
 
 ## 9.3 Где настраиваются три вида карты
 
-| Вид | Пример и проверка |
+| Вид | Где проверить |
 | --- | --- |
-| Радар на HUD | Проверь круговую обрезку линий и значок игрока при вращении. Отсутствие отметок врагов ожидаемо. |
-| Tab → MAP | В HUD по умолчанию `bShowEnemiesOnMap` выключен. Для граней включи `bDrawMapSolidFaces`, подстрой `MapFaceAlpha` и `MapEdgeThickness`. Значок задают `MapPlayerIconTexture` и `MapPlayerIconScale`. |
+| Радар на HUD | Пройди вдоль стены и повернись. Проверь обрезку линий по окружности и направление метки игрока. |
+| Tab → MAP | В `WBP_DarkMateriaMenu` открой **Class Defaults → Aelite → Dossier → Map**. В **Map Sector Labels** используй имя файла уровня без расширения, например `L_Slice01_Training`. |
 | Голограмма в мире | В `Development/Enemies/TestKit/BP_HoloMap` проверь `bAutoBuildOnBeginPlay`, `bAutoTrackLocalPlayer` и `TrackingUpdateInterval`. Пример есть на VerticalTest. |
+
+**Проверка управления.** ЛКМ вращает вид. ПКМ, WASD и левый стик сдвигают обзор. Колесо и правый стик меняют масштаб. Нажми **R**, **R3** или **RESET** и проверь возврат к игроку. После возрождения указатель должен следовать за новым персонажем. [Геометрия, цвета и камера](../UI.md#карта).
+
+## 9.4 Как настроить вкладку Character и оформление меню
+
+*Для поиска — CHARACTER, WBP_DarkMateriaMenu, SubNavGroup, CharacterCallouts, Shots, Portrait Brush*
+
+Открой `UI/Menus/WBP_DarkMateriaMenu`. В Designer меняй расположение элементов. Для настройки карточек открой Class Defaults → Dossier → Shots. Индексы от 0 до 3 соответствуют Health, Armor, Dash и Double Jump. Сверь Id каждой записи с Progression → Upgrades.
+
+| Что изменить | Где настроить |
+| --- | --- |
+| Строки меню | В Designer раскрой SubNavGroup. Перемещай строки CharacterRow0…3 вместе с кнопками и подсветкой. Сохрани имена и типы виджетов. |
+| Подписи и шрифт | В Dossier задай Character Selected Color для выбранной строки и Character Idle Color для остальных. Шрифт меняй у текста кнопки в Designer. |
+| Фон и материалы | Выбери CharacterBackground → Brush → Image и назначь фон. Материалы оформления лежат в `UI/Materials/Character`. |
+| Портрет и фрагмент | При выключенном Use Portrait Studio в Shots задай Portrait Brush для портрета и Preview Brush для правой карточки. Выбери текстуру, UI-материал или Render Target. Пустой Preview Brush оставляет Preview Image улучшения. |
+| Значок и описание | Значок задай в Icon Brush. В Description Format фраза «+{Value} maximum health» использует Value Per Level. Если поле пусто, меню покажет Description из Upgrades. Заголовок задаёт Title. |
+| Подпись о находке | До находки виден Missing Label. При Current Level выше 1 появятся галочка и Found Caption. Если поле пусто, меню покажет Found Label. |
+| Метка и линия выноски | В Designer выбери CharacterCallouts. В Active Widget Index укажи 0 для Health или 2 для Dash. Выставь метку и линию над нужной точкой портрета. |
+| Съёмка модели | По умолчанию Use Portrait Studio в Dossier выключен. Для съёмки включи его, проверь Portrait Mesh и совместимый Portrait Pose. В Shots настрой Bone, Offset, Marker Offset, Yaw, Elevation и Distance. Метка следует за моделью. |
 
 > **Контроль**
 >
-> Пройди от входа к воротам. Сверь направление взгляда, позицию у края и смену высоты. После Respawn убедись, что указатель следует за новым персонажем.
+> Нажми Compile и Save. Открой Tab → Character. Выбери Dash мышью, стрелками вернись к Health. Сверь выделение, текст и выноску. Нажми Esc и открой меню повторно.
+
+Для испытаний замени Brush → Image у ChallengeArt0, ChallengeArt1 и ChallengeArt2. В событии уровня вызови Complete Challenge у Aelite Dossier Challenges. Идентификаторы Secret, Encounter и Boss соответствуют трём карточкам. Открытие нового мира обнуляет результат.
+
+В `WBP_MainMenu` меняй BackgroundImage → Brush → Image. Для примера достижения продублируй AchievementExample в AchievementList. Измени AchievementArt, AchievementTitle, AchievementDescription и AchievementStatus. Карточка служит образцом оформления. Логику разблокировки нужно подключить отдельно.
+
+В `WBP_InputPrompt → Class Defaults` проверь **Key Frame** и **Shared Glyph Height**. В проекте заданы `T_DM_Frame_KeyCap` и высота 34. При нулевой общей высоте используется Glyph Height экземпляра. Глифы меняются в `UI/Data/DA_InputGlyphs`. Проверь клавиатуру, геймпад и возврат к клавиатуре. В Designer добавляй только `WBP_InputPrompt`.

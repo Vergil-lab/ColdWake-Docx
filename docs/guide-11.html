@@ -32,8 +32,11 @@
       <div class="nav-group"><h2>Игровые системы</h2>
       <div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
-    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a><a class="nav-link " href="arden-s7.html"><span>Arden S7</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Арены и волны»" title="Подразделы «Арены и волны»" data-toggle="nav-encounters" aria-controls="nav-encounters" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-encounters" hidden><a class="nav-link " href="blockout.html"><span>Blockout Kit</span></a></div>
+    </div><div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
       <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
     </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
@@ -116,7 +119,7 @@
 </tbody>
 </table></div>
 <ol start="3">
-<li>Пройди один короткий цикл вручную. Вход в бой → получение урона → подбор → убийство и <a class="term" href="glossary.html#glory-kill" data-note="Добивание врага. Если анимация использует маркер Hit, игра наносит урон только в момент его получения." data-term="Glory Kill" data-detail="animation.html#момент-урона-при-добивании" aria-haspopup="dialog">добивание</a> → покупка → смерть → возрождение → завершение и выход. Повтори при открытом меню и с пустым магазином.</li>
+<li>Пройди один короткий цикл вручную. Вход в бой → получение урона → подбор → убийство и <a class="term" href="glossary.html#glory-kill" data-note="Добивание врага. Если анимация использует маркер Hit, игра наносит урон только в момент его получения." data-term="Glory Kill" data-detail="animation.html#момент-урона-при-добивании" aria-haspopup="dialog">добивание</a> → получение улучшения у тотема → смерть → возрождение → завершение и выход. Повтори при открытом меню и с пустым магазином.</li>
 </ol>
 <h2 id="112-что-подтверждает-проверка-сборки">11.2 Что подтверждает проверка сборки<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="112-что-подтверждает-проверка-сборки"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="112-что-подтверждает-проверка-сборки" data-label="11.2 Что подтверждает проверка сборки" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 <p>В финальном прогоне R50 прошли 8 из 8 сценариев в режиме игры через редактор. Сценарий арен сам перемещает игрока и наносит большой урон. Для оценки темпа, сложности, звука и читаемости нужен ручной проход.</p>
@@ -158,7 +161,7 @@
 </tr>
 <tr role="row">
 <td data-label="Симптом" role="cell">Пропали оружие или улучшения</td>
-<td data-label="Первая проверка" role="cell">Сверь режим возрождения, класс PlayerState, Id покупок и момент очистки слотов.</td>
+<td data-label="Первая проверка" role="cell">Сверь режим возрождения, класс PlayerState, Id улучшений и момент очистки слотов.</td>
 <td data-label="Раздел" role="cell"><a href="guide-04.html#43-что-остаётся-после-смерти" title="4.3 Что остаётся после смерти">§4.3</a></td>
 </tr>
 <tr role="row">

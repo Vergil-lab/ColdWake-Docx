@@ -8,7 +8,7 @@
 
 | Параметр | Ориентир | На что влияет |
 | --- | --- | --- |
-| `Max Walk Speed` | 800 см/с | Предел скорости на земле в игровом BP. У нативного класса он равен 900 см/с. |
+| `Max Walk Speed` | 1 200 см/с | Предел скорости на земле в игровом BP. У нативного класса он равен 900 см/с. |
 | `Jump Z Velocity` | 500 см/с | Начальная вертикальная скорость. Высота зависит также от Gravity Scale. |
 | `Air Control` | 0,35 | Насколько легко изменить направление в воздухе. |
 | `Jump Max Count` | 2 | Число прыжков до приземления. Ищи в Class Defaults персонажа. |
@@ -83,7 +83,7 @@
 
 ## 3.6 Кулаки, отдача и ощущение удара
 
-1. Включи `bStartUnarmed`. В `BP_AeliteCharacter` назначь Boxer Arms Mesh = `SK_Arden_BoxerArms` и Boxer Anim Class = `ABP_Boxer` из `Player/Arden/Boxer`.
+1. Включи `bStartUnarmed`. В `BP_AeliteCharacter` назначь Boxer Arms Mesh = `SK_S7_BoxerArms` и Boxer Anim Class = `ABP_Boxer` из `Player/Arden/Boxer`.
 2. В **Aelite → Melee** настрой `MeleeDamage` 35, `MeleeRange` 185 см, `MeleeTraceRadius` 26 см и `MeleeCooldown` 0,34 с. Проверь удар в воздух и попадание в пределах дистанции.
 3. В **MeleeComponent → Impact** раздели отдачу замаха и попадания. `MeleeHitStopDuration` 0,045 с кратко замедляет руки. `MeleeHitKnockback` 420 см/с задаёт импульс. Подключи `MeleeSwingSound`, `MeleeHitSound` и `MeleeHitEffect`.
 4. Для урона по кадру задай Hit Montage и Timing в MeleeComponent. Проверь скелет, слот монтажа и маркер Hit. Длительность клипа в Boxer управляет возвратом в стойку.
@@ -116,6 +116,8 @@
 | Размер Vesper | В том же профиле View FOV 71,5° и View Height Offset 3 см. Меньший угол приближает руки и оружие. Проверь обзор у стены и во время стрельбы. |
 
 ### Как проверить пальцы без оружия
+
+[Arden S7 — меши для кулаков, оружия и вида вниз](../arden-s7.md).
 
 В `ABP_Boxer` открой AnimGraph → Boxer. В Idle и Move выбери клип стойки или движения. В PunchLeft и PunchRight меняй удары. Дважды щёлкни стрелку для настройки перехода. После Compile проверь обе руки в PIE.
 

@@ -1,5 +1,22 @@
 # Сборка и тестирование Aelite
 
+## Проверка меню и карты
+
+В отдельном тестовом профиле запусти Training с `-game -d3d12 -RenderOffscreen -NoIni -UserDir=<отдельная папка> -ExecCmds=Aelite.UISmoke -UIShots`. Нужен рендер, NullRHI не подходит. Команда меняет состояние тестового мира и возрождает героя. В журнале должна появиться строка `UI91 DONE failures=0`. Ввод стиков проходит через Slate. Для приёмки на устройстве проверь плавный ход, удержание, отпускание и R3. Проверь также возврат значков при движении мышью.
+
+### Карта, настройки и входящий урон
+
+Запускай сценарии по отдельности на Training в режиме Development. Каждому сценарию выдели собственный тестовый профиль через `-UserDir=<отдельная папка>`. Для повторного запуска того же сценария сохрани выбранный путь.
+
+| Что проверить | Параметры запуска | Признак успеха |
+|---|---|---|
+| Управление картой через Slate | `-game -d3d12 -RenderOffscreen -ExecCmds=Aelite.MapSmoke` | В журнале есть `MAPQA DONE failures=0`. Проверь также снимок `Map_Default.png`. |
+| Вторая клавиша | `-game -ExecCmds=Aelite.UISmoke -SettingsCheck` | После `SettingsCheck DONE` перезапусти с дополнительным `-VerifySecondary`. Проверь сохранение, удаление и конфликт клавиш. |
+| Направление урона | `-game -ExecCmds=Aelite.ImpactSmoke` | Повтори с `-ImpactReload`. Ожидается `IMPACT DONE failures=0` и восстановление значения 35%. |
+
+[Инструкция по настройкам](Settings.md#проверка-settings-на-training) · [Проверка рук Arden S7](arden-s7.md#проверка-в-training)
+
+
 > **Срез R52.** Готовый Win64 Shipping R51 прошёл Build, Cook, Stage, Package и Archive с `ExitCode=0`. В cook зарегистрированы 6 предупреждений и отдельный `handled ensure` при завершении. [Ручная проверка R51](ACCEPTANCE.md). Команды ниже предназначены для следующего согласованного прогона.
 
 ## Окружение
@@ -103,6 +120,7 @@ foreach ($run in 'cold', 'warm') {
 | `WaveFlowTest` | TestArena. `Aelite.WaveFlowTest` создаёт временных участников и проверяет пороги 0, 1, 3, 5, лимиты, награды, четыре одинаковых лидера, переход и сброс | `AELITE_WAVE_FLOW_TEST 62/62 failures=0` | 17 с |
 | `EncounterSmoke` | VerticalTest. Нужен Runner с BP AI. `Aelite.EncounterSmoke /Game/Aelite/Enemies/Runner/BP_Enemy_Runner.BP_Enemy_Runner_C` | `AELITE_ENCOUNTER_SMOKE 48/48 failures=0`. Две независимые арены, поэтапный спавн, `MaxConcurrentEnemies`, награды, очистка и ошибки спавна | 12 с |
 | `RegressionSmoke` | VerticalTest. Изолированные фикстуры Combat / Weapons / Enemies / Player / Settings (отдельный временный слот сохранения). `Aelite.RegressionSmoke` | `AELITE_REGRESSION_SMOKE 27/27 failures=0`. Награды без HUD, отсутствие двойной награды, DB-666 (2/1 патрон, возврат 0/1/2 при возрождении), автосоздание и восстановление Custom-пула, токены, резервация добивания, `PlayerState`, `Sanitize`, откат RT и отклонение несовместимой `SchemaVersion` (не входит в Shipping) | 6 с |
+| `Aelite.ImpactSmoke` (консоль) | Training, отдельный процесс `-game -UserDir=<тестовый профиль> -ExecCmds=Aelite.ImpactSmoke`. Повторный запуск с тем же профилем и `-ImpactReload` проверяет сохранённые 35%. | `IMPACT DONE failures=0`. Направление попадания, усиление для снаряда и сброс при обычном уроне, броня, экран смерти, титульное меню, ползунок и управление через Slate. | 21 с |
 | `Training` | `/Game/Aelite/Maps/Slice/L_Slice01_Training`. BP_AeliteGameMode_Training и штатные объекты карты. `Aelite.SliceProgressSmoke` | 48 проверок и `AELITE_MAP_PROGRESS_PASS L_Slice01_Training`. Пять арен, четыре опциональных боя, повтор после ухода, однократное ядро, статические якоря только за пикапом DB-666, состояния музыки и эвакуация | 75 с |
 | `Foundry` | `/Game/Aelite/Maps/Slice/L_Slice02_Foundry`. Обычный GameMode и штатные волны. `Aelite.SliceProgressSmoke` | 50 успешных проверок и `AELITE_MAP_PROGRESS_PASS L_Slice02_Foundry`. Warden и эвакуация с сохранением карты | 75 с |
 | `RangedSmoke` | VerticalTest. Нужен Sprinter с BP AI и снарядом. `Aelite.RangedSmoke /Game/Aelite/Enemies/Sprinter/BP_Enemy_Sprinter.BP_Enemy_Sprinter_C` | Два успешных попадания по HP или броне, `AELITE_RANGED_PASS` | 15 с |
@@ -136,7 +154,7 @@ $legacy = '..\AeliteSmoke\Procedural'
 | Команда на `/Game/Aelite/Development/Maps/L_TestArena` | Условия и критерий | Результат R1 |
 |---|---|---|
 | `Aelite.Stage2Smoke` | Procedural, 30 FPS, 10 с. Боеприпасы 6/24, физические дробины, интервал, прерывание и завершение перезарядки. Метка `AELITE_STAGE2_SMOKE_PASS` | **16/16** |
-| `Aelite.Stage3Smoke` | Procedural, 30 FPS, 18 с. На карте минимум две мишени и площадка урона. Проверяет урон одиночной дробиной, убийство мишени, HP на площадке, смерть, кнопку респавна и заряды дэша. Метка `AELITE_STAGE3_SMOKE_PASS` | **24/24** |
+| `Aelite.Stage3Smoke` | Procedural, 30 FPS, 18 с. На карте минимум две мишени и площадка урона. Проверяет урон одиночной дробиной, убийство мишени, HP на площадке, смерть, прямой вызов `RequestRespawn()` и заряды дэша. Метка `AELITE_STAGE3_SMOKE_PASS` | **24/24** |
 | `Aelite.ShieldWeaponSmoke` | Procedural, 30 FPS, 6 с. Проверяет выстрел дробовика, смену на тестовый Vesper, скрытие и Tick убранного оружия, hitscan-урон без спавна дробин и сохранение патронов при смене. Метка `AELITE_SHIELD_WEAPON_PASS` | **7/7**. Историческое имя оставлено для совместимых вызовов |
 | `Aelite.WeaponSwaySmoke` | Procedural, 60 FPS, 28 с. Проверяет движение pivot, слои sway, два профиля, ограничения и сон Tick. Метка `AELITE_SWAY_SMOKE_PASS` | **48/49, FAIL**. Понижение pivot при перезарядке не достигло условия исходной проверки |
 | `Aelite.FPCheck` | Animated, 60 FPS, 32 с. Проверяет комбинированный риг, сокеты, старые клипы, Notify, камеру, слои и цикл перезарядки. Исторический критерий `FP_RESULT PASS` | **26 PASS, 11 FAIL** среди выполненных проверок. Финальной метки нет. Действующий FP-профиль использует другой набор клипов и Notify. В сценарии опустошения авто-перезарядка начинает вставлять патроны до следующей попытки |

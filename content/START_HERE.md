@@ -30,7 +30,7 @@
 | Настроить врага, его AI и атаку | Blueprint в `/Game/Aelite/Enemies/<Тип>/`, общий BT/BB в `Enemies/Shared/AI/`. [Враги](Enemies.md) |
 | Добавить здоровье, броню, патроны или оружие в мир | Blueprint в `/Game/Aelite/Pickups/`. [Пикапы](Pickups.md) |
 | Собрать боевую арену | `AeliteEncounterDirector`, `AeliteEnemySpawner` и `AeliteEncounterData`. [Столкновения](Encounters.md) |
-| Изменить HUD, меню по Tab или записи журнала | Начни с `UI/HUD/BP_AeliteHUD`, затем проверь `WBP_DarkMateriaHUD`, `WBP_DarkMateriaMenu` и `UI/Data/DA_DarkMateriaLogs`. [Интерфейс](UI.md) |
+| Изменить HUD, меню по Tab или записи журнала | Начни с `UI/HUD/BP_AeliteHUD`, затем проверь `WBP_DarkMateriaHUD`, `WBP_DarkMateriaMenu` и `UI/Data/DT_DarkMateriaLogs`. В `DA_DarkMateriaLogs` проверь ссылку на таблицу и слот прогресса. [Интерфейс](UI.md) |
 | Изменить цены улучшений, привязки клавиш или настройки | [Прогрессия игрока](Player.md) · [Настройки и сохранение](Settings.md) |
 | Проверить регрессию и понять лог | [Сборка, smoke и диагностика](BUILD_AND_TEST.md) |
 

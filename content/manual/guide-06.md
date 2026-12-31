@@ -5,7 +5,7 @@
 *Для поиска — WeaponActions, WeaponMotion, Preview Action, ABP_FirstPerson, ABP_VesperD12*
 
 1. В `Weapons/Shotgun/FirstPerson` скопируй `DA_FP_Bastion` и `ABP_FirstPerson`. Назначь копию ABP в Anim Class профиля, а профиль в Animation Set оружия. Так можно менять клипы только у копии.
-2. Для DB-666 задай Mesh = `SK_Arden_FP_Arms`, Weapon View Mesh = `SK_FP_DB666`. Оба используют `SK_FP_Bastion_Skeleton`. Проверь скелет нового клипа. Отдельная модель повторяет позу рук.
+2. Для DB-666 задай Mesh = `SK_S7_FP_Arms`, Weapon View Mesh = `SK_FP_DB666`. Оба используют `SK_FP_Bastion_Skeleton`. Проверь скелет нового клипа. Отдельная модель повторяет позу рук.
 3. Открой AnimGraph → WeaponActions. У DB-666 открой FireR. Замени Sequence перед Apply Additive на клип Local Space с базой Ref Pose. Сохрани BaseMotion. Выбери стрелку и измени Duration в Details. Нажми Compile и Save.
 
 | Куда войти | Что выбрать | Как проверить |

@@ -20,7 +20,8 @@ function prepare(name, text) {
 }
 
 for (const {file} of [...extra, ...systems]) {
-  if (file === 'ACCEPTANCE.md') continue;
+  // These two guides are maintained on the site, including the verified mesh catalogue.
+  if (['ACCEPTANCE.md', 'arden-s7.md', 'BLOCKOUT_KIT_RU.md'].includes(file)) continue;
   let md = read(file);
   // Сохраняем рабочую часть стандарта, без одноразового задания для ИИ.
   if (file === 'UNREAL_FIRST_RU.md') {

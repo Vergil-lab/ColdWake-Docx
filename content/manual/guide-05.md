@@ -98,7 +98,7 @@
 
 ### Шаг 3. Замени клип без смены рига
 
-В Animation Set оружия открой `FirstPerson/DA_FP_VesperD12`. Для Mesh выбраны руки `SK_Arden_VesperD12`, для Weapon View Mesh — `SK_VD12`, для Anim Class — `ABP_VesperD12`. Оба меша и клипы должны использовать `SK_VD12_Skeleton`. При замене всего рига сначала собери совместимый комплект по [§6.1](guide-06.md#61-как-подключить-руки-и-оружие-от-первого-лица).
+В Animation Set оружия открой `FirstPerson/DA_FP_VesperD12`. Для Mesh выбраны руки `SK_S7_VesperD12_Arms`, для Weapon View Mesh — `SK_VD12`, для Anim Class — `ABP_VesperD12`. Оба меша и клипы должны использовать `SK_VD12_Skeleton`. При замене всего рига сначала собери совместимый комплект по [§6.1](guide-06.md#61-как-подключить-руки-и-оружие-от-первого-лица).
 
 В `ABP_VesperD12` открой AnimGraph → WeaponActions. Дважды щёлкни FireL. В узле Sequence Player замени Sequence. Сохрани связь Play Rate. Нажми Compile и Save. FireL и FireR чередуют стволы, FirePair даёт залп. Equip используется при каждом выборе. Inspect на I оставляет затвор в покое.
 

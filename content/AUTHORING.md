@@ -51,7 +51,7 @@
 ## Интерфейс
 
 1. Открой `/Game/Aelite/UI/HUD/BP_AeliteHUD` и найди назначенный класс нужной панели.
-2. При включённом `bUseDarkMateriaUI` открой `UI/HUD/WBP_DarkMateriaHUD` для боя и `UI/Menus/WBP_DarkMateriaMenu` для Tab. Колесо и смерть используют `WBP_WeaponWheel` и `WBP_DeathScreen`. Главное меню находится в `UI/Menus/WBP_MainMenu`.
+2. Открой `UI/HUD/WBP_DarkMateriaHUD` для боя и `UI/Menus/WBP_DarkMateriaMenu` для Tab. Колесо и смерть используют `WBP_WeaponWheel` и `WBP_DeathScreen`. Главное меню находится в `UI/Menus/WBP_MainMenu`.
 3. В **Designer** измени Slot, Render Transform, кисти и цвета. Сохрани имена и типы `BindWidget`. Сверь поля, которые код обновляет в игре, и проверь назначение класса в активном HUD.
 4. Скомпилируй Widget Blueprint при авторинге, сохрани его. Для визуальной приёмки в целевом рендере нужен разрешённый запуск. [Отрисовка, Tab, превью и 3D-карта](UI.md)
 

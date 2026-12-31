@@ -10,9 +10,9 @@
 
 | Файл | За что отвечает |
 |---|---|
-| `Menus/WBP_MainMenu` | Главное меню (кнопки `CONTINUE / NEW GAME / LOAD GAME / SETTINGS / CREDITS / QUIT`, индикатор, фон, нижние подсказки) |
-| `Menus/WBP_DarkMateriaMenu` | Тактическое меню по `TAB` (`CHARACTER`, `INVENTORY`, `MAP`, `LOGS`, `SETTINGS`, карточки, полосы HP/Armor/Rage, ноды улучшений, футер) |
-| `HUD/WBP_DarkMateriaHUD` | Боевой HUD в игре (блок цели, радар, шестигранное ядро `HexCore`, полосы брони и здоровья, блок патронов, 3 ромба способностей) |
+| `Menus/WBP_MainMenu` | Пауза, достижения и главное меню (кнопки `CONTINUE / NEW GAME / LOAD GAME / SETTINGS / CREDITS / QUIT`, индикатор, фон, нижние подсказки) |
+| `Menus/WBP_DarkMateriaMenu` | Досье Tab с персонажем, оружием, картой, журналом и испытаниями. [Камера, глифы и материалы](UI.md) |
+| `HUD/WBP_DarkMateriaHUD` | Цель, радар, ромб ярости, броня, здоровье, гранаты и патроны |
 | `Menus/Settings/WBP_SettingsHost` | Общее окно настроек (шапка, вкладки, кнопки `APPLY / REVERT / RESET TAB / RESET ALL / BACK`) |
 | `Menus/Settings/WBP_SettingsGraphics` | Вкладка «Графика» |
 | `Menus/Settings/WBP_SettingsAudio` | Вкладка «Звук» |
@@ -52,7 +52,7 @@
 - **`WBP_DarkMateriaMenu`**:
   - `AccentColor`, `NormalColor`, `DimColor`, `InsufficientColor`, `SuccessColor`, `NodeSelectedTint`
   - `LogScrollStepPixels` (шаг прокрутки журнала правым стиком)
-  - `SubTabCategories`, `BrandText`, `RotateHintLabel`
+  - `PortraitMesh`, `PortraitPose`, `Shots`, `ChallengeIds`, `StickDeadZone`
 - **`WBP_DarkMateriaHUD`**:
   - `HealthNormalColor`, `HealthCriticalColor`, `HealthCriticalThreshold`, `ArmorColor`
   - `AbilityReadyColor`, `AbilityCooldownColor`, `RadarEnemyColor`, `RadarPlayerColor`

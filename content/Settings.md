@@ -1,13 +1,13 @@
-# Система настроек (Graphics, Audio, Accessibility, Controls, Gamepad + Key Remapping)
+# Настройки игры и переназначение клавиш
 
-В `/Game/Aelite/UI/Menus/Settings/` лежат `DA_SettingsConfig`, `WBP_SettingsHost` (5 вкладок) и панели категорий. Что ещё проверить в Shipping, описано в [листе ручной проверки](ACCEPTANCE.md).
+В `/Game/Aelite/UI/Menus/Settings/` лежат `DA_SettingsConfig`, `WBP_SettingsHost` (6 вкладок) и панели категорий. Что ещё проверить в Shipping, описано в [листе ручной проверки](ACCEPTANCE.md).
 
 ## 1. Архитектура ядра (`Source/Aelite/Settings/`)
 
 | Класс | Роль |
 |---|---|
 | `AeliteSettingsTypes.h` | Enum'ы (`EAeliteColorblindMode`, `EAeliteAudioDynamicRange`, `EAeliteWindowMode`), `FAeliteRemappableInputEntry`, полный снимок `FAeliteSettingsState` (pending copy для `Apply`/`Revert`/`Reset`) |
-| `UAeliteSettingsConfig` | `UDataAsset` (`/Game/Aelite/UI/Menus/Settings/DA_SettingsConfig`): списки разрешений, лимитов FPS, цветов прицела, опциональные `USoundMix`/`USoundClass`, **29 переназначаемых клавиш клавомыши** (`RemappableBindings`) в 5 категориях (`Movement`, `Combat`, `Weapons`, `Camera`, `Interface`) и **3 пресета геймпада** (`GamepadPresets`: `Default`, `Tactical`, `Legacy`) |
+| `UAeliteSettingsConfig` | `UDataAsset` (`/Game/Aelite/UI/Menus/Settings/DA_SettingsConfig`): списки разрешений, лимитов FPS, цветов прицела, опциональные `USoundMix`/`USoundClass`, **29 строк назначений клавиатуры и мыши** (`RemappableBindings`) в 5 категориях (`Movement`, `Combat`, `Weapons`, `Camera`, `Interface`) и **3 пресета геймпада** (`GamepadPresets`: `Default`, `Tactical`, `Legacy`) |
 | `UAeliteGameSettingsSave` | Слот `AeliteUserSettings`, `SchemaVersion = 1`. После записи проверь `GetLastSaveFailed()` и повторную загрузку в том же профиле |
 | `UAeliteGraphicsSettingsApplier` | Разрешение, режим окна, VSync, Max FPS, Resolution Scale, пресет (`Low/Med/High/Epic/Custom`) и 8 раздельных уровней scalability, Motion Blur, Bloom, Gamma, FOV, Ray Tracing (`bOutRestartRequired` при смене RT) |
 | `UAeliteAudioSettingsApplier` | `MasterVolume` (`FAudioDevice::SetTransientMasterVolume` работает сразу даже без `SoundClass`), `Music/SFX/Voice/UI` (через `SoundMix` при назначении ассетов), `bMuteWhenUnfocused`, `DynamicRange` (`Full / Headphones / NightMode`) |
@@ -17,21 +17,33 @@
 
 ## 2. Модульный UI (`Source/Aelite/UI/Menus/Settings/` и `/Game/Aelite/UI/Menus/Settings/`)
 
-Все привязки — `BindWidgetOptional`, стиль DarkMateria (тёмный обсидиан + чёткий белый текст на композитном TTF `Roboto`), встроено в **`WBP_MainMenu`** (панель Settings) и **`WBP_DarkMateriaMenu`** (вкладка Settings на `Tab`):
+WBP_SettingsHost встроен в WBP_MainMenu. В игре открой Esc → Settings, в PIE используй P. В досье настроек нет. Для подсказок редактируй HelpByRow в Class Defaults панели и HelpPreview → Brush → Image в Designer. После смены режима экрана повторно нажми Apply в течение DisplayConfirmationSeconds (15 секунд) либо нажми Revert. По истечении времени возвращается предыдущий режим.
 
-- **`WBP_SettingsHost`** (`UAeliteSettingsHostWidget`) — 5 вкладок (`GRAPHICS | AUDIO | ACCESSIBILITY | CONTROLS | GAMEPAD`), нижняя панель (`APPLY`, `REVERT`, `RESET TAB`, `RESET ALL`, `BACK`), статус-уведомления и предупреждение о перезапуске при смене RT.
+- **WBP_SettingsHost** содержит шесть разделов слева. Порядок разделов AUDIO, GRAPHICS, KEY BINDINGS, INTERFACE, GAMEPAD, ACCESSIBILITY. Действия снизу применяют, отменяют или сбрасывают значения.
 - **`WBP_SettingsGraphics`** (`UAeliteGraphicsSettingsPanelWidget`) — все параметры графики и экрана.
 - **`WBP_SettingsAudio`** (`UAeliteAudioSettingsPanelWidget`) — 5 каналов громкости, отключение звука в фоне, динамический диапазон.
 - **`WBP_SettingsAccessibility`** (`UAeliteAccessibilitySettingsPanelWidget`) — дальтонизм, субтитры, масштаб HUD, тряска, отключение вспышек, прицел, режим прицеливания.
 - **`WBP_SettingsControls`** (`UAeliteControlsSettingsPanelWidget`) — настройки мыши (чувствительность, инверсия X/Y) и **категоризованный** список ремаппинга клавомыши (`MOVEMENT`, `COMBAT`, `WEAPONS`, `CAMERA`, `INTERFACE`), сброс только клавомыши.
 - **`WBP_SettingsGamepad`** (`UAeliteGamepadSettingsPanelWidget`) — пресеты кнопок (`DEFAULT`, `TACTICAL / BUMPER JUMPER`, `LEGACY R1/L1`), раскладка стиков (`STANDARD` / `SOUTHPAW`), раздельные `SENS X/Y`, множитель `ADS`, кривая отклика, инверсия X/Y, радиальные мёртвые зоны левого и правого стиков, резерв вибрации и живая легенда кнопок выбранного пресета.
 - **`WBP_KeyBindRow`** (`UAeliteKeyBindRowWidget`) — переиспользуемая строка захвата клавиши/кнопки мыши/колеса (`Escape` отменяет захват без потери бинда, фокус геймпада включён).
+- **`WBP_SettingsInterface`** (`UAeliteInterfaceSettingsPanelWidget`) содержит масштаб, цвета и видимость элементов HUD.
+
+### Две клавиши на действие
+
+В **Key Bindings** щёлкни по ячейке или выбери её стрелками и нажми Enter. Затем нажми нужную клавишу или кнопку мыши. Esc отменяет захват. Для удаления второй привязки выбери Secondary и нажми Delete. При пустой ячейке занятую другим действием клавишу назначить нельзя. Если обе ячейки заняты и для обеих строк разрешён `bAllowConflictSwap`, возможен обмен. Повтор одной клавиши в обеих колонках одного действия блокируется.
+
+Успешные изменения сохраняются сразу. Для основной колонки сохранились прежние ключи в `FAeliteSettingsState::CustomBindings`. Для второй колонки используется суффикс `:Secondary`, например `Axis:MoveForward:+:Secondary`. Отсутствие такого ключа означает исходное назначение, а сохранённый пустой FKey снимает даже заданную по умолчанию вторую клавишу. Кнопка Reset All Bindings восстанавливает обе колонки для клавиатуры и мыши. Настройки чувствительности и инверсии расположены ниже списка.
 
 ## 3. Как править без кода
 
+- В `DA_SettingsConfig → Remappable Bindings` задай **Default Key** и **Default Secondary Key** в одной строке. Второе поле может оставаться пустым. Для направления оси сохраняй знак Axis Scale. Исходные вторые назначения для MeatHook и MainMenu — ПКМ и P.
+- В `WBP_SettingsHost → SettingsScale → SettingsSize → SettingsLayout` меняй CategoryRail, PanelSwitcher и HostFooter. Сохраняй соответствие индексов панелей исходным категориям. Для смены порядка клавиатурной навигации меняй порядок TabSlot внутри CategoryRail → CategoryButtons вместе с координатами. В Render Transform → Scale группы CategoryButtons стоит 0,82 по обеим осям. Масштаб применяется только к шести кнопкам, их иконкам и подписям.
+- Цвета клавиш задаются в `WBP_KeyBindRow → Class Defaults → Style`. Оставь KeyBtn, SecondaryBtn, KeyText и SecondaryText. Для общей подсказки используй ключ KeyBindRowBg в `WBP_SettingsControls → Class Defaults → Help By Row`. Можно задать отдельную подсказку по имени действия. Для остальных настроек ключом служит имя Border строки с окончанием Bg.
+- Подсветка задаётся в Focused Row Brush. У ползунка Slider и индикатора ProgressBar общий родитель Overlay. Заполнение обновляется при переключении раздела, загрузке значений и событиях изменения без Tick. Материалы линий и символов находятся в `/Game/Aelite/UI/Materials/Settings/`.
+
 - **Добавить/убрать переназначаемую клавишу, разрешение, FPS или SoundClass:** открой `/Game/Aelite/UI/Menus/Settings/DA_SettingsConfig`.
-- Для изменения внешнего вида открой соответствующую панель `WBP_Settings*` или `WBP_KeyBindRow` в Designer. После Compile сравни панель в главном меню и меню по Tab в новой сессии.
-- **Пересобрать виджеты по умолчанию из C++:** `UAeliteSettingsAssetBuilder` (Editor-модуль).
+- Для изменения внешнего вида открой соответствующую панель `WBP_Settings*` или `WBP_KeyBindRow` в Designer. После Compile сравни панель в главном меню и паузе в новой сессии.
+- Для правок используй Designer. Повторный запуск генератора дерева может заменить ручную раскладку.
 
 <a id="gamepad"></a>
 ### Xbox и PlayStation (включая нативный DualSense Bluetooth)
@@ -63,7 +75,7 @@
 
 ## 4. Применение и сохранение
 
-В `DA_SettingsConfig` доступно 20 переназначаемых действий. В список включены прямые слоты 1–5. Отдельно проверяй полную раскладку `DefaultInput.ini`. При захвате клавиши Escape отменяет ввод. При `bAllowConflictSwap` проверь обмен занятых клавиш и сохранность вторых назначений P и ПКМ.
+В `DA_SettingsConfig` 29 строк, включая направления осей и прямые слоты 1–10. Отдельно проверяй полную раскладку `DefaultInput.ini`. При захвате клавиши Escape отменяет ввод. При `bAllowConflictSwap` проверь обмен занятых клавиш и сохранность вторых назначений P и ПКМ.
 
 | Действие | Ожидаемый результат |
 |---|---|
@@ -71,6 +83,16 @@
 | Успешно поменять клавишу или сбросить категорию | `RebindInput` и `ResetCategoryToDefaults` сразу вызывают сохранение. Revert панели не возвращает предыдущую запись |
 | Применить и перезапустить игру | Проверь слот `AeliteUserSettings.sav`, состояние после загрузки и отсутствие SAVE FAILED |
 | Вернуть графику после начала подтверждения | Отдельный API `RevertGraphicsChanges` восстанавливает снимок. Проверь флаг перезапуска RT относительно стартового значения |
+
+### Impact intensity
+
+В **Settings → Interface** под **HUD opacity** расположен ползунок **Impact intensity**. Он задаёт силу вспышки у края и дуги направления урона. Значение от 0 до 100%, по умолчанию 60%. Ноль отключает оба эффекта. В **Accessibility** отключение вспышек имеет приоритет и сохраняет выбранную интенсивность.
+
+В `WBP_SettingsInterface` за строку отвечает `UiImpactRowSize`, за значение — `ImpactIntensitySlider`. `Apply` сохраняет `FAeliteSettingsState::ImpactIntensity`, `Revert` восстанавливает применённое значение, `Reset Tab` берёт его из `DA_SettingsConfig → Default State → Interface`. Маркеры попадания по врагам настраиваются отдельно.
+
+### Проверка Settings на Training
+
+Запусти Development с `-game -ExecCmds=Aelite.UISmoke -SettingsCheck -UserDir=<отдельный каталог для теста>`. После `SettingsCheck DONE` перезапусти с тем же каталогом и дополнительным `-VerifySecondary`. Первый проход назначает ↑ второй клавишей движения вперёд. Второй проверяет восстановление, удаление, обработку конфликта и сбрасывает тестовые назначения. Используй отдельный профиль, так как сценарий записывает SaveGame.
 
 ### Проверка звука в Training
 
@@ -80,14 +102,14 @@
 2. Верни Music, убавь SFX и снова нажми Apply. Проверь шаги, дэш и второй прыжок. Верни SFX, убавь UI, нажми Apply и проверь наведение, нажатие, открытие и закрытие меню. Другим эффектам требуется соответствующий класс.
 3. Верни исходные значения. При одинаковой громкости режим Night Mode применяет к музыке множитель 0,60, к шагам — 0,65. В Headphones действуют 0,95 и 0,90, в Full — 1 и 1.
 
-## 5. Покрытие 43 полей FAeliteSettingsState
+## 5. Покрытие полей FAeliteSettingsState
 
 Матрица отражает наличие кода и зависимостей. Для R51 отдельно нужны проверка изображения, звука, ввода и повторного запуска на чистом профиле.
 
 - **Валидация и устойчивость:** проверка `UAeliteGameSettingsSave::CurrentSchemaVersion = 1` и повреждённых `.sav` с `Warning`, возврат `bool` из `SaveSettingsToDisk()` + `GetLastSaveFailed()`, честный статус `SAVE FAILED` в `WBP_SettingsHost`, пересчёт флага перезапуска RT относительно стартового значения (без «липкого» предупреждения), хук `PostLoadMapWithWorld` для повторного применения аудио, валидация enum и `CrosshairColorIndex`, API отката графики (`BeginGraphicsConfirmation` / `ConfirmGraphicsChanges` / `RevertGraphicsChanges`), восстановление `DefaultKey` для записей вне `CustomBindings`.
-- **Есть обработчик применения (28).** Графика (19) включает `Resolution`, `WindowMode`, `bVSync`, `MaxFPS`, `ResolutionScale`, `OverallQuality`, восемь уровней scalability, `MotionBlurQuality`, `BloomQuality`, `BrightnessGamma`, `FieldOfView` для FP и `bRayTracingEnabled`. Дополнительно применяются `bMuteWhenUnfocused`, `ColorblindMode`, `ColorblindSeverity`, `ScreenShakeScale`, `bReduceMotion`, `MouseSensitivity`, `bInvertY`, `bInvertX` и `CustomBindings`.
+- **Есть обработчик применения.** Интенсивность входящего урона `ImpactIntensity` и отключение вспышек `bDisableFlashingEffects` применяет HUD. Графика (19) включает `Resolution`, `WindowMode`, `bVSync`, `MaxFPS`, `ResolutionScale`, `OverallQuality`, восемь уровней scalability, `MotionBlurQuality`, `BloomQuality`, `BrightnessGamma`, `FieldOfView` для FP и `bRayTracingEnabled`. Дополнительно применяются `bMuteWhenUnfocused`, `ColorblindMode`, `ColorblindSeverity`, `ScreenShakeScale`, `bReduceMotion`, `MouseSensitivity`, `bInvertY`, `bInvertX` и `CustomBindings`.
 - **Категория 2 — громкость и динамический диапазон (6).** `MasterVolume` применяется через аудиоустройство без отдельного `MasterSoundClass`. `MusicVolume`, `SFXVolume` и `UIVolume` управляют музыкой Training, движением и интерфейсом. `DynamicRange` корректирует уровни групп. Для `VoiceVolume` ещё нужен звуковой класс.
-- **Категория 3 — только Save/Load без runtime-потребителя (9):** `bHighContrastUI`, `bSubtitlesEnabled`, `SubtitleScale`, `HUDScale`, `bDisableFlashingEffects`, `CrosshairColorIndex`, `CrosshairScale`, `bHoldToAim`, `bThirdPersonDefault`.
+- **Категория 3 — только Save/Load без runtime-потребителя (8):** `bHighContrastUI`, `bSubtitlesEnabled`, `SubtitleScale`, `HUDScale`, `CrosshairColorIndex`, `CrosshairScale`, `bHoldToAim`, `bThirdPersonDefault`.
 - **Категория 4 — намеренные заглушки в `FAeliteSettingsState` (0).** *(Кнопки `EQUIP` и `LOAD GAME` являются намеренными заглушками UI, не полями настроек.)*
 
 ## 6. Владельцы сохраняемых параметров и защита UMG (Unreal-First)

@@ -1,5 +1,7 @@
 # Обновления для дизайнера
 
+**31 декабря 2026** · [Arden S7 в игре](arden-s7.md) · [Blockout Kit и размеры 85 мешей](BLOCKOUT_KIT_RU.md) · [Две клавиши на действие](Settings.md#две-клавиши-на-действие) · [Журнал LOGS](manual/guide-09.md#92-как-добавить-запись-в-журнал)
+
 **31 декабря 2026** · [Лидеры и подкрепления в инспекторе Combat Designer](#как-назначить-главного-моба-в-combat-designer). Теперь видно, кто ведёт отряд и сколько лидеров в волне.
 
 **29 декабря 2026** · Все девять боёв `L_Slice01_Training` теперь открываются в Combat Designer. Пять арен запускаются при входе, ещё четыре стычки игрок вызывает у тотемов.
@@ -204,10 +206,10 @@
 
 В `WBP_DarkMateriaMenu`, `WBP_MainMenu`, `WBP_SettingsHost` и `WBP_DarkMateriaHUD` уже стоят экземпляры `WBP_InputPrompt`. Чтобы добавить подсказку, перетащи этот ассет из Content Browser. В **Details** выбери **Action Id**, задай **Caption Text** и **Show Caption**. Значки клавиатуры и геймпада меняй в `/Game/Aelite/UI/Data/DA_InputGlyphs`. Изменение самого шаблона затронет все его экземпляры.
 
-**Размер и читаемость.** Выдели экземпляр `WBP_InputPrompt` и меняй **Glyph Height** в Details. В HUD для SHIFT, E и R задано 38 единиц UMG. В меню используется 36 для тесных кнопок, 38 для обычных клавиш и 42 для значков мыши и навигации. Итоговый размер зависит от DPI.
+**Размер и читаемость.** В WBP_InputPrompt → Class Defaults выставь Shared Glyph Height (сейчас 34) и Key Frame. Нулевая общая высота включает индивидуальные Glyph Height. После замены рамки обнови также KB Texture записи Navigate в DA_InputGlyphs.
 
 - Для отдельной клавиши включи **Use Keyboard Label**. Подпись берётся из **KB Label** соответствующего действия в `DA_InputGlyphs`. При отсутствии подписи используется **Fallback KB Label**. Ширину задаёт **KB Aspect**. Для длинного названия увеличь этот коэффициент.
-- Цвет фона задаёт **Key Background Color**. Общий шрифт клавиш меняется в **WBP_InputPrompt → GlyphWrap → FallbackKeyText → Font**. Сейчас это Roboto Bold 13. Оставь текст выше **GlyphImage** по Z Order. Шрифт описания действия задаётся отдельно в **CaptionLabel**.
+- Если Key Frame пуст, фон задаёт Key Background Color. Шрифт клавиш меняй в WBP_InputPrompt → GlyphWrap → FallbackKeyText → Font. Текст должен быть выше GlyphImage. Шрифт описаний находится в CaptionLabel.
 - Для колеса мыши и графических обозначений выключи **Use Keyboard Label**. Геймпад использует свою текстуру и пропорции независимо от этой галочки. Проверь обе раскладки в узких кнопках и нижней полосе меню.
 
 После сохранения заново открой меню в Designer. Выбери **CHARACTER**, разверни соседние подсказки в Hierarchy и проверь появление Details. В игре проверь смену значков мыши и геймпада. Используй обычные **Compile** и **Save**. Принудительное пересоздание этих экранов старыми генераторами может вернуть нативные подсказки и сбросить стили кнопок.
@@ -224,6 +226,6 @@
 
 В `/Game/Aelite/Audio/Player/Footsteps/SC_ArmorFootsteps_Clean` пять записей от `S_ArmorStep_01_Clean` до `S_ArmorStep_05_Clean`. Для замены одного шага выбери его **Wave Player**. Узел **Random** выбирает вариант, **Modulator** задаёт разброс высоты и громкости. Старый `SC_ArmorFootsteps` сохранён отдельно.
 
-У `WBP_MainMenu → ContinueButton` и `WBP_DarkMateriaMenu → BackButton` оставь **Pressed Sound** пустым. Закрытие уже озвучено через HUD. Повторный сигнал создаст двойной щелчок.
+У `WBP_MainMenu → ContinueButton` и `WBP_DarkMateriaMenu → CharacterBack` оставь **Pressed Sound** пустым. Закрытие уже озвучено через HUD. Повторный сигнал создаст двойной щелчок.
 
 См. [полную настройку звука](Audio.md) и [привязки виджетов](UI.md).

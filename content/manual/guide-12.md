@@ -160,7 +160,7 @@ Intense From Wave = 0 включает тяжёлую тему на послед
 
 1. Открой `UI/Menus/WBP_MainMenu`, `WBP_DarkMateriaMenu` или `UI/HUD/WBP_DeathScreen`. Для настроек выбери `UI/Menus/Settings/WBP_SettingsHost`, нужную панель или `WBP_KeyBindRow`.
 2. В Designer выдели сам Button в Hierarchy. Раскрой Details → Style → Sound. Hovered Sound отвечает за наведение мышью, Pressed Sound за нажатие. Измени поле, нажми Compile и Save. Смена фокуса с геймпада сама по себе не является наведением мыши.
-3. По умолчанию используются `S_UI_Hover_V2` и `S_UI_Press_V2`. У ContinueButton главного меню и BackButton меню Tab нажатие оставлено пустым, поскольку их действие озвучивает закрытие панели. Для отключения отдельного сигнала очисти только его поле.
+3. По умолчанию используются `S_UI_Hover_V2` и `S_UI_Press_V2`. У ContinueButton главного меню и CharacterBack меню Tab нажатие оставлено пустым, поскольку их действие озвучивает закрытие панели. Для отключения отдельного сигнала очисти только его поле.
 
 ### Какие элементы ещё можно озвучить
 

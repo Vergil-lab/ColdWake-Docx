@@ -32,8 +32,11 @@
       <div class="nav-group"><h2>Игровые системы</h2>
       <div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
-    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a><a class="nav-link " href="arden-s7.html"><span>Arden S7</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Арены и волны»" title="Подразделы «Арены и волны»" data-toggle="nav-encounters" aria-controls="nav-encounters" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-encounters" hidden><a class="nav-link " href="blockout.html"><span>Blockout Kit</span></a></div>
+    </div><div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
       <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
     </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
@@ -139,55 +142,56 @@
 </table></div>
 <blockquote class="note">
 <p><strong>Дробь</strong></p>
-<p>Каждая дробина с несмертельным уроном может дать ярость. Снятие <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAwardHitPerPellet</code> сейчас не объединяет попадания одного выстрела. Сравни одиночный выстрел и залп до изменения цены улучшений.</p>
+<p>Каждая дробина с несмертельным уроном может дать ярость. Снятие <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAwardHitPerPellet</code> сейчас не объединяет попадания одного выстрела. Сравни одиночный выстрел и залп при проверке баланса наград.</p>
 </blockquote>
 <h2 id="42-как-добавить-улучшение-костюма">4.2 Как добавить улучшение костюма<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="42-как-добавить-улучшение-костюма"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="42-как-добавить-улучшение-костюма" data-label="4.2 Как добавить улучшение костюма" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 
-<p>Для первого опыта замени одну карточку в копии <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter</code>. Назначь эту копию как Default Pawn Class в тестовом <a class="term" href="glossary.html#gamemode" data-note="Класс с правилами игры для карты. В его поле Default Pawn Class выбирают персонажа, за которого начнётся игра." data-term="GameMode" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">GameMode</a> и проверь его в World Settings. В исходной категории COMBAT SUIT четыре видимых места уже заняты.</p>
+<p>В тестовой копии <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteCharacter</code> открой Progression → Upgrades. Персонаж получает улучшения на уровне. Вкладка Character показывает сведения о выбранном улучшении.</p>
 <ol>
-<li>Выбери компонент <strong>Progression → Upgrades</strong>. Скопируй значения HEALTH для сравнения и задай тестовой записи уникальный <code>Id</code> вроде <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TEST_HEALTH</code>. При восстановлении уровни сопоставляются по Id.</li>
-<li>Заполни <code>Title</code>, <code>Description</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">NextLevelLabel</code>, <code>Icon</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">PreviewImage</code>. Например, «Усиленный костюм» и «+25 к максимуму здоровья». Обновляй подпись вручную при смене эффекта.</li>
-<li>Укажи <code>Category = COMBAT SUIT</code>. Для отдельной вкладки сверь имя с <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SubTabCategories</code> в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code> и проверь наличие свободной карточки.</li>
-<li>Выставь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StatType = MaxHealth</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ValuePerLevel = 25</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">CurrentLevel = 1</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MaxLevel = 5</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BaseCost = 500</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">CostMultiplier = 1.5</code>. Вызови <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ValidateUpgrades</code> и разбери строки Out Issues, если результат false.</li>
+<li>Выбери запись HEALTH. Для нового эффекта задай уникальный Id. При восстановлении уровни сопоставляются по Id.</li>
+<li>Заполни <code>Title</code>, <code>Description</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">NextLevelLabel</code>. Проверь описание эффекта после изменения параметров.</li>
+<li>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code> → <a class="term" href="glossary.html#class-defaults" data-note="Значения по умолчанию для всего класса Blueprint. Если правка не видна на карте, проверь, нет ли своего значения у выбранного экземпляра." data-term="Class Defaults" data-detail="details.html" aria-haspopup="dialog">Class Defaults</a> → Dossier → Shots сверь идентификатор с записью в Upgrades. Для четырёх кнопок используются HEALTH, ARMOR, DASH и DOUBLEJUMP.</li>
+<li>Для HEALTH задай MaxHealth, ValuePerLevel 25, CurrentLevel 1 и MaxLevel 5. Проверь ValidateUpgrades. Назначь HEALTH в Options → Upgrade Id у <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_UpgradeTotem</code> и получи награду в игре.</li>
 </ol>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Переход, Стоимость, Максимум HP после покупки"><table data-cols="3" role="table">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Переход, Бонус HP, Максимум HP после находки"><table data-cols="3" role="table">
 <thead>
 <tr role="row">
 <th scope="col" role="columnheader">Переход</th>
-<th scope="col" role="columnheader">Стоимость</th>
-<th scope="col" role="columnheader">Максимум HP после покупки</th>
+<th scope="col" role="columnheader">Бонус HP</th>
+<th scope="col" role="columnheader">Максимум HP после находки</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
 <td data-label="Переход" role="cell">1 → 2</td>
-<td data-label="Стоимость" role="cell">500</td>
-<td data-label="Максимум HP после покупки" role="cell">125</td>
+<td data-label="Бонус HP" role="cell">+25</td>
+<td data-label="Максимум HP после находки" role="cell">125</td>
 </tr>
 <tr role="row">
 <td data-label="Переход" role="cell">2 → 3</td>
-<td data-label="Стоимость" role="cell">750</td>
-<td data-label="Максимум HP после покупки" role="cell">150</td>
+<td data-label="Бонус HP" role="cell">+25</td>
+<td data-label="Максимум HP после находки" role="cell">150</td>
 </tr>
 <tr role="row">
 <td data-label="Переход" role="cell">3 → 4</td>
-<td data-label="Стоимость" role="cell">1 125</td>
-<td data-label="Максимум HP после покупки" role="cell">175</td>
+<td data-label="Бонус HP" role="cell">+25</td>
+<td data-label="Максимум HP после находки" role="cell">175</td>
 </tr>
 <tr role="row">
 <td data-label="Переход" role="cell">4 → 5</td>
-<td data-label="Стоимость" role="cell">1 688</td>
-<td data-label="Максимум HP после покупки" role="cell">200. Следующая покупка запрещена.</td>
+<td data-label="Бонус HP" role="cell">+25</td>
+<td data-label="Максимум HP после находки" role="cell">200. Достигнут предел.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Цена равна базовой цене, умноженной на Cost Multiplier в степени «текущий уровень минус один». Результат округляется. Первый уровень даёт базовую характеристику. При старте с 872 валюты после первой покупки останется 372, на вторую денег не хватит. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TryPurchaseUpgrade</code> расходует валюту. Четыре стартовых ядра не списываются.</p>
+<p>Для своей находки вызови <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TryGrantUpgrade</code> на компоненте Progression. Проверяй результат перед скрытием предмета. При максимальном уровне или неизвестном Id выдача отклоняется. Валюта не требуется.</p>
 <h3 id="как-выбрать-другой-эффект">Как выбрать другой эффект<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="как-выбрать-другой-эффект"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="как-выбрать-другой-эффект" data-label="Как выбрать другой эффект" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
-<p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MaxArmor</code> повышает броню. Для <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashCooldown</code> положительное число сокращает ожидание в секундах. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashCharges</code> добавляет заряды, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DashSpeed</code> повышает скорость. У карточки STAMINA эффект <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RageGain</code> со значением 0.15 даёт +15% к набору ярости за уровень.</p>
+<p>MaxArmor повышает броню. Для DashCooldown положительное число сокращает ожидание в секундах. DOUBLEJUMP увеличивает управляемость в воздухе. Сам двойной прыжок уже доступен.</p>
 <blockquote class="note">
 <p><strong>Контроль</strong></p>
-<p>Открой Tab, купи один уровень и проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnProgressionChanged</code>, число HP и остаток валюты. Закрой меню, открой снова. Повторное открытие не должно прибавлять бонус ещё раз.</p>
+<p>Получи HEALTH и проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OnProgressionChanged</code> и максимум HP. Открой Tab → Character → Health. Проверь отметку о находке. Повторное открытие меню не должно прибавлять бонус ещё раз.</p>
 </blockquote>
+<p><a href="guide-09.html#94-как-настроить-вкладку-character-и-оформление-меню">Оформление карточек Character</a></p>
 <h2 id="43-что-остаётся-после-смерти">4.3 Что остаётся после смерти<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="43-что-остаётся-после-смерти"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="43-что-остаётся-после-смерти" data-label="4.3 Что остаётся после смерти" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 
 <p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Core/BP_AeliteGameMode_Training</code> проверь Respawn Persistence Policy. В Training выбран Keep Session Progression. Проверяй через Respawn. Повторный запуск Play начинает новый сеанс.</p>
@@ -205,7 +209,7 @@
 </tr>
 <tr role="row">
 <td data-label="Режим или флаг" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">KeepSessionProgression</code></td>
-<td data-label="Что сравнить до и после возрождения" role="cell">Через <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAelitePlayerState</code> переносятся валюта, ядра, ярость и уровни улучшений по Id. Проверь Player State Class у GameMode.</td>
+<td data-label="Что сравнить до и после возрождения" role="cell">Через <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAelitePlayerState</code> переносятся валюта, ядра, ярость и уровни улучшений по Id. Проверь Player State Class у <a class="term" href="glossary.html#gamemode" data-note="Класс с правилами игры для карты. В его поле Default Pawn Class выбирают персонажа, за которого начнётся игра." data-term="GameMode" data-detail="authoring.html#персонаж-и-компоненты" aria-haspopup="dialog">GameMode</a>.</td>
 </tr>
 <tr role="row">
 <td data-label="Режим или флаг" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bPreserveAmmoPoolsOnRespawn</code></td>

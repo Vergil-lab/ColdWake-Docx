@@ -32,8 +32,11 @@
       <div class="nav-group"><h2>Игровые системы</h2>
       <div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
-    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a><a class="nav-link " href="arden-s7.html"><span>Arden S7</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Арены и волны»" title="Подразделы «Арены и волны»" data-toggle="nav-encounters" aria-controls="nav-encounters" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-encounters" hidden><a class="nav-link " href="blockout.html"><span>Blockout Kit</span></a></div>
+    </div><div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
       <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
     </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
@@ -78,15 +81,14 @@
     <h1>Интерфейс DarkMateria</h1>
   </header>
       <aside class="on-page">
-    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#91-как-найти-нужный-виджет">9.1 Как найти нужный виджет</a><a class="toc-level-1" href="#как-проверить-цвет-шрифт-и-фокус">Как проверить цвет, шрифт и фокус</a><a class="toc-level-0" href="#92-как-добавить-запись-в-журнал">9.2 Как добавить запись в журнал</a><a class="toc-level-0" href="#93-где-настраиваются-три-вида-карты">9.3 Где настраиваются три вида карты</a></nav></details>
-    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#91-как-найти-нужный-виджет">9.1 Как найти нужный виджет</a><a class="toc-level-1" href="#как-проверить-цвет-шрифт-и-фокус">Как проверить цвет, шрифт и фокус</a><a class="toc-level-0" href="#92-как-добавить-запись-в-журнал">9.2 Как добавить запись в журнал</a><a class="toc-level-0" href="#93-где-настраиваются-три-вида-карты">9.3 Где настраиваются три вида карты</a></div>
+    <details class="toc-mobile"><summary><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-list"/></svg>На этой странице<svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-down"/></svg></summary><nav aria-label="Содержание статьи"><a class="toc-level-0" href="#91-как-найти-нужный-виджет">9.1 Как найти нужный виджет</a><a class="toc-level-1" href="#как-проверить-цвет-шрифт-и-фокус">Как проверить цвет, шрифт и фокус</a><a class="toc-level-0" href="#92-как-добавить-запись-в-журнал">9.2 Как добавить запись в журнал</a><a class="toc-level-0" href="#93-где-настраиваются-три-вида-карты">9.3 Где настраиваются три вида карты</a><a class="toc-level-0" href="#94-как-настроить-вкладку-character-и-оформление-меню">9.4 Как настроить вкладку Character и оформление меню</a></nav></details>
+    <nav class="toc-main" aria-label="Содержание статьи"><h2>На этой странице</h2><div class="toc-links"><a class="toc-level-0" href="#91-как-найти-нужный-виджет">9.1 Как найти нужный виджет</a><a class="toc-level-1" href="#как-проверить-цвет-шрифт-и-фокус">Как проверить цвет, шрифт и фокус</a><a class="toc-level-0" href="#92-как-добавить-запись-в-журнал">9.2 Как добавить запись в журнал</a><a class="toc-level-0" href="#93-где-настраиваются-три-вида-карты">9.3 Где настраиваются три вида карты</a><a class="toc-level-0" href="#94-как-настроить-вкладку-character-и-оформление-меню">9.4 Как настроить вкладку Character и оформление меню</a></div>
       <a class="jump-up" href="#top"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-arrow-up"/></svg>К началу</a>
     </nav></aside>
       <article class="article">
 <h2 id="91-как-найти-нужный-виджет">9.1 Как найти нужный виджет<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="91-как-найти-нужный-виджет"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="91-как-найти-нужный-виджет" data-label="9.1 Как найти нужный виджет" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 
-<p>Для подсказок используй <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Widgets/WBP_InputPrompt</code>. Вложенный нативный класс может вызвать вылет при выборе элемента в Hierarchy. <a href="designer.html#как-безопасно-редактировать-подсказки-в-umg">Настройка и проверка подсказок</a>.</p>
-<p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/BP_AeliteHUD</code> включён <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bUseDarkMateriaUI</code>. Сначала проверь назначенный класс. Открой его в <a class="term" href="glossary.html#umg-designer" data-note="Визуальный редактор интерфейса Unreal Engine. Здесь настраивают положение, размеры, шрифты и цвета элементов виджета." data-term="UMG Designer" data-detail="darkmateria.html#2-как-менять-расположение-размеры-шрифты-и-прозрачность" aria-haspopup="dialog">UMG Designer</a>, выбери элемент в Hierarchy и проверь имя и тип до правки. Сохраняй привязанные имена. Даже необязательный элемент после переименования может перестать обновляться.</p>
+<p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/BP_AeliteHUD</code> проверь классы активных виджетов. Открой нужный виджет в <a class="term" href="glossary.html#umg-designer" data-note="Визуальный редактор интерфейса Unreal Engine. Здесь настраивают положение, размеры, шрифты и цвета элементов виджета." data-term="UMG Designer" data-detail="darkmateria.html#2-как-менять-расположение-размеры-шрифты-и-прозрачность" aria-haspopup="dialog">UMG Designer</a>, выбери элемент в Hierarchy и проверь имя и тип до правки. Сохраняй привязанные имена. После переименования даже необязательный элемент может перестать обновляться.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 1 · Что видит игрок, Где менять и как проверить"><table data-cols="2" role="table">
 <thead>
 <tr role="row">
@@ -97,19 +99,19 @@
 <tbody>
 <tr role="row">
 <td data-label="Что видит игрок" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaHUD</code></td>
-<td data-label="Где менять и как проверить" role="cell">Поля <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">HealthNormalColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ArmorColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RadarPlayerColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RadarLineColor</code>. Проверь потерю брони, урон здоровью и изменение цели.</td>
+<td data-label="Где менять и как проверить" role="cell">Ромб ярости заполняется красным. Гранаты над оружием. Для теста вызови SetGrenadeCount(3), затем SetGrenadeCount(0). Настрой цвета и проверь урон.</td>
 </tr>
 <tr role="row">
 <td data-label="Что видит игрок" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code></td>
-<td data-label="Где менять и как проверить" role="cell">Tab открывает панели. Карточки CHARACTER читают Progression (<a href="guide-04.html#42-как-добавить-улучшение-костюма" title="4.2 Как добавить улучшение костюма">§4.2</a>). INVENTORY показывает тестовые слоты и превью. EQUIP пока заглушка.</td>
+<td data-label="Где менять и как проверить" role="cell">Tab открывает персонажа, оружие, карту, журнал и испытания. <a href="guide-09.html#94-как-настроить-вкладку-character-и-оформление-меню">Настройка Character</a> и <a href="guide-04.html#42-как-добавить-улучшение-костюма">выдача улучшений</a>.</td>
 </tr>
 <tr role="row">
 <td data-label="Что видит игрок" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_MainMenu</code></td>
-<td data-label="Где менять и как проверить" role="cell">P в <a class="term" href="glossary.html#pie" data-note="Запуск игры в редакторе Unreal Engine. В Debug Filter можно выбрать активного персонажа и проверить, какой Blueprint используется." data-term="PIE" data-detail="health.html#настройка-в-unreal-editor" aria-haspopup="dialog">PIE</a>, Escape в отдельном окне. В HUD есть <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bShowMainMenuOnStart</code>. Из Player Controller доступны <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">OpenMainMenu</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">CloseMainMenu</code>. LOAD GAME пока заглушка.</td>
+<td data-label="Где менять и как проверить" role="cell">Esc открывает паузу, в <a class="term" href="glossary.html#pie" data-note="Запуск игры в редакторе Unreal Engine. В Debug Filter можно выбрать активного персонажа и проверить, какой Blueprint используется." data-term="PIE" data-detail="health.html#настройка-в-unreal-editor" aria-haspopup="dialog">PIE</a> используй P. Для запуска с главного меню включи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bShowMainMenuOnStart</code> в HUD. Контрольная точка действует в текущем сеансе.</td>
 </tr>
 <tr role="row">
 <td data-label="Что видит игрок" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DeathScreen</code></td>
-<td data-label="Где менять и как проверить" role="cell">Сохрани <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DeathTitleText</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RespawnButton</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RespawnButtonText</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RespawnFrame</code> с Canvas Panel Slot. Без них не проходит проверка <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">HasLayout</code>.</td>
+<td data-label="Где менять и как проверить" role="cell">Проверь обе кнопки, фокус и подсказки. В Designer положение задают <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RespawnFrame</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TitleMenuFrame</code>. <a href="ui.html#3-колесо-оружия-и-экран-смерти">Настройки экрана смерти</a>.</td>
 </tr>
 <tr role="row">
 <td data-label="Что видит игрок" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_WeaponWheel</code></td>
@@ -125,75 +127,93 @@
 <p>Открой и закрой Tab, P и Q по очереди. Сравни управление до и после. Погибни при открытой панели и проверь кнопку возрождения, фокус, курсор и возврат в бой. Сравни 16∶9 и широкое окно.</p>
 </blockquote>
 <h2 id="92-как-добавить-запись-в-журнал">9.2 Как добавить запись в журнал<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="92-как-добавить-запись-в-журнал"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="92-как-добавить-запись-в-журнал" data-label="9.2 Как добавить запись в журнал" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
-
+<p>В проекте текст и изображение лежат в таблице <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/UI/Data/DT_DarkMateriaLogs</code>. Ассет <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DA_DarkMateriaLogs</code> задаёт таблицу, подписи категорий и слот сохранения. Массив <code>Entries</code> используется только при отсутствии таблицы.</p>
 <ol>
-<li>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Data/DA_DarkMateriaLogs</code> открой <strong>Entries</strong>. В текущей базе пять записей. В меню шесть кнопок <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">LogBtn0</code> … <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">LogBtn5</code>. Для первой пробы добавь шестую запись.</li>
-<li>Заполни поля из примера. Сначала проверь вариант без иллюстрации, затем добавь ссылку. Для отдельной базы создай <a class="term" href="glossary.html#data-asset" data-note="Ресурс с настройками, который можно использовать в нескольких местах. Например, две арены могут брать состав волн из одного файла и вести бой независимо." data-term="Data Asset" data-detail="encounters.html#создание-арены-в-unreal-editor" aria-haspopup="dialog">Data Asset</a> класса <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteLogDatabase</code> и назначь её в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD → LogDatabase</code>.</li>
+<li>Добавь строку в таблицу. Укажи постоянное имя в <strong>Row Name</strong>, например <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">REACTOR_NOTE_06</code>. Игра хранит прогресс по этому ключу. Если сменить ключ, игрок увидит новую запись.</li>
+<li>Заполни <strong>Date Label</strong>, <strong>Title</strong> и <strong>Body</strong>. Для иллюстрации задай текстуру в <strong>Image</strong>. Если оставить поле пустым, рамка скроется.</li>
+<li>Выбери <strong>Category</strong> и <strong>Sort Order</strong>. Внутри категории меньшие номера идут раньше. При равных номерах порядок задаёт <strong>Row Name</strong>.</li>
+<li>Для проверки включи <strong>Found by Default</strong> на новой строке и открой <strong>Tab → LOGS</strong>. Убедись, что текст помещается и открытая запись помечается прочитанной. Для реальной находки отключи флаг и вызови <strong>Set Log Found</strong> на экземпляре <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code> с тем же ключом и включённым <strong>Found</strong>.</li>
 </ol>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Поле, Пример новой записи"><table data-cols="2" role="table">
-<thead>
-<tr role="row">
-<th scope="col" role="columnheader">Поле</th>
-<th scope="col" role="columnheader">Пример новой записи</th>
-</tr>
-</thead>
-<tbody>
-<tr role="row">
-<td data-label="Поле" role="cell"><code>Id</code></td>
-<td data-label="Пример новой записи" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">REACTOR_NOTE_06</code>. Используй уникальное значение.</td>
-</tr>
-<tr role="row">
-<td data-label="Поле" role="cell"><code>Title</code></td>
-<td data-label="Пример новой записи" role="cell">«Последний обход». Проверь ширину заголовка в списке.</td>
-</tr>
-<tr role="row">
-<td data-label="Поле" role="cell"><code>Category</code></td>
-<td data-label="Пример новой записи" role="cell">«АРХИВ». Согласуй название с соседними записями.</td>
-</tr>
-<tr role="row">
-<td data-label="Поле" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DateLabel</code></td>
-<td data-label="Пример новой записи" role="cell">«Сектор 2 · 06». Подойдёт дата или код архива.</td>
-</tr>
-<tr role="row">
-<td data-label="Поле" role="cell"><code>Body</code></td>
-<td data-label="Пример новой записи" role="cell">«Давление падает. Открой обходной клапан до запуска второй линии». Для длинного текста проверь переносы и прокрутку.</td>
-</tr>
-<tr role="row">
-<td data-label="Поле" role="cell"><code>Image</code></td>
-<td data-label="Пример новой записи" role="cell">Необязательная Texture2D. Проверь быстрое переключение между записями с картинкой и без неё.</td>
-</tr>
-</tbody>
-</table></div>
-<ol start="3">
-<li>Открой <strong>Tab → LOGS</strong>. Щёлкни первую и шестую записи. Если видна другая база, проверь активную ссылку от HUD и резервную <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DefaultLogDatabase</code> в меню. Для седьмой записи потребуется расширить список кнопок или добавить перелистывание.</li>
-</ol>
+<blockquote class="note">
+<p><strong>Проверка прогресса</strong></p>
+<p>Изменение <strong>Found by Default</strong> не сбрасывает сохранённый результат. Для чистого прогона используй отдельный слот. <a href="ui.html#logs-в-wbp_darkmateriamenu">Как проверить флаги, прокрутку и расположение журнала</a>.</p>
+</blockquote>
 <h2 id="93-где-настраиваются-три-вида-карты">9.3 Где настраиваются три вида карты<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="93-где-настраиваются-три-вида-карты"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="93-где-настраиваются-три-вида-карты" data-label="9.3 Где настраиваются три вида карты" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Вид, Пример и проверка"><table data-cols="2" role="table">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 2 · Вид, Где проверить"><table data-cols="2" role="table">
 <thead>
 <tr role="row">
 <th scope="col" role="columnheader">Вид</th>
-<th scope="col" role="columnheader">Пример и проверка</th>
+<th scope="col" role="columnheader">Где проверить</th>
 </tr>
 </thead>
 <tbody>
 <tr role="row">
 <td data-label="Вид" role="cell">Радар на HUD</td>
-<td data-label="Пример и проверка" role="cell">Проверь круговую обрезку линий и значок игрока при вращении. Отсутствие отметок врагов ожидаемо.</td>
+<td data-label="Где проверить" role="cell">Пройди вдоль стены и повернись. Проверь обрезку линий по окружности и направление метки игрока.</td>
 </tr>
 <tr role="row">
 <td data-label="Вид" role="cell">Tab → MAP</td>
-<td data-label="Пример и проверка" role="cell">В HUD по умолчанию <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bShowEnemiesOnMap</code> выключен. Для граней включи <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bDrawMapSolidFaces</code>, подстрой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MapFaceAlpha</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MapEdgeThickness</code>. Значок задают <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MapPlayerIconTexture</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MapPlayerIconScale</code>.</td>
+<td data-label="Где проверить" role="cell">В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code> открой <strong><a class="term" href="glossary.html#class-defaults" data-note="Значения по умолчанию для всего класса Blueprint. Если правка не видна на карте, проверь, нет ли своего значения у выбранного экземпляра." data-term="Class Defaults" data-detail="details.html" aria-haspopup="dialog">Class Defaults</a> → Aelite → Dossier → Map</strong>. В <strong>Map Sector Labels</strong> используй имя файла уровня без расширения, например <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">L_Slice01_Training</code>.</td>
 </tr>
 <tr role="row">
 <td data-label="Вид" role="cell">Голограмма в мире</td>
-<td data-label="Пример и проверка" role="cell">В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Development/Enemies/TestKit/BP_HoloMap</code> проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAutoBuildOnBeginPlay</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAutoTrackLocalPlayer</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TrackingUpdateInterval</code>. Пример есть на VerticalTest.</td>
+<td data-label="Где проверить" role="cell">В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Development/Enemies/TestKit/BP_HoloMap</code> проверь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAutoBuildOnBeginPlay</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">bAutoTrackLocalPlayer</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TrackingUpdateInterval</code>. Пример есть на VerticalTest.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Проверка управления.</strong> ЛКМ вращает вид. ПКМ, WASD и левый стик сдвигают обзор. Колесо и правый стик меняют масштаб. Нажми <strong>R</strong>, <strong>R3</strong> или <strong>RESET</strong> и проверь возврат к игроку. После возрождения указатель должен следовать за новым персонажем. <a href="ui.html#карта">Геометрия, цвета и камера</a>.</p>
+<h2 id="94-как-настроить-вкладку-character-и-оформление-меню">9.4 Как настроить вкладку Character и оформление меню<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="94-как-настроить-вкладку-character-и-оформление-меню"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="94-как-настроить-вкладку-character-и-оформление-меню" data-label="9.4 Как настроить вкладку Character и оформление меню" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
+
+<p>Открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/WBP_DarkMateriaMenu</code>. В Designer меняй расположение элементов. Для настройки карточек открой Class Defaults → Dossier → Shots. Индексы от 0 до 3 соответствуют Health, Armor, <a class="term" href="glossary.html#dash" data-note="Рывок персонажа, на который тратится заряд. Восстановление зарядов идёт по таймеру даже после прерывания рывка крюком." data-term="Dash" data-detail="player.html#дэш-после-r31" aria-haspopup="dialog">Dash</a> и Double Jump. Сверь Id каждой записи с Progression → Upgrades.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица 3 · Что изменить, Где настроить"><table data-cols="2" role="table">
+<thead>
+<tr role="row">
+<th scope="col" role="columnheader">Что изменить</th>
+<th scope="col" role="columnheader">Где настроить</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Строки меню</td>
+<td data-label="Где настроить" role="cell">В Designer раскрой SubNavGroup. Перемещай строки CharacterRow0…3 вместе с кнопками и подсветкой. Сохрани имена и типы виджетов.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Подписи и шрифт</td>
+<td data-label="Где настроить" role="cell">В Dossier задай Character Selected Color для выбранной строки и Character Idle Color для остальных. Шрифт меняй у текста кнопки в Designer.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Фон и материалы</td>
+<td data-label="Где настроить" role="cell">Выбери CharacterBackground → Brush → Image и назначь фон. Материалы оформления лежат в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Materials/Character</code>.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Портрет и фрагмент</td>
+<td data-label="Где настроить" role="cell">При выключенном Use Portrait Studio в Shots задай Portrait Brush для портрета и Preview Brush для правой карточки. Выбери текстуру, UI-материал или Render Target. Пустой Preview Brush оставляет Preview Image улучшения.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Значок и описание</td>
+<td data-label="Где настроить" role="cell">Значок задай в Icon Brush. В Description Format фраза «+{Value} maximum health» использует Value Per Level. Если поле пусто, меню покажет Description из Upgrades. Заголовок задаёт Title.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Подпись о находке</td>
+<td data-label="Где настроить" role="cell">До находки виден Missing Label. При Current Level выше 1 появятся галочка и Found Caption. Если поле пусто, меню покажет Found Label.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Метка и линия выноски</td>
+<td data-label="Где настроить" role="cell">В Designer выбери CharacterCallouts. В Active Widget Index укажи 0 для Health или 2 для Dash. Выставь метку и линию над нужной точкой портрета.</td>
+</tr>
+<tr role="row">
+<td data-label="Что изменить" role="cell">Съёмка модели</td>
+<td data-label="Где настроить" role="cell">По умолчанию Use Portrait Studio в Dossier выключен. Для съёмки включи его, проверь Portrait Mesh и совместимый Portrait Pose. В Shots настрой Bone, Offset, Marker Offset, Yaw, Elevation и Distance. Метка следует за моделью.</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote class="note">
 <p><strong>Контроль</strong></p>
-<p>Пройди от входа к воротам. Сверь направление взгляда, позицию у края и смену высоты. После Respawn убедись, что указатель следует за новым персонажем.</p>
+<p>Нажми Compile и Save. Открой Tab → Character. Выбери Dash мышью, стрелками вернись к Health. Сверь выделение, текст и выноску. Нажми Esc и открой меню повторно.</p>
 </blockquote>
+<p>Для испытаний замени Brush → Image у ChallengeArt0, ChallengeArt1 и ChallengeArt2. В событии уровня вызови Complete Challenge у Aelite Dossier Challenges. Идентификаторы Secret, Encounter и Boss соответствуют трём карточкам. Открытие нового мира обнуляет результат.</p>
+<p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_MainMenu</code> меняй BackgroundImage → Brush → Image. Для примера достижения продублируй AchievementExample в AchievementList. Измени AchievementArt, AchievementTitle, AchievementDescription и AchievementStatus. Карточка служит образцом оформления. Логику разблокировки нужно подключить отдельно.</p>
+<p>В <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_InputPrompt → Class Defaults</code> проверь <strong>Key Frame</strong> и <strong>Shared Glyph Height</strong>. В проекте заданы <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">T_DM_Frame_KeyCap</code> и высота 34. При нулевой общей высоте используется Glyph Height экземпляра. Глифы меняются в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Data/DA_InputGlyphs</code>. Проверь клавиатуру, геймпад и возврат к клавиатуре. В Designer добавляй только <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_InputPrompt</code>.</p>
 
         <nav class="chapter-nav" aria-label="Соседние главы"><a href="guide-08.html" class="prev"><small>← Назад</small><span>08 · Подбор, добыча и объекты мира</span></a><a href="guide-10.html" class="next"><small>Далее →</small><span>10 · Музыка и настройки</span></a></nav>
       </article>

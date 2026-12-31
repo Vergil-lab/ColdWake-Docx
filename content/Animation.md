@@ -21,7 +21,7 @@
 
 ## Vesper D12 в первом слоте
 
-Папка `/Game/Aelite/Weapons/VesperD12/FirstPerson/` содержит профиль `DA_FP_VesperD12`, настройки движения `DA_Sway_VesperD12` и Anim Blueprint `ABP_VesperD12`. В профиле **Mesh** указывает на руки `SK_Arden_VesperD12`, **Weapon View Mesh** — на `SK_VD12` с четырьмя LOD. Оба используют один 56-костный `SK_VD12_Skeleton`. При смене оружия компонент отсоединяет старый риг до установки новой анимации.
+Папка `/Game/Aelite/Weapons/VesperD12/FirstPerson/` содержит профиль `DA_FP_VesperD12`, настройки движения `DA_Sway_VesperD12` и Anim Blueprint `ABP_VesperD12`. В профиле **Mesh** указывает на руки `SK_S7_VesperD12_Arms`, **Weapon View Mesh** — на `SK_VD12` с четырьмя LOD. Оба используют один 56-костный `SK_VD12_Skeleton`. При смене оружия компонент отсоединяет старый риг до установки новой анимации.
 
 - В `Animations/` хранится 44 клипа. Основные действия находятся в WeaponActions. Для запечённых поз включи `bBakedWeaponActions`. Оставь на первом и повторном выборе обычный `Equip`. Клавиша I запускает `A_VD_Inspect` без передёргивания затвора. Не назначай клипы прицеливания или ручной перезарядки.
 - `FireL` и `FireR` чередуют верхний и нижний ствол при одиночном огне. Вспышки привязаны к `muzzle_upper` и `muzzle_lower`. За одновременный выстрел отвечает `FirePair`. Звуки выстрела запускают уведомления клипов, басовый слой запускает `AAeliteShotBurst`.
@@ -50,7 +50,7 @@
 <a id="boxer"></a>
 ## Кулаки Arden в ABP_Boxer
 
-1. В `BP_AeliteCharacter → Class Defaults → Melee` проверь **Boxer Arms Mesh** = `SK_Arden_BoxerArms` и **Boxer Anim Class** = `ABP_Boxer`. Меш, граф и клипы должны использовать один скелет из `/Game/Aelite/Player/Arden/Boxer/`.
+1. В `BP_AeliteCharacter → Class Defaults → Melee` проверь **Boxer Arms Mesh** = `SK_S7_BoxerArms` и **Boxer Anim Class** = `ABP_Boxer`. Меш, граф и клипы должны использовать один скелет из `/Game/Aelite/Player/Arden/Boxer/`.
 2. Открой `ABP_Boxer → AnimGraph → Boxer`. В **Idle** проигрывается `FP_BoxIdle`. **Move** пока использует тот же клип с покачиванием по пройденному расстоянию. Чтобы задать отдельную походку, замени Sequence Player только внутри **Move**. При двойном покачивании уменьши **Boxer Bob Amplitude** на WeaponSwayComponent.
 3. Для замены ударов открой **PunchLeft** или **PunchRight**. Штатные клипы — `FP_BoxPunchL` и `FP_BoxPunchR`. Оставь их без зацикливания. Стрелки между состояниями задают условия и время смешивания. Проверь возврат после окончания клипа и переход в противоположный удар. Сигналы `bMoving`, `bPunchLeft` и `bPunchRight` приходят из `UAeliteBoxerAnimInstance`.
 4. Сохрани `DefaultSlot` между автоматом и Output Pose для совместимых монтажей. Момент нанесения урона и интервал между ударами настраиваются отдельно в **MeleeComponent**. Нажми Compile и Save.
@@ -70,7 +70,7 @@
 
 Риг DB-666, скелет, Anim Blueprint и профили находятся в `/Game/Aelite/Weapons/Shotgun/FirstPerson/`, клипы — в его `Animations/`. У `BP_AeliteCharacter` риг кулаков и клипы находятся в `/Game/Aelite/Player/Arden/Boxer/`, резервные руки — в `/Game/Aelite/Player/Arms/`.
 
-- В Class Defaults оружия поле **Animation Set** принимает DataAsset с FP-ригом. У DB-666 оно указывает на `DA_FP_Bastion`. В этом профиле используются `ABP_FirstPerson` с родителем `FPAnimInstance`, разделённые меши `SK_Arden_FP_Arms` (**Mesh**, `/Game/Aelite/Player/Arden/`, 4K PBR бронеруки модели Arden) и `SK_FP_DB666` (**Weapon View Mesh**) на общем скелете `SK_FP_Bastion_Skeleton`, 20 клипов и профиль `DA_Sway_Bastion`. Для кулаков проверь **Boxer Arms Mesh** и **Boxer Anim Class** в персонаже. `SK_Arden_BoxerArms` и три клипа должны использовать `SK_Arden_BoxerArms_Skeleton`. Одноимённые клипы из `/Game/Aelite/Player/Boxer/` используют другой скелет.
+- В Class Defaults оружия поле **Animation Set** принимает DataAsset с FP-ригом. У DB-666 оно указывает на `DA_FP_Bastion`. В этом профиле используются `ABP_FirstPerson` с родителем `FPAnimInstance`, разделённые меши `SK_S7_FP_Arms` (**Mesh**, `/Game/Aelite/Player/Arden/S7/FP/`, 4K PBR бронеруки модели Arden) и `SK_FP_DB666` (**Weapon View Mesh**) на общем скелете `SK_FP_Bastion_Skeleton`, 20 клипов и профиль `DA_Sway_Bastion`. Для кулаков проверь **Boxer Arms Mesh** и **Boxer Anim Class** в персонаже. `SK_S7_BoxerArms` и клипы стойки, ударов и подъёма должны использовать `SK_Arden_BoxerArms_Skeleton`. Одноимённые клипы из `/Game/Aelite/Player/Boxer/` используют другой скелет.
 - Основные позы находятся в WeaponMotion и WeaponActions. Профиль хранит настройки темпа, звуков, FX, слотов и сокетов.
 - `OnVisualCue` сообщает о событиях анимации. Расход патронов и пополнение магазина выполняет оружие. При смене оружия общий пул остаётся у игрока. Заряд магазина сохраняется у соответствующего оружия.
 
@@ -78,7 +78,7 @@
 
 `UFPAnimInstance::StartView` подаёт Equip. `UWeaponSwayComponent` вычисляет позу и обновляет кости до показа оружия и подключения Master Pose. Длительность показа задаёт **Draw Seconds**.
 
-Клип `/Game/Aelite/Player/Arden/Boxer/FP_BoxMantle` использует `SK_Arden_BoxerArms_Skeleton`. Исходник `ArtSource/Player/Arden/Boxer/FP_BoxMantle.fbx` содержит 37 кадров при 60 Гц. Длительность клипа 0,6 с. Кадры в игре выбирает `UAeliteMantleComponent` по доле завершённого подъёма. При `Mantle Duration` 0,28 с весь клип укладывается в эти 0,28 с.
+Клип `/Game/Aelite/Player/Arden/Boxer/FP_BoxMantle` использует `SK_Arden_BoxerArms_Skeleton`. Исходник `ArtSource/Player/Arden/S7/Polish/FP_BoxMantle.fbx` содержит 37 кадров при 60 Гц. Длительность клипа 0,6 с. Кадры в игре выбирает `UAeliteMantleComponent` по доле завершённого подъёма. При `Mantle Duration` 0,28 с весь клип укладывается в эти 0,28 с.
 
 В `BP_AeliteCharacter` выбери **MantleHands → Mantle Anim Class = ABP_Mantle**. Основной персонаж, Test, LoadoutTest и R19 используют один граф из `/Game/Aelite/Player/Arden/Boxer/`. Перед индивидуальной правкой сделай копию ABP и назначь её только нужному персонажу.
 
@@ -170,6 +170,8 @@
 - Превью-листы референсной анимации: `ArtSource/FPAnimation/RefAnim/Previews/preview_ref_reload_ue90.png` (имитация UE4 90° FOV / `DepthScale=0.625`), `preview_ref_reload.png` и `preview_ref_fire.png`.
 
 ## Замена рук на Arden (R34)
+
+> **Архивная версия.** Ниже описаны прежние наборы R34–R36. Для текущих назначений используй [таблицу Arden S7](arden-s7.md#как-выбрать-нужный-меш).
 
 - **Источник и аудит:** модель переименована в `Arden` (`ArtSource/Player/Arden/Arden.blend` и `Arden_Arms_Library.blend`, оригинал в `Downloads` не затронут). Из 82 мешей отобраны 16 чистых мешей рук (11 234 вершины, 2 материала: `M_Arden_Armor` и `M_Arden_Gear`, 7 текстур 4K PBR `T_Arden_*`).
 - **MotionSymphony (`v1.09`):** плагин присутствует в форке (`Engine/Plugins/Runtime/VitePlugins/MotionSymphony`), но **не включён** намеренно — в исходном `arden.blend` нет анимаций (0 клипов), а Motion Matching предназначен для полнотельных баз локомоции (ходьба/бег/стрейф). Для FP-рук оптимальна текущая связка `FPAnimInstance` + `ABP_FirstPerson` + `TwoBoneIK`.

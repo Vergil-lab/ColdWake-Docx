@@ -50,7 +50,7 @@
 
 ### Стартовые значения и временная скорость
 
-В `BP_AeliteCharacter` выбери **Components → CharacterMovement**. На земле **Max Walk Speed** равен 800 см/с, в нативном классе — 900 см/с. **Jump Z Velocity** равен 500 см/с. В **Class Defaults** проверь **Jump Max Count** 2 и **Air Jump Z Velocity** 560 см/с.
+В `BP_AeliteCharacter` выбери **Components → CharacterMovement**. На земле **Max Walk Speed** равен 1 200 см/с, в нативном классе — 900 см/с. **Jump Z Velocity** равен 500 см/с. В **Class Defaults** проверь **Jump Max Count** 2 и **Air Jump Z Velocity** 560 см/с.
 
 Для временного эффекта сохрани действующий `MaxWalkSpeed`, примени новое значение через **Set Max Walk Speed** и после эффекта восстанови скорость с учётом активных улучшений.
 
@@ -179,7 +179,7 @@ Character сохраняет публичные команды, чтение с�
 
 В `Config/DefaultInput.ini` ЛКМ отвечает за основную атаку, ПКМ и E назначены действию MeatHook, пробел за прыжок, Shift за рывок. F запускает добивание, I осмотр, X и прокрутка меняют оружие. Q открывает колесо, Tab — меню. Для ручной перезарядки R оружие должно разрешать `bManualReloadAllowed`. У Vesper инвентарь направляет ПКМ через `AlternateHookKey` в `TryAlternateFire`. При нехватке патронов крюк не запускается. Крюк доступен только у DB-666. Vesper не использует прицеливание. Обработчикам `Aim`, `SwapShoulder`, `TogglePerspective` и `LastWeapon` штатные клавиши не назначены.
 
-В `UAeliteProgressionComponent` проверяй уникальный Id улучшения, предел уровня, цену и величину модификатора. Пример HEALTH начинается с уровня 1 при максимуме 5. Первая покупка за 500 даёт +25 к максимуму HP. Из 872 остаётся 372. Множитель цены следующих шагов равен 1,5. Четыре `UpgradeCores` в этом примере сохраняются.
+В UAeliteProgressionComponent проверяй уникальность Id, предел уровня и величину модификатора. Переход HEALTH с 1 на 2 через TryGrantUpgrade даёт +25 HP. DOUBLEJUMP повышает AirControl. Покупки из Tab убраны. Для прежних данных оставлен TryPurchaseUpgrade.
 
 В `AAeliteGameModeBase` политика `ResetToDefaults` сбрасывает прогресс. `KeepSessionProgression` передаёт новому Pawn через `AAelitePlayerState` валюту, ядра, ярость, уровни по Id и данные общих боеприпасов. В `BP_AeliteGameMode_Training` включены `bPreserveUnlockedWeaponsOnRespawn` и `bPreserveAmmoPoolsOnRespawn`. `PrepareRespawn` записывает снимок до `ClearInventory`. Первый флаг сохраняет доступ к оружию и активный слот. Второй восстанавливает пулы и число заряженных патронов по слотам, включая пустой магазин. Для убранного оружия данные могут примениться при первом выборе. В другой класс оружия заряд не переносится. Перезапуск Play создаёт новую сессию.
 

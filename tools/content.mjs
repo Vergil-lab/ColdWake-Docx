@@ -15,6 +15,20 @@ const textOf = node => clean(node.textContent);
 const inline = s => textOf(JSDOM.fragment(md.renderInline(s)));
 const attributes = (el,attrs) => Object.entries(attrs).forEach(([name,value])=>el.setAttribute(name,value));
 const headers = 'h2,h3,h4,h5,h6';
+
+// Preserve saved links to sections renamed in the DarkMateria update.
+const previousSections = {
+  ui: {
+    '3-нижние-панели-в-umg-designer': 'активный-интерфейс-dark-materia',
+    '3d-карта-tab-в-designer': 'карта',
+    'быстрая-настройка-боевого-hud-в-designer': 'активный-интерфейс-dark-materia',
+    'как-добавить-запись-logs': 'записи-и-прогресс',
+    'колесо-оружия-и-экран-смерти': '3-колесо-оружия-и-экран-смерти',
+    'меню-tab-в-umg-designer': 'общая-верхняя-панель-в-wbp_darkmateriamenu',
+    'прицел-крюк-компас-и-цель-в-umg-designer': 'активный-интерфейс-dark-materia'
+  },
+  settings: {'5-покрытие-43-полей-faelitesettingsstate': '5-покрытие-полей-faelitesettingsstate'}
+};
 const ids = new GithubSlugger();
 const notes = new Map();
 
@@ -35,6 +49,14 @@ for (const p of articles) {
     const title = textOf(el);
     el.id = ids.slug(title);
     p.toc.push({title, id:el.id, level:Number(el.localName[1])});
+  }
+  for (const [oldId, currentId] of Object.entries(previousSections[p.id] || {})) {
+    const target = doc.getElementById(currentId);
+    if (!target || doc.getElementById(oldId)) throw Error(p.id + ' — проверьте якорь ' + oldId);
+    const anchor = doc.ownerDocument.createElement('span');
+    anchor.id = oldId;
+    anchor.className = 'anchor-alias';
+    target.before(anchor);
   }
   p.targets = new Set([...doc.querySelectorAll('[id]')].map(el => el.id));
 }

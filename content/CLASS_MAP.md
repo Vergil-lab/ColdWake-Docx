@@ -53,7 +53,7 @@
 | Пикапы | `Pickups/AelitePickupBase.h/.cpp`, `Pickups/AeliteWeaponPickup.h/.cpp`, `Pickups/Effects/` — API и реализации эффектов | `AeliteInventorySmoke.cpp` — InventoryHudSmoke, MenuAuthoringSmoke |
 | Враги, атаки и ИИ | `Enemies/AeliteEnemy.h/.cpp`, `Enemies/Attacks/`, `Enemies/AI/AeliteEnemyController.h/.cpp`, `Enemies/AI/BTTask_AeliteCombat.h/.cpp` | `AeliteSliceSmoke.cpp` — RangedSmoke, SliceProgressSmoke. `AeliteInventorySmoke.cpp` — InventoryHudSmoke |
 | Арены | `Encounters/AeliteEncounterDirector.h/.cpp`, `Encounters/AeliteEncounterData.h/.cpp`, `Enemies/AeliteEnemySpawner.h/.cpp` | `AeliteEncounterSmoke.cpp` — EncounterSmoke. `AeliteSliceSmoke.cpp` — SliceProgressSmoke |
-| HUD, меню и карта | `UI/HUD/AeliteWeaponTestHUD.h/.cpp` — создание виджетов и данные. `UI/HUD/` и `UI/Menus/` — логика виджетов | `AeliteInventorySmoke.cpp` — три сценария HUD и инвентаря. Позиции, glow и интерактивность проверяются визуально |
+| HUD, меню и карта | `UI/HUD/AeliteWeaponTestHUD.h/.cpp` — создание виджетов и данные. `UI/HUD/` и `UI/Menus/` — логика виджетов | `AeliteInventorySmoke.cpp` — три сценария HUD и инвентаря. `AeliteMapSmoke.cpp` — ввод Slate, поворот, пределы масштаба, сброс и кадры карты |
 | FP-анимации и sway | `Animation/FPAnimationSet.h/.cpp`, `Animation/FPAnimInstance.h/.cpp`, `Animation/WeaponSwayComponent.h/.cpp` | `FPAnimationSmoke.cpp` — FPCheck. `WeaponSwaySmoke.cpp` — WeaponSwaySmoke. Оба остаются открытыми |
 
 ## 3. Карта по папкам
@@ -63,7 +63,7 @@
 | Класс | Родитель | Роль | Где подключается | Ст. |
 |---|---|---|---|---|
 | `AAeliteGameModeBase` | AGameModeBase | `PrepareRespawn` сохраняет состояние до очистки оружия, `RespawnPlayer` восстанавливает его, цель уровня (`SetObjective`/`OnObjectiveChanged`), лимиты декалей (`MaxImpactDecals`, `ImpactDecalLifetime`). Конструктор задаёт нативные резервные классы; `BP_AeliteGameMode` задаёт игровые | World Settings → GameMode Override | ✅ |
-| `AAelitePlayerController` | APlayerController | `Core/AelitePlayerController.h/.cpp`. Пауза Tab, замедление Q, состояние вкладки и колеса, режим ввода экрана смерти. Обзор правым стиком и выбор сектора без курсора на RB/R1 | `AAeliteGameModeBase.PlayerControllerClass`. Команды и делегаты Blueprint сохранены на Character | ✅ R2 |
+| `AAelitePlayerController` | APlayerController | `Core/AelitePlayerController.h/.cpp`. Пауза Tab, замедление Q, состояние вкладки и колеса, режим ввода экрана смерти и открытие титульного меню после смерти. Обзор правым стиком и выбор сектора без курсора на RB/R1 | `AAeliteGameModeBase.PlayerControllerClass`. Команды и делегаты Blueprint сохранены на Character | ✅ R2 |
 | `UAeliteGameInstance` | UGameInstance | Данные между уровнями, настройки | Project Settings → Maps & Modes | 🆕 |
 | `UAeliteSaveGame` | USaveGame | Сохранения и чекпоинты | Через GameInstance | 🆕 |
 | `UAeliteObjectiveSubsystem` | UWorldSubsystem | Цели уровня | Автоматически | 🆕 |
@@ -98,8 +98,8 @@
 
 | Класс | Родитель | Роль | Где подключается | Ст. |
 |---|---|---|---|---|
-| `AAeliteWeaponBase` | AActor | `Weapons/AeliteWeaponBase.h/.cpp`. Подтверждение выстрела, прямой расход Vesper и пополнение магазина DB-666 из Shells, `GetAmmoReadout` для HUD. Определяет назначение LT/L2 по полям второго режима | BP оружия, `PrimaryFireMode` и `AlternateFireMode` | ✅ R13 |
-| `UAeliteWeaponFireMode` | UObject | `Weapons/FireModes/AeliteWeaponFireModeBase.h/.cpp`. Контракт выстрела, настройки режима и выбор источника отдачи | База назначаемых классов режима | ✅ R13 |
+| `AAeliteWeaponBase` | AActor | `Weapons/AeliteWeaponBase.h/.cpp`. Подтверждение выстрела, прямой расход Vesper и пополнение магазина DB-666 из Shells, `GetAmmoReadout` для HUD, `GetPrimaryShotCount` и `GetPrimarySpreadHalfAngle` для досье. Определяет назначение LT/L2 по полям второго режима | BP оружия, `PrimaryFireMode` и `AlternateFireMode` | ✅ R13 |
+| `UAeliteWeaponFireMode` | UObject | `Weapons/FireModes/AeliteWeaponFireModeBase.h/.cpp`. Контракт выстрела, базовый полуугол разброса, настройки режима и выбор источника отдачи | База назначаемых классов режима | ✅ R13 |
 | `UAeliteProjectileFireMode` | UObject | `Weapons/FireModes/AeliteProjectileFireMode.h/.cpp`. Создание снарядов, разброс, скорость, время жизни и один эффект на залп | Primary или Alternate Fire Mode | ✅ R13 |
 | `UAeliteHitscanFireMode` | UObject | `Weapons/FireModes/AeliteHitscanFireMode.h/.cpp`. Луч, точечный урон и эффект попадания | Primary или Alternate Fire Mode | ✅ R13 |
 | `UAeliteAmmoPoolComponent` | UActorComponent | `Player/Components/AeliteAmmoPoolComponent.h/.cpp`. Единый запас игрока, включая Custom. Бонус вместимости через ApplyCapacityBonuses | Компонент игрока | ✅ |
@@ -182,25 +182,24 @@
 
 | Класс | Родитель | Роль | Где подключается | Ст. |
 |---|---|---|---|---|
-| `AAeliteWeaponTestHUD` | AHUD | Озвучивает переходы Tab и главного меню через Menu Open Sound и Menu Close Sound. Передаёт виджетам и превью показания магазина или общего пула. Делегирует карту и превью отдельным объектам. При выборе стиком сохраняет сектор контроллера | `BP_AeliteHUD` в `BP_AeliteGameMode` | ✅ |
+| `AAeliteWeaponTestHUD` | AHUD | Озвучивает переходы Tab и главного меню через Menu Open Sound и Menu Close Sound. Открывает в досье только подобранные модели. Передаёт досье параметры залпа, базовый разброс и показания магазина или общего пула. Делегирует карту и превью отдельным объектам. Передаёт ограничения камеры и непрозрачность стен из UI → Map. При выборе стиком сохраняет сектор контроллера | `BP_AeliteHUD` в `BP_AeliteGameMode` | ✅ |
 | `UAeliteGameplayHUDWidget` | UUserWidget | Боевой HUD Dark Materia | `WBP_DarkMateriaHUD` | ✅ |
-| `UAeliteDarkMateriaMenuWidget` | UUserWidget | Панели Tab, улучшения, инвентарь и LOGS | `WBP_DarkMateriaMenu` | ✅ |
-| `UAeliteMainMenuWidget` | UUserWidget | Главное меню | `WBP_MainMenu` | ✅ |
-| `UAeliteLogDatabase` | UDataAsset | Записи архива и изображения | `UI/Data/DA_DarkMateriaLogs` | ✅ |
-| `FAeliteWeaponMenuEntry` | USTRUCT | `UI/Menus/AeliteWeaponMenuEntry.h`. Номер слота, видимость, подпись, расположение и мягкие ссылки на превью элемента | `BP_AeliteHUD.WeaponMenuEntries` | ✅ A6 |
-| `UAeliteScreenFeedbackWidget` | UUserWidget | `UI/HUD/AeliteScreenFeedbackWidget.h/.cpp`. Состояние маркера попадания, вспышек HP и брони и рамки визора | `BP_AeliteHUD.ScreenFeedbackWidgetClass` → `WBP_ScreenFeedback` | ✅ R14 |
-| `UAeliteCurvedHUDWidget` | UUserWidget | Обновляет HP, броню, дэш и патроны по состоянию HUD. Раскладка, кисти и материал Retainer задаются в `WBP_CurvedHUD` | `BP_AeliteHUD.CurvedHUDWidgetClass` | ✅ Нижние панели R4.1 |
-| `UAeliteCombatOverlayWidget` | UUserWidget | `UI/HUD/AeliteCombatOverlayWidget.h/.cpp`. Прицел, значок крюка, компас и цель. Раскладка и кисти в `WBP_CombatOverlay` | `BP_AeliteHUD.CombatOverlayWidgetClass` | ✅ R4.1 |
+| `UAeliteDarkMateriaMenuWidget` | UUserWidget | Character с выносками и карточкой улучшения, витрина с замками, осмотром собранного оружия и шкалами, интерактивная карта с подписями уровней, настройками детализации и маркерами, журнал, испытания и ввод стиков | WBP_DarkMateriaMenu → DossierHeader, DossierGlass, CharacterFooter, CharacterLayout, WeaponsLayout, MapLayout и LogsLayout, Dossier → Shots, Armory и Map | ✅ |
+| `AAeliteDossierStudio` | AActor | Опциональная съёмка модели и привязка указателя к кости | Use Portrait Studio, PortraitMesh, PortraitPose, Shots | ✅ |
+| `UAeliteDossierChallenges` | UWorldSubsystem | Регистрирует находки и победы один раз за мир | ChallengeIds, CompleteChallenge | ✅ |
+| `UAeliteDossierBuilder` | UBlueprintFunctionLibrary | Разовая миграция в модуле AeliteEditor | Дальше менять готовые WBP в Designer | ✅ |
+| `UAeliteMainMenuWidget` | UUserWidget | Пауза, достижения, настройки и главное меню | WBP_MainMenu | ✅ |
+| `UAeliteLogDatabase` | UDataAsset | Таблица журнала, подписи категорий и слот сохранения | `UI/Data/DA_DarkMateriaLogs` → `DT_DarkMateriaLogs` (`FAeliteLogRow`, `ELogCategory`) | ✅ |
+| `UAeliteLogSaveGame` | USaveGame | Найденные и прочитанные записи по имени строки | AeliteLogs, Set Log Found на WBP_DarkMateriaMenu | ✅ |
+| `UAeliteLogListItem` | UUserWidget | Строка или сворачиваемый заголовок в LogEntries | `UI/Widgets/WBP_LogListItem` → Kind | ✅ |
+| `FAeliteWeaponMenuEntry` | USTRUCT | `UI/Menus/AeliteWeaponMenuEntry.h`. Номер слота, тип, описание, видимость, подпись, поза и мягкие ссылки на превью | `WBP_DarkMateriaMenu.ArmoryCatalog`, `BP_AeliteHUD.WeaponMenuEntries` | ✅ A6 |
+| `UAeliteScreenFeedbackWidget` | UUserWidget | `UI/HUD/AeliteScreenFeedbackWidget.h/.cpp`. Маркер попадания, направленный эффект урона здоровью и броне с усилением для снарядов, общая вспышка и рамка визора | `BP_AeliteHUD.ScreenFeedbackWidgetClass` → `WBP_ScreenFeedback` | ✅ R14 |
 | `UAeliteWeaponWheelWidget`, `UAeliteWheelGuidesWidget` | UUserWidget / UWidget | Карточки десяти слотов, подписи с общей подсказкой для мыши и геймпада, кольца и направление в `WBP_WeaponWheel` | `BP_AeliteHUD.WeaponWheelWidgetClass` | ✅ R4.2 |
-| `UAeliteDeathScreenWidget` | UUserWidget | Заголовок, фон и кнопка респавна в `WBP_DeathScreen` | `BP_AeliteHUD.DeathScreenWidgetClass` | ✅ R4.2 |
-| `UAeliteTacticalMenuWidget` | UUserWidget | Дополнительная раскладка MAP, WEAPONS и CHARACTER | `WBP_TacticalMenu` | ✅ |
-| `UAeliteArenaMapSurface` | UWidget | `UI/Menus/AeliteArenaMapSurface.h/.cpp`. Рисует полупрозрачные 3D-примитивы (`MakeCustomVerts`, 1 draw call), рёбра и 3D-силуэт/значок героя без Tick и врагов по умолчанию | `WBP_TacticalMenu.MapPlot.MapSurface` | ✅ R23.1 |
+| `UAeliteDeathScreenWidget` | UUserWidget | Выбор возрождения и главного меню, фокус и подсказка внутри активной кнопки в `WBP_DeathScreen` | `BP_AeliteHUD.DeathScreenWidgetClass` | ✅ R4.2 |
+| `UAeliteArenaMapSurface` | UWidget | Грани, контуры и резервный маркер игрока при отсутствии стрелки UMG | WBP_DarkMateriaMenu → MapSurface → Face Material | ✅ |
 | `UAeliteInputPromptWidget` | UUserWidget | `UI/Input/AeliteInputPromptWidget.h/.cpp`. Размер, фон и выбор между текстом клавиши и значком устройства | `WBP_InputPrompt` и `DA_InputGlyphs` | ✅ |
 | `AAeliteHoloMapActor` | AActor | `UI/Menus/AeliteHoloMapActor.h/.cpp`. Настоящая 3D-голокарта на одном `UInstancedStaticMeshComponent` с лёгким материалом, авто-сборкой (`bAutoBuildOnBeginPlay`) и авто-отслеживанием игрока (`bAutoTrackLocalPlayer`, таймер без Tick) | Пример `/Game/Aelite/Development/Enemies/TestKit/BP_HoloMap` на `L_Arena_VerticalTest` | ✅ R23.1/R30 |
-| `FAeliteArenaMapProjection` | Структура C++ | `UI/Menus/AeliteArenaMapProjection.h`. Кэш проекции в локальных координатах области карты | HUD обновляет, UMG читает | ✅ R4.4 |
-| `UAeliteTacticalButton` | UButton | `UI/Menus/AeliteTacticalButton.h/.cpp`. Передаёт индекс выбранной вкладки или карточки | Дерево `WBP_TacticalMenu` | ✅ R4.3 |
-| `UAeliteHUDDesignerMigration` | UBlueprintFunctionLibrary | `Source/AeliteEditor/UI/AeliteHUDDesignerMigration.h/.cpp`. Перенос прежнего профиля HUD в существующие Widget Blueprint и создание редактируемых кистей | `Tools/MigrateAeliteHUDDesigner.py` | ✅ R4.5 |
-| `UAeliteTacticalMenuAssetBuilder` | UBlueprintFunctionLibrary | `Source/AeliteEditor/UI/AeliteTacticalMenuAssetBuilder.h/.cpp`. Начальная раскладка и добавление панели карты в существующее дерево через Editor | `Tools/CreateAeliteTacticalMenu.py` | ✅ R4.3–R4.4 |
+| `FAeliteArenaMapProjection` | Структура C++ | `UI/Menus/AeliteArenaMapProjection.h`. Кэш проекции в координатах MapPlot, центр орбиты, плоскость сетки и выход | HUD обновляет, UMG читает | ✅ R4.4 |
 
 ### Animation/ — анимации рук и sway · Док: `Animation.md` ✔
 
@@ -219,7 +218,7 @@
 
 ### Progression и расширения
 
-`Progression/AeliteProgressionComponent.h/.cpp` содержит `UAeliteProgressionComponent` и `FAeliteSuitUpgradeDef` с типом `AmmoCapacity`. Покупка и выдача через `TryGrantUpgrade` применяют один расчёт. Для изменения существующей карточки см. [Player](Player.md). Снимок для передачи между Pawn хранит `AAelitePlayerState`.
+`Progression/AeliteProgressionComponent.h/.cpp` содержит `UAeliteProgressionComponent` и `FAeliteSuitUpgradeDef` с типом `AmmoCapacity`. Игровой тотем вызывает `TryGrantUpgrade`. Устаревший путь `TryPurchaseUpgrade` сохранён для совместимости. Для изменения существующей карточки см. [Player](Player.md). Снимок для передачи между Pawn хранит `AAelitePlayerState`.
 
 `AAeliteUpgradeTotem` в `Progression/AeliteUpgradeTotem.h/.cpp` обрабатывает один выбор за победу. `FAeliteTotemOption.UpgradeId` предлагает список улучшений персонажа карты через `GetAvailableUpgradeIds`. Без переопределения GameMode используется настройка проекта. Для настройки открой `/Game/Aelite/Progression/BP_UpgradeTotem` и §2.7 справочника.
 
@@ -252,7 +251,7 @@
 |---|---|---|---|
 | `UAeliteAIAssetBuilder` | `AI/AeliteAIAssetBuilder.h/.cpp` | Инициализация пустого Behavior Tree и ключа цели в Blackboard под `WITH_EDITOR` | ✅ B2 |
 | `UAeliteParticleAssetBuilder` | `VFX/AeliteParticleAssetBuilder.h/.cpp` | Создание Cascade-эффектов | ✅ B2 |
-| `UAeliteCurvedHUDAssetBuilder`, `UAeliteCombatOverlayAssetBuilder`, `UAelitePlayerPanelsAssetBuilder` | `UI/AeliteCurvedHUDAssetBuilder.h/.cpp`, `UI/AeliteCombatOverlayAssetBuilder.h/.cpp`, `UI/AelitePlayerPanelsAssetBuilder.h/.cpp` | Подготовка нижних панелей, боевого слоя, колеса и экрана смерти | ✅ R4 |
+| `UAeliteScreenFeedbackAssetBuilder`, `UAelitePlayerPanelsAssetBuilder` | `UI/AeliteScreenFeedbackAssetBuilder.h/.cpp`, `UI/AelitePlayerPanelsAssetBuilder.h/.cpp` | Подготовка вспышек, колеса оружия, экрана смерти и шрифта заголовков | ✅ |
 | `UAeliteBoxerGraphBuilder` | `Animation/AeliteBoxerGraphBuilder.h/.cpp` | Создаёт автомат Boxer и DefaultSlot в пустом AnimBP. Действующий граф редактируй вручную в [Animation](Animation.md#boxer) | ✅ |
 | `UAeliteWeaponGraphBuilder` | `Animation/AeliteWeaponGraphBuilder.h/.cpp` | Создаёт WeaponMotion, BaseMotion и WeaponActions с учётом типа клипа. Также содержит `InspectMontageNotifies` и `MigrateMontageActionNotifies` для миграции на `PlayMontageNotify[Window]` | ✅ |
 | `UAeliteMantleGraphBuilder` | `Animation/AeliteMantleGraphBuilder.h/.cpp` | Создаёт Sequence Evaluator, две цепочки Two Bone IK и два узла поворота кисти на пустом графе | ✅ |
@@ -267,7 +266,7 @@
 
  Карты, команды, условия запуска и критерии результата перечислены в [BUILD_AND_TEST.md](BUILD_AND_TEST.md).
 
-В `Tests/` находятся одиннадцать файлов. Проверку первого слота и общего запаса запускает `Aelite.VesperSmoke` из `AeliteVesperSmoke.cpp`. Другие основные сценарии описаны в `AeliteInventorySmoke.cpp`, `AeliteEncounterSmoke.cpp`, `AeliteRegressionSmoke.cpp` и `AeliteSliceSmoke.cpp`. Дополнительные проверки и профилирование находятся в `AeliteExplosiveBarrelSmoke.cpp`, `AeliteStage2Smoke.cpp`, `AeliteStage3Smoke.cpp`, `AeliteOptimizationProfile.cpp`, `FPAnimationSmoke.cpp` и `WeaponSwaySmoke.cpp`.
+Сценарии автоматической проверки находятся в `Tests/`. Проверку первого слота и общего запаса запускает `Aelite.VesperSmoke` из `AeliteVesperSmoke.cpp`. Другие основные сценарии описаны в `AeliteInventorySmoke.cpp`, `AeliteEncounterSmoke.cpp`, `AeliteRegressionSmoke.cpp` и `AeliteSliceSmoke.cpp`. Дополнительные проверки и профилирование находятся в `AeliteExplosiveBarrelSmoke.cpp`, `AeliteStage2Smoke.cpp`, `AeliteStage3Smoke.cpp`, `AeliteOptimizationProfile.cpp`, `FPAnimationSmoke.cpp` и `WeaponSwaySmoke.cpp`.
 
 ---
 
@@ -316,10 +315,16 @@
 | `UAeliteCombatRewardSubsystem` | `Combat/AeliteCombatRewardSubsystem.h/.cpp` | WorldSubsystem (0 Tick): единая выдача `Rage`/`Currency`, защита от двойной награды |
 | `FAeliteCombatDamageLibrary` | `Combat/AeliteCombatDamageLibrary.h/.cpp` | Структура с общими операциями нанесения урона. Учитывает фактическое снятие HP/брони (без утечки устаревшего `LastDamageContext`), различает отсутствие `Health` (возврат `ApplyPointDamage`) и уничтожение компонента смертельным ударом. Порядок событий описан в [Health](Health.md) |
 | `AAelitePlayerState` | `Core/AelitePlayerState.h/.cpp` | Снимок прогрессии, оружия, общих пулов и заряженных патронов по слотам до очистки при смерти (политика на `AAeliteGameModeBase`) |
-| `UAeliteArenaMapController` | `UI/HUD/AeliteArenaMapController.h/.cpp` | Вынесенный из HUD контроллер 3D-карты, радара, снимка геометрии и ввода |
-| `UAeliteWeaponPreviewStudio` | `UI/HUD/AeliteWeaponPreviewStudio.h/.cpp` | Вынесенная из HUD offscreen-студия `SceneCaptureComponent2D` превью оружия |
+| `UAeliteArenaMapController` | `UI/HUD/AeliteArenaMapController.h/.cpp` | Снимок геометрии для радара, фильтр мелких объектов для досье, орбита вокруг текущего центра, панорамирование, ограничение зума, сброс к игроку и проекция выхода |
+| `UAeliteWeaponPreviewStudio` | `UI/HUD/AeliteWeaponPreviewStudio.h/.cpp` | Студия `SceneCaptureComponent2D` для превью оружия. При нулевом Weapon Preview Pitch Limit сохраняет заданный наклон и допускает только горизонтальный поворот |
 | `UAeliteSettingsSubsystem` + appliers | `Settings/*.h/.cpp` | Модульные настройки (Graphics/Audio/Accessibility/InputRemap), `SchemaVersion`, откат графики |
-| `UAeliteInputRemapManager` | `Settings/AeliteInputRemapManager.h/.cpp` | Переназначает клавиши с учётом типа устройства и сохраняет параллельные привязки Gamepad |
+| `UAeliteInputRemapManager` | `Settings/AeliteInputRemapManager.h/.cpp` | Синхронизирует Primary и Secondary с UInputSettings, учитывает направление оси, конфликты и устройство |
+| `UAeliteSettingsConfig`, `FAeliteRemappableInputEntry` | `Settings/AeliteSettingsConfig.h/.cpp`, `Settings/AeliteSettingsTypes.h` | Данные DA_SettingsConfig и обе исходные клавиши одной строки |
+| `UAeliteSettingsHostWidget` | `UI/Menus/Settings/AeliteSettingsHostWidget.h/.cpp` | Общий экран меню и паузы, вертикальный список категорий, подтверждение и отмена |
+| `UAeliteSettingsPanelBase` | `UI/Menus/Settings/AeliteSettingsPanelBase.h/.cpp` | Подсветка по материалу, подсказки, фокус колонок и заполнение ползунков по событиям |
+| `UAeliteControlsSettingsPanelWidget` | `UI/Menus/Settings/AeliteControlsSettingsPanelWidget.h/.cpp` | Группирует строки по категории ввода, учитывает обе клавиши при обновлении |
+| `UAeliteKeyBindRowWidget` | `UI/Menus/Settings/AeliteKeyBindRowWidget.h/.cpp` | Захват ввода выбранной колонки, отмена и очистка Secondary |
+| `AeliteUISmoke` | `Tests/AeliteUISmoke.cpp` | Режимы SettingsCheck и VerifySecondary проверяют [оба входа и сохранение клавиш](Settings.md) |
 | `AeliteHandsSmoke` | `Tests/AeliteHandsSmoke.cpp` | `Aelite.HandsSmoke` проверяет Boxer, два подъёма и подбор Vesper в Training. Для игры с имитацией ввода добавь `-CheckPad` |
 | `AeliteRegressionSmoke` | `Tests/AeliteRegressionSmoke.cpp` | `Aelite.RegressionSmoke` (27/27, только вне Shipping/Test) |
 

@@ -67,6 +67,34 @@
     ]
   },
   {
+    "title": "Проверить кулаки Arden S7",
+    "category": "Игрок",
+    "path": "BP_AeliteCharacter → Melee → Boxer Arms Mesh → SK_S7_BoxerArms",
+    "file": "arden-s7.md",
+    "section": "Стойка и удары",
+    "aliases": [
+      "кисти",
+      "перчатки",
+      "боксёрская стойка",
+      "FP_BoxIdle",
+      "высота рук"
+    ]
+  },
+  {
+    "title": "Проверить пояс и ноги при взгляде вниз",
+    "category": "Игрок",
+    "path": "Player/Arden/S7/FP → SK_Arden_S7_FPBody → LOD 0–3",
+    "file": "arden-s7.md",
+    "section": "Пояс и ноги от первого лица",
+    "aliases": [
+      "срез",
+      "первое лицо",
+      "торс",
+      "full body",
+      "броня"
+    ]
+  },
+  {
     "title": "Добавить оружие в тестовый слот",
     "category": "Оружие",
     "path": "BP_AeliteCharacter_LoadoutTest → Class Defaults → Weapon Slots → Weapon Asset",
@@ -439,6 +467,20 @@
     ]
   },
   {
+    "title": "Найти размеры блоков и коллизии",
+    "category": "Арены",
+    "path": "World/Prototype/Meshes → SM_BO_ → таблица габаритов",
+    "file": "BLOCKOUT_KIT_RU.md",
+    "section": "Справочник мешей",
+    "aliases": [
+      "блокаут",
+      "размер лестницы",
+      "укрытия",
+      "модульная геометрия",
+      "Blockout Kit"
+    ]
+  },
+  {
     "title": "Задать количество HP для новой аптечки",
     "category": "Пикапы",
     "path": "BP_Pickup_Health → Class Defaults → Aelite | Pickup → Payload.Amount",
@@ -523,15 +565,18 @@
   {
     "title": "Добавить запись в журнал",
     "category": "Интерфейс",
-    "path": "UI/Data/DA_DarkMateriaLogs → Entries",
+    "path": "UI/Data/DT_DarkMateriaLogs → Row Name → Title, Body и Image → Set Log Found",
     "file": "UI.md",
-    "section": "Как добавить запись LOGS",
+    "section": "LOGS в WBP_DarkMateriaMenu",
     "aliases": [
       "текст",
       "LOGS",
       "изображение",
       "меню Tab",
-      "журнал"
+      "журнал",
+      "Log Table",
+      "Found by Default",
+      "DT_DarkMateriaLogs"
     ]
   },
   {
@@ -546,6 +591,58 @@
       "привязки",
       "бинды",
       "настройки"
+    ]
+  },
+  {
+    "title": "Назначить вторую клавишу",
+    "category": "Интерфейс",
+    "path": "DA_SettingsConfig → Remappable Bindings → Default Secondary Key",
+    "file": "Settings.md",
+    "section": "Две клавиши на действие",
+    "aliases": [
+      "двойная привязка",
+      "Primary",
+      "Secondary",
+      "переназначение",
+      "конфликт клавиш"
+    ]
+  },
+  {
+    "title": "Настроить интенсивность входящего урона",
+    "category": "Интерфейс",
+    "path": "Settings → Interface → Impact intensity",
+    "file": "Settings.md",
+    "section": "Impact intensity",
+    "aliases": [
+      "направление урона",
+      "вспышки",
+      "ImpactIntensity",
+      "DirectionalImpact"
+    ]
+  },
+  {
+    "title": "Настроить портрет и выноски Character",
+    "category": "Интерфейс",
+    "path": "WBP_DarkMateriaMenu → Class Defaults → Dossier → Shots",
+    "file": "manual/guide-09.md",
+    "section": "9.4 Как настроить вкладку Character и оформление меню",
+    "aliases": [
+      "портрет",
+      "CharacterCallouts",
+      "карточки",
+      "Portrait Brush"
+    ]
+  },
+  {
+    "title": "Задать название уровня на карте",
+    "category": "Интерфейс",
+    "path": "WBP_DarkMateriaMenu → Dossier → Map → Map Sector Labels",
+    "file": "UI.md",
+    "section": "Как переименовать уровень",
+    "aliases": [
+      "название карты",
+      "сектор",
+      "Map Sector Labels"
     ]
   },
   {

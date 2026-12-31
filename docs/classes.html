@@ -32,8 +32,11 @@
       <div class="nav-group"><h2>Игровые системы</h2>
       <div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
-    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a><a class="nav-link " href="arden-s7.html"><span>Arden S7</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Арены и волны»" title="Подразделы «Арены и волны»" data-toggle="nav-encounters" aria-controls="nav-encounters" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-encounters" hidden><a class="nav-link " href="blockout.html"><span>Blockout Kit</span></a></div>
+    </div><div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
       <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
     </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder">
@@ -230,7 +233,7 @@
 <tr role="row">
 <td data-label="Система" role="cell">HUD, меню и карта</td>
 <td data-label="Владелец и исходники" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/AeliteWeaponTestHUD.h/.cpp</code> — создание виджетов и данные. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/</code> — логика виджетов</td>
-<td data-label="Проверка" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteInventorySmoke.cpp</code> — три сценария HUD и инвентаря. Позиции, glow и интерактивность проверяются визуально</td>
+<td data-label="Проверка" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteInventorySmoke.cpp</code> — три сценария HUD и инвентаря. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteMapSmoke.cpp</code> — ввод Slate, поворот, пределы масштаба, сброс и кадры карты</td>
 </tr>
 <tr role="row">
 <td data-label="Система" role="cell">FP-анимации и <a class="term" href="glossary.html#sway" data-note="Смещения оружия при движении, поворотах, прыжках и выстрелах. После правок профиля заново экипируй оружие." data-term="Sway" data-detail="animation.html#слои-sway-и-клипы" aria-haspopup="dialog">sway</a></td>
@@ -262,7 +265,7 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAelitePlayerController</code></td>
 <td data-label="Родитель" role="cell">APlayerController</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Core/AelitePlayerController.h/.cpp</code>. Пауза Tab, замедление Q, состояние вкладки и колеса, режим ввода экрана смерти. Обзор правым стиком и выбор сектора без курсора на RB/R1</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Core/AelitePlayerController.h/.cpp</code>. Пауза Tab, замедление Q, состояние вкладки и колеса, режим ввода экрана смерти и открытие титульного меню после смерти. Обзор правым стиком и выбор сектора без курсора на RB/R1</td>
 <td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteGameModeBase.PlayerControllerClass</code>. Команды и делегаты Blueprint сохранены на Character</td>
 <td data-label="Ст." role="cell">✅ R2</td>
 </tr>
@@ -444,14 +447,14 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteWeaponBase</code></td>
 <td data-label="Родитель" role="cell">AActor</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Weapons/AeliteWeaponBase.h/.cpp</code>. Подтверждение выстрела, прямой расход <a class="term" href="glossary.html#vesper-d12" data-note="Дробовик с двумя режимами стрельбы. Одиночный выстрел расходует один патрон, залп требует сразу девять." data-term="Vesper D12" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">Vesper</a> и пополнение магазина DB-666 из Shells, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetAmmoReadout</code> для HUD. Определяет назначение LT/L2 по полям второго режима</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Weapons/AeliteWeaponBase.h/.cpp</code>. Подтверждение выстрела, прямой расход <a class="term" href="glossary.html#vesper-d12" data-note="Дробовик с двумя режимами стрельбы. Одиночный выстрел расходует один патрон, залп требует сразу девять." data-term="Vesper D12" data-detail="weapons.html#11-vesper-d12-и-db-666" aria-haspopup="dialog">Vesper</a> и пополнение магазина DB-666 из Shells, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetAmmoReadout</code> для HUD, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetPrimaryShotCount</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetPrimarySpreadHalfAngle</code> для досье. Определяет назначение LT/L2 по полям второго режима</td>
 <td data-label="Где подключается" role="cell">BP оружия, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">PrimaryFireMode</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AlternateFireMode</code></td>
 <td data-label="Ст." role="cell">✅ R13</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteWeaponFireMode</code></td>
 <td data-label="Родитель" role="cell">UObject</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Weapons/FireModes/AeliteWeaponFireModeBase.h/.cpp</code>. Контракт выстрела, настройки режима и выбор источника отдачи</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Weapons/FireModes/AeliteWeaponFireModeBase.h/.cpp</code>. Контракт выстрела, базовый полуугол разброса, настройки режима и выбор источника отдачи</td>
 <td data-label="Где подключается" role="cell">База назначаемых классов режима</td>
 <td data-label="Ст." role="cell">✅ R13</td>
 </tr>
@@ -895,7 +898,7 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteWeaponTestHUD</code></td>
 <td data-label="Родитель" role="cell">AHUD</td>
-<td data-label="Роль" role="cell">Озвучивает переходы Tab и главного меню через Menu Open Sound и Menu Close Sound. Передаёт виджетам и превью показания магазина или общего пула. Делегирует карту и превью отдельным объектам. При выборе стиком сохраняет сектор контроллера</td>
+<td data-label="Роль" role="cell">Озвучивает переходы Tab и главного меню через Menu Open Sound и Menu Close Sound. Открывает в досье только подобранные модели. Передаёт досье параметры залпа, базовый разброс и показания магазина или общего пула. Делегирует карту и превью отдельным объектам. Передаёт ограничения камеры и непрозрачность стен из UI → Map. При выборе стиком сохраняет сектор контроллера</td>
 <td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD</code> в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteGameMode</code></td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
@@ -909,51 +912,72 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteDarkMateriaMenuWidget</code></td>
 <td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell">Панели Tab, улучшения, инвентарь и LOGS</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu</code></td>
+<td data-label="Роль" role="cell">Character с выносками и карточкой улучшения, витрина с замками, осмотром собранного оружия и шкалами, интерактивная карта с подписями уровней, настройками детализации и маркерами, журнал, испытания и ввод стиков</td>
+<td data-label="Где подключается" role="cell">WBP_DarkMateriaMenu → DossierHeader, DossierGlass, CharacterFooter, CharacterLayout, WeaponsLayout, MapLayout и LogsLayout, Dossier → Shots, Armory и Map</td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteDossierStudio</code></td>
+<td data-label="Родитель" role="cell">AActor</td>
+<td data-label="Роль" role="cell">Опциональная съёмка модели и привязка указателя к кости</td>
+<td data-label="Где подключается" role="cell">Use Portrait Studio, PortraitMesh, PortraitPose, Shots</td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteDossierChallenges</code></td>
+<td data-label="Родитель" role="cell">UWorldSubsystem</td>
+<td data-label="Роль" role="cell">Регистрирует находки и победы один раз за мир</td>
+<td data-label="Где подключается" role="cell">ChallengeIds, CompleteChallenge</td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteDossierBuilder</code></td>
+<td data-label="Родитель" role="cell">UBlueprintFunctionLibrary</td>
+<td data-label="Роль" role="cell">Разовая миграция в модуле AeliteEditor</td>
+<td data-label="Где подключается" role="cell">Дальше менять готовые WBP в Designer</td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteMainMenuWidget</code></td>
 <td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell">Главное меню</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_MainMenu</code></td>
+<td data-label="Роль" role="cell">Пауза, достижения, настройки и главное меню</td>
+<td data-label="Где подключается" role="cell">WBP_MainMenu</td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteLogDatabase</code></td>
 <td data-label="Родитель" role="cell">UDataAsset</td>
-<td data-label="Роль" role="cell">Записи архива и изображения</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Data/DA_DarkMateriaLogs</code></td>
+<td data-label="Роль" role="cell">Таблица журнала, подписи категорий и слот сохранения</td>
+<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Data/DA_DarkMateriaLogs</code> → <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DT_DarkMateriaLogs</code> (<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteLogRow</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ELogCategory</code>)</td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteLogSaveGame</code></td>
+<td data-label="Родитель" role="cell">USaveGame</td>
+<td data-label="Роль" role="cell">Найденные и прочитанные записи по имени строки</td>
+<td data-label="Где подключается" role="cell">AeliteLogs, Set Log Found на WBP_DarkMateriaMenu</td>
+<td data-label="Ст." role="cell">✅</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteLogListItem</code></td>
+<td data-label="Родитель" role="cell">UUserWidget</td>
+<td data-label="Роль" role="cell">Строка или сворачиваемый заголовок в LogEntries</td>
+<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Widgets/WBP_LogListItem</code> → Kind</td>
 <td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteWeaponMenuEntry</code></td>
 <td data-label="Родитель" role="cell">USTRUCT</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteWeaponMenuEntry.h</code>. Номер слота, видимость, подпись, расположение и мягкие ссылки на превью элемента</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD.WeaponMenuEntries</code></td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteWeaponMenuEntry.h</code>. Номер слота, тип, описание, видимость, подпись, поза и мягкие ссылки на превью</td>
+<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaMenu.ArmoryCatalog</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD.WeaponMenuEntries</code></td>
 <td data-label="Ст." role="cell">✅ A6</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteScreenFeedbackWidget</code></td>
 <td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/AeliteScreenFeedbackWidget.h/.cpp</code>. Состояние маркера попадания, вспышек HP и брони и рамки визора</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/AeliteScreenFeedbackWidget.h/.cpp</code>. Маркер попадания, направленный эффект урона здоровью и броне с усилением для снарядов, общая вспышка и рамка визора</td>
 <td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD.ScreenFeedbackWidgetClass</code> → <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_ScreenFeedback</code></td>
 <td data-label="Ст." role="cell">✅ R14</td>
-</tr>
-<tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteCurvedHUDWidget</code></td>
-<td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell">Обновляет HP, броню, дэш и патроны по состоянию HUD. Раскладка, кисти и материал Retainer задаются в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_CurvedHUD</code></td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD.CurvedHUDWidgetClass</code></td>
-<td data-label="Ст." role="cell">✅ Нижние панели R4.1</td>
-</tr>
-<tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteCombatOverlayWidget</code></td>
-<td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/AeliteCombatOverlayWidget.h/.cpp</code>. Прицел, значок крюка, компас и цель. Раскладка и кисти в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_CombatOverlay</code></td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD.CombatOverlayWidgetClass</code></td>
-<td data-label="Ст." role="cell">✅ R4.1</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteWeaponWheelWidget</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteWheelGuidesWidget</code></td>
@@ -965,23 +989,16 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteDeathScreenWidget</code></td>
 <td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell">Заголовок, фон и кнопка респавна в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DeathScreen</code></td>
+<td data-label="Роль" role="cell">Выбор возрождения и главного меню, фокус и подсказка внутри активной кнопки в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DeathScreen</code></td>
 <td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BP_AeliteHUD.DeathScreenWidgetClass</code></td>
 <td data-label="Ст." role="cell">✅ R4.2</td>
 </tr>
 <tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteTacticalMenuWidget</code></td>
-<td data-label="Родитель" role="cell">UUserWidget</td>
-<td data-label="Роль" role="cell">Дополнительная раскладка MAP, WEAPONS и CHARACTER</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_TacticalMenu</code></td>
-<td data-label="Ст." role="cell">✅</td>
-</tr>
-<tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteArenaMapSurface</code></td>
 <td data-label="Родитель" role="cell">UWidget</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteArenaMapSurface.h/.cpp</code>. Рисует полупрозрачные 3D-примитивы (<code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">MakeCustomVerts</code>, 1 draw call), рёбра и 3D-силуэт/значок героя без Tick и врагов по умолчанию</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_TacticalMenu.MapPlot.MapSurface</code></td>
-<td data-label="Ст." role="cell">✅ R23.1</td>
+<td data-label="Роль" role="cell">Грани, контуры и резервный маркер игрока при отсутствии стрелки <a class="term" href="glossary.html#umg-designer" data-note="Визуальный редактор интерфейса Unreal Engine. Здесь настраивают положение, размеры, шрифты и цвета элементов виджета." data-term="UMG Designer" data-detail="darkmateria.html#2-как-менять-расположение-размеры-шрифты-и-прозрачность" aria-haspopup="dialog">UMG</a></td>
+<td data-label="Где подключается" role="cell">WBP_DarkMateriaMenu → MapSurface → Face Material</td>
+<td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteInputPromptWidget</code></td>
@@ -1000,30 +1017,9 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteArenaMapProjection</code></td>
 <td data-label="Родитель" role="cell">Структура C++</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteArenaMapProjection.h</code>. Кэш проекции в локальных координатах области карты</td>
-<td data-label="Где подключается" role="cell">HUD обновляет, <a class="term" href="glossary.html#umg-designer" data-note="Визуальный редактор интерфейса Unreal Engine. Здесь настраивают положение, размеры, шрифты и цвета элементов виджета." data-term="UMG Designer" data-detail="darkmateria.html#2-как-менять-расположение-размеры-шрифты-и-прозрачность" aria-haspopup="dialog">UMG</a> читает</td>
+<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteArenaMapProjection.h</code>. Кэш проекции в координатах MapPlot, центр орбиты, плоскость сетки и выход</td>
+<td data-label="Где подключается" role="cell">HUD обновляет, UMG читает</td>
 <td data-label="Ст." role="cell">✅ R4.4</td>
-</tr>
-<tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteTacticalButton</code></td>
-<td data-label="Родитель" role="cell">UButton</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/AeliteTacticalButton.h/.cpp</code>. Передаёт индекс выбранной вкладки или карточки</td>
-<td data-label="Где подключается" role="cell">Дерево <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_TacticalMenu</code></td>
-<td data-label="Ст." role="cell">✅ R4.3</td>
-</tr>
-<tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteHUDDesignerMigration</code></td>
-<td data-label="Родитель" role="cell">UBlueprintFunctionLibrary</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Source/AeliteEditor/UI/AeliteHUDDesignerMigration.h/.cpp</code>. Перенос прежнего профиля HUD в существующие Widget Blueprint и создание редактируемых кистей</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Tools/MigrateAeliteHUDDesigner.py</code></td>
-<td data-label="Ст." role="cell">✅ R4.5</td>
-</tr>
-<tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteTacticalMenuAssetBuilder</code></td>
-<td data-label="Родитель" role="cell">UBlueprintFunctionLibrary</td>
-<td data-label="Роль" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Source/AeliteEditor/UI/AeliteTacticalMenuAssetBuilder.h/.cpp</code>. Начальная раскладка и добавление панели карты в существующее дерево через Editor</td>
-<td data-label="Где подключается" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Tools/CreateAeliteTacticalMenu.py</code></td>
-<td data-label="Ст." role="cell">✅ R4.3–R4.4</td>
 </tr>
 </tbody>
 </table></div>
@@ -1112,7 +1108,7 @@
 </tbody>
 </table></div>
 <h3 id="progression-и-расширения">Progression и расширения<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="progression-и-расширения"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="progression-и-расширения" data-label="Progression и расширения" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
-<p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Progression/AeliteProgressionComponent.h/.cpp</code> содержит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteProgressionComponent</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteSuitUpgradeDef</code> с типом <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AmmoCapacity</code>. Покупка и выдача через <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TryGrantUpgrade</code> применяют один расчёт. Для изменения существующей карточки см. <a href="player.html">Player</a>. Снимок для передачи между Pawn хранит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAelitePlayerState</code>.</p>
+<p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Progression/AeliteProgressionComponent.h/.cpp</code> содержит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteProgressionComponent</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteSuitUpgradeDef</code> с типом <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AmmoCapacity</code>. Игровой тотем вызывает <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TryGrantUpgrade</code>. Устаревший путь <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">TryPurchaseUpgrade</code> сохранён для совместимости. Для изменения существующей карточки см. <a href="player.html">Player</a>. Снимок для передачи между Pawn хранит <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAelitePlayerState</code>.</p>
 <p><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AAeliteUpgradeTotem</code> в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Progression/AeliteUpgradeTotem.h/.cpp</code> обрабатывает один выбор за победу. <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteTotemOption.UpgradeId</code> предлагает список улучшений персонажа карты через <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">GetAvailableUpgradeIds</code>. Без переопределения GameMode используется настройка проекта. Для настройки открой <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">/Game/Aelite/Progression/BP_UpgradeTotem</code> и §2.7 справочника.</p>
 <h3 id="варианты-дальнейшего-развития-статов-и-перков">Варианты дальнейшего развития статов и перков<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="варианты-дальнейшего-развития-статов-и-перков"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="варианты-дальнейшего-развития-статов-и-перков" data-label="Варианты дальнейшего развития статов и перков" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
 <p>Классы следующей таблицы относятся к раннему проекту системы и пока не созданы.</p>
@@ -1211,10 +1207,10 @@
 <td data-label="Ст." role="cell">✅ B2</td>
 </tr>
 <tr role="row">
-<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteCurvedHUDAssetBuilder</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteCombatOverlayAssetBuilder</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAelitePlayerPanelsAssetBuilder</code></td>
-<td data-label="Сейчас лежит" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/AeliteCurvedHUDAssetBuilder.h/.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/AeliteCombatOverlayAssetBuilder.h/.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/AelitePlayerPanelsAssetBuilder.h/.cpp</code></td>
-<td data-label="Роль" role="cell">Подготовка нижних панелей, боевого слоя, колеса и экрана смерти</td>
-<td data-label="Ст." role="cell">✅ R4</td>
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteScreenFeedbackAssetBuilder</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAelitePlayerPanelsAssetBuilder</code></td>
+<td data-label="Сейчас лежит" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/AeliteScreenFeedbackAssetBuilder.h/.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/AelitePlayerPanelsAssetBuilder.h/.cpp</code></td>
+<td data-label="Роль" role="cell">Подготовка вспышек, колеса оружия, экрана смерти и шрифта заголовков</td>
+<td data-label="Ст." role="cell">✅</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteBoxerGraphBuilder</code></td>
@@ -1274,7 +1270,7 @@
 </table></div>
 <h3 id="tests--dev-файлы-без-игровых-классов-">Tests/ — dev-файлы без игровых классов 🧪<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="tests--dev-файлы-без-игровых-классов-"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="tests--dev-файлы-без-игровых-классов-" data-label="Tests/ — dev-файлы без игровых классов 🧪" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h3>
 <p>Карты, команды, условия запуска и критерии результата перечислены в <a href="build.html">Сборка и тестирование</a>.</p>
-<p>В <code>Tests/</code> находятся одиннадцать файлов. Проверку первого слота и общего запаса запускает <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Aelite.VesperSmoke</code> из <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteVesperSmoke.cpp</code>. Другие основные сценарии описаны в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteInventorySmoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounterSmoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteRegressionSmoke.cpp</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteSliceSmoke.cpp</code>. Дополнительные проверки и профилирование находятся в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteExplosiveBarrelSmoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteStage2Smoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteStage3Smoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteOptimizationProfile.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FPAnimationSmoke.cpp</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WeaponSwaySmoke.cpp</code>.</p>
+<p>Сценарии автоматической проверки находятся в <code>Tests/</code>. Проверку первого слота и общего запаса запускает <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Aelite.VesperSmoke</code> из <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteVesperSmoke.cpp</code>. Другие основные сценарии описаны в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteInventorySmoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteEncounterSmoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteRegressionSmoke.cpp</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteSliceSmoke.cpp</code>. Дополнительные проверки и профилирование находятся в <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteExplosiveBarrelSmoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteStage2Smoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteStage3Smoke.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteOptimizationProfile.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FPAnimationSmoke.cpp</code> и <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WeaponSwaySmoke.cpp</code>.</p>
 <hr>
 <h2 id="4-выполненная-миграция-и-оставшиеся-пункты">4. Выполненная миграция и оставшиеся пункты<span class="anchor-tools"><button type="button" class="icon-button" aria-label="Скопировать ссылку" title="Скопировать ссылку" data-link="4-выполненная-миграция-и-оставшиеся-пункты"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-link-2"></use></svg></button><button type="button" class="icon-button" aria-label="Добавить в закладки" title="Добавить в закладки" data-bookmark="4-выполненная-миграция-и-оставшиеся-пункты" data-label="4. Выполненная миграция и оставшиеся пункты" aria-pressed="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-bookmark"></use></svg></button></span></h2>
 <ul>
@@ -1356,12 +1352,12 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteArenaMapController</code></td>
 <td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/AeliteArenaMapController.h/.cpp</code></td>
-<td data-label="Роль" role="cell">Вынесенный из HUD контроллер 3D-карты, радара, снимка геометрии и ввода</td>
+<td data-label="Роль" role="cell">Снимок геометрии для радара, фильтр мелких объектов для досье, орбита вокруг текущего центра, панорамирование, ограничение зума, сброс к игроку и проекция выхода</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteWeaponPreviewStudio</code></td>
 <td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/HUD/AeliteWeaponPreviewStudio.h/.cpp</code></td>
-<td data-label="Роль" role="cell">Вынесенная из HUD offscreen-студия <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SceneCaptureComponent2D</code> превью оружия</td>
+<td data-label="Роль" role="cell">Студия <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SceneCaptureComponent2D</code> для превью оружия. При нулевом Weapon Preview Pitch Limit сохраняет заданный наклон и допускает только горизонтальный поворот</td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteSettingsSubsystem</code> + appliers</td>
@@ -1371,7 +1367,37 @@
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteInputRemapManager</code></td>
 <td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Settings/AeliteInputRemapManager.h/.cpp</code></td>
-<td data-label="Роль" role="cell">Переназначает клавиши с учётом типа устройства и сохраняет параллельные привязки Gamepad</td>
+<td data-label="Роль" role="cell">Синхронизирует Primary и Secondary с UInputSettings, учитывает направление оси, конфликты и устройство</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteSettingsConfig</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">FAeliteRemappableInputEntry</code></td>
+<td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Settings/AeliteSettingsConfig.h/.cpp</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Settings/AeliteSettingsTypes.h</code></td>
+<td data-label="Роль" role="cell">Данные DA_SettingsConfig и обе исходные клавиши одной строки</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteSettingsHostWidget</code></td>
+<td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/Settings/AeliteSettingsHostWidget.h/.cpp</code></td>
+<td data-label="Роль" role="cell">Общий экран меню и паузы, вертикальный список категорий, подтверждение и отмена</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteSettingsPanelBase</code></td>
+<td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/Settings/AeliteSettingsPanelBase.h/.cpp</code></td>
+<td data-label="Роль" role="cell">Подсветка по материалу, подсказки, фокус колонок и заполнение ползунков по событиям</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteControlsSettingsPanelWidget</code></td>
+<td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/Settings/AeliteControlsSettingsPanelWidget.h/.cpp</code></td>
+<td data-label="Роль" role="cell">Группирует строки по категории ввода, учитывает обе клавиши при обновлении</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UAeliteKeyBindRowWidget</code></td>
+<td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">UI/Menus/Settings/AeliteKeyBindRowWidget.h/.cpp</code></td>
+<td data-label="Роль" role="cell">Захват ввода выбранной колонки, отмена и очистка Secondary</td>
+</tr>
+<tr role="row">
+<td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteUISmoke</code></td>
+<td data-label="Путь (относительно Source/Aelite/)" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Tests/AeliteUISmoke.cpp</code></td>
+<td data-label="Роль" role="cell">Режимы SettingsCheck и VerifySecondary проверяют <a href="settings.html">оба входа и сохранение клавиш</a></td>
 </tr>
 <tr role="row">
 <td data-label="Класс" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AeliteHandsSmoke</code></td>

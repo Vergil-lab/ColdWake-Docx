@@ -77,6 +77,7 @@
 | Музыка уровня | `TR_LevelMusic` (`BP_LevelMusic_Training`) | Track и Volume для Exploration / Combat / Intense |
 | Пикапы уровня vs лут | `Pickups/Supplies/BP_Supply_*` и `Pickups/Drops/BP_Loot_*` | Не объединять статические пикапы и выпадающий лут |
 | Тотем улучшений | `/Game/Aelite/Progression/BP_UpgradeTotem` | Options (Upgrade Id); все 7 типов имеют авто-подписи |
+| Вкладка Character | `/Game/Aelite/UI/Menus/WBP_DarkMateriaMenu` | Строки в **SubNavGroup**, карточки в **Class Defaults → Dossier → Shots**. [Настройка портрета и выносок](guide-09.md#94-как-настроить-вкладку-character-и-оформление-меню). |
 | UMG и настройки | `/Game/Aelite/UI/HUD/WBP_*` и `UI/Menus/Settings/DA_SettingsConfig` | Designer → Button → Style → Sound. Звуки панелей меняй в `BP_AeliteHUD` ([§12.7](guide-12.md#127-интерфейс-и-громкость)). |
 
 ### Быстрые консольные проверки (Development)

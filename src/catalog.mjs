@@ -24,6 +24,8 @@ export const guides = Array.from({length: 14}, (_, i) => {
 });
 
 export const extra = [
+  ['arden-s7', 'Arden S7', 'arden-s7.md', 'user-round', 'Игровые системы', ['animation', 'guide-03', 'build']],
+  ['blockout', 'Blockout Kit', 'BLOCKOUT_KIT_RU.md', 'boxes', 'Игровые системы', ['guide-02', 'guide-03', 'encounters']],
   ['designer', 'Обновления для дизайнера', 'designer.md', 'notebook-pen', 'Введение', ['encounters', 'ui', 'audio']],
   ['start', 'Быстрый старт', 'START_HERE.md', 'rocket', 'Введение', ['guide-01', 'authoring', 'tasks']],
   ['cheatsheet', 'Шпаргалка дизайнера', 'DESIGNER_CHEATSHEET_RU.md', 'notebook-tabs', 'Введение', ['tasks', 'details', 'properties']],

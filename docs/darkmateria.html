@@ -32,8 +32,11 @@
       <div class="nav-group"><h2>Игровые системы</h2>
       <div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="player.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-user-round"/></svg><span>Игрок</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Игрок»" title="Подразделы «Игрок»" data-toggle="nav-player" aria-controls="nav-player" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
-      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a></div>
-    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><div class="nav-folder">
+      <div class="nav-children" id="nav-player" hidden><a class="nav-link " href="health.html"><span>Здоровье и броня</span></a><a class="nav-link " href="arden-s7.html"><span>Arden S7</span></a></div>
+    </div><a class="nav-link " href="weapons.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-crosshair"/></svg><span>Оружие</span></a><a class="nav-link " href="enemies.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-skull"/></svg><span>Враги</span></a><div class="nav-folder">
+      <div class="nav-parent"><a class="nav-link " href="encounters.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-layers-3"/></svg><span>Арены и волны</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Арены и волны»" title="Подразделы «Арены и волны»" data-toggle="nav-encounters" aria-controls="nav-encounters" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+      <div class="nav-children" id="nav-encounters" hidden><a class="nav-link " href="blockout.html"><span>Blockout Kit</span></a></div>
+    </div><div class="nav-folder">
       <div class="nav-parent"><a class="nav-link " href="pickups.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-package"/></svg><span>Предметы</span></a><button type="button" class="nav-expand" aria-label="Подразделы «Предметы»" title="Подразделы «Предметы»" data-toggle="nav-pickups" aria-controls="nav-pickups" aria-expanded="false"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
       <div class="nav-children" id="nav-pickups" hidden><a class="nav-link " href="barrels.html"><span>Взрывные бочки</span></a></div>
     </div><a class="nav-link " href="animation.html"><svg width="20" height="20" class="icon " aria-hidden="true"><use href="#i-person-standing"/></svg><span>Анимация</span></a><div class="nav-folder parent-active">
@@ -97,15 +100,15 @@
 <tbody>
 <tr role="row">
 <td data-label="Файл" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Menus/WBP_MainMenu</code></td>
-<td data-label="За что отвечает" role="cell">Главное меню (кнопки <code>CONTINUE / NEW GAME / LOAD GAME / SETTINGS / CREDITS / QUIT</code>, индикатор, фон, нижние подсказки)</td>
+<td data-label="За что отвечает" role="cell">Пауза, достижения и главное меню (кнопки <code>CONTINUE / NEW GAME / LOAD GAME / SETTINGS / CREDITS / QUIT</code>, индикатор, фон, нижние подсказки)</td>
 </tr>
 <tr role="row">
 <td data-label="Файл" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Menus/WBP_DarkMateriaMenu</code></td>
-<td data-label="За что отвечает" role="cell">Тактическое меню по <code>TAB</code> (<code>CHARACTER</code>, <code>INVENTORY</code>, <code>MAP</code>, <code>LOGS</code>, <code>SETTINGS</code>, карточки, полосы HP/Armor/Rage, ноды улучшений, футер)</td>
+<td data-label="За что отвечает" role="cell">Досье Tab с персонажем, оружием, картой, журналом и испытаниями. <a href="ui.html">Камера, глифы и материалы</a></td>
 </tr>
 <tr role="row">
 <td data-label="Файл" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">HUD/WBP_DarkMateriaHUD</code></td>
-<td data-label="За что отвечает" role="cell">Боевой <a class="term" href="glossary.html#hud" data-note="Интерфейс поверх игрового мира. За боевые индикаторы Dark Materia отвечает виджет WBP_DarkMateriaHUD." data-term="HUD" data-detail="ui.html#активный-интерфейс-dark-materia" aria-haspopup="dialog">HUD</a> в игре (блок цели, радар, шестигранное ядро <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">HexCore</code>, полосы брони и здоровья, блок патронов, 3 ромба способностей)</td>
+<td data-label="За что отвечает" role="cell">Цель, радар, ромб ярости, броня, здоровье, гранаты и патроны</td>
 </tr>
 <tr role="row">
 <td data-label="Файл" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Menus/Settings/WBP_SettingsHost</code></td>
@@ -133,7 +136,7 @@
 </tr>
 <tr role="row">
 <td data-label="Файл" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Menus/Settings/WBP_SettingsInterface</code></td>
-<td data-label="За что отвечает" role="cell">Вкладка «Интерфейс / HUD» (соотношение сторон, отступ, размер, прозрачность, цвета, вкл/выкл элементов)</td>
+<td data-label="За что отвечает" role="cell">Вкладка «Интерфейс / <a class="term" href="glossary.html#hud" data-note="Интерфейс поверх игрового мира. За боевые индикаторы Dark Materia отвечает виджет WBP_DarkMateriaHUD." data-term="HUD" data-detail="ui.html#активный-интерфейс-dark-materia" aria-haspopup="dialog">HUD</a>» (соотношение сторон, отступ, размер, прозрачность, цвета, вкл/выкл элементов)</td>
 </tr>
 <tr role="row">
 <td data-label="Файл" role="cell"><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">Menus/Settings/WBP_KeyBindRow</code></td>
@@ -184,7 +187,7 @@
 <ul>
 <li><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">AccentColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">NormalColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">DimColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">InsufficientColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SuccessColor</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">NodeSelectedTint</code></li>
 <li><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">LogScrollStepPixels</code> (шаг прокрутки журнала правым стиком)</li>
-<li><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">SubTabCategories</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">BrandText</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">RotateHintLabel</code></li>
+<li><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">PortraitMesh</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">PortraitPose</code>, <code>Shots</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">ChallengeIds</code>, <code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">StickDeadZone</code></li>
 </ul>
 </li>
 <li><strong><code data-code="" title="Нажмите, чтобы скопировать" role="button" tabindex="0">WBP_DarkMateriaHUD</code></strong>:
