@@ -1,4 +1,4 @@
-import { site, systems, combat, guides, byId, extra } from '../src/catalog.mjs';
+import { site, systems, combat, practice, guides, byId, extra } from '../src/catalog.mjs';
 import { esc, pageUrl, icon, action, copyLink, save, go, line, tools } from './html.mjs';
 import { tasks, glossary, fields } from './content.mjs';
 
@@ -31,6 +31,7 @@ function navigation(p) {
     <nav id="sections" aria-label="Разделы">
       <div class="nav-group">
         ${item('index','Обзор') + item('start') + item('designer','Обновления')}
+        ${folder('practice',practice.slice(1).map(c=>c.id),'Практикум','graduation-cap')}
         ${folder('combat-designer',combat.slice(1).map(c=>c.id),'Combat Designer','swords')}
         ${folder('manual',guides.map(g=>g.id),'Руководство','book-open')}
         ${item('tasks')}
@@ -83,6 +84,7 @@ function home() {
         </div>
       </div>
     </section>
+    <a class="combat-entry" href="practice.html">${icon('graduation-cap')}<span><strong>Практикум Aelite</strong><span>14 занятий на примерах игры · скриншоты, упражнения и проверка результата</span></span>${right()}</a>
     <a class="combat-entry" href="combat-designer.html">${icon('swords')}<span><strong>Combat Designer</strong><span>От первой волны до готовой арены · 8 уроков со скриншотами</span></span>${right()}</a>
     <section class="systems" aria-labelledby="systems-heading">
       <div class="section-head"><h2 id="systems-heading">Игровые системы</h2>
@@ -109,7 +111,7 @@ function home() {
   </div>`;
 }
 function crumbs(p) {
-  return `<nav aria-label="Хлебные крошки" class="crumbs">${go('index','Обзор')}${right()}${p.step > 0 ? go('combat-designer')+right()+'<span>Урок '+p.step+'</span>' : p.num ? go('manual') + right() + '<span>Глава ' + p.num + '</span>' : '<span>' + esc(p.group) + '</span>'}</nav>`;
+  return `<nav aria-label="Хлебные крошки" class="crumbs">${go('index','Обзор')}${right()}${p.lesson > 0 ? go('practice')+right()+'<span>Занятие '+p.lesson+'</span>' : p.step > 0 ? go('combat-designer')+right()+'<span>Урок '+p.step+'</span>' : p.num ? go('manual') + right() + '<span>Глава ' + p.num + '</span>' : '<span>' + esc(p.group) + '</span>'}</nav>`;
 }
 function head(p, subtitle='') {
   return `<header class="page-head">
@@ -130,11 +132,12 @@ function tableOfContents(p) {
 }
 
 function article(p) {
-  const neighbors = p.step !== undefined ? [combat[p.step-1],combat[p.step+1]].filter(Boolean) : p.num ? [guides[Number(p.num)-2],guides[Number(p.num)]].filter(Boolean) : [];
+  const lab=practice.find(l=>l.related.includes(p.id));
+  const neighbors = p.lesson!==undefined ? [practice[p.lesson-1],practice[p.lesson+1]].filter(Boolean) : p.step !== undefined ? [combat[p.step-1],combat[p.step+1]].filter(Boolean) : p.num ? [guides[Number(p.num)-2],guides[Number(p.num)]].filter(Boolean) : [];
   const related = p.related?.length ? `<div class="related"><strong>По теме</strong>${p.related.map(id=>go(id,(byId.get(id).num?'Глава '+byId.get(id).num+' · ':'')+esc(byId.get(id).title)+right())).join('')}</div>` : '';
   const direction = neighbors.map(next => {
-    const prev = p.num ? next.num < p.num : next.step < p.step;
-    return `<a href="${pageUrl(next)}" class="${prev?'prev':'next'}"><small>${prev?'← Назад':'Далее →'}</small><span>${next.step===0?'':(next.num || next.step)+' · '}${esc(next.title)}</span></a>`;
+    const prev = p.num ? next.num < p.num : (next.lesson ?? next.step) < (p.lesson ?? p.step);
+    return `<a href="${pageUrl(next)}" class="${prev?'prev':'next'}"><small>${prev?'← Назад':'Далее →'}</small><span>${(next.lesson ?? next.step)===0?'':(next.num || next.lesson || next.step)+' · '}${esc(next.title)}</span></a>`;
   }).join('');
   const guide = p.guide && byId.get('guide-'+String(p.guide).padStart(2,'0'));
   const intro = p.id==='encounters' || p.id==='designer' ? go('combat-designer',icon('swords')+'<span>Combat Designer · пошаговые уроки со скриншотами</span>'+right(),'guide-link') : '';
@@ -143,7 +146,7 @@ function article(p) {
   return `<div class="reading-layout${p.toc.length ? '' : ' no-toc'}">
       ${head(p)}
       ${tableOfContents(p)}
-      <article class="article">${intro}${chapter}${p.body}
+      <article class="article">${lab?go(lab.id,icon('graduation-cap')+'<span>Практикум · '+esc(lab.title)+'</span>'+right(),'guide-link'):''}${intro}${chapter}${p.body}
         ${related}${direction ? `<nav class="chapter-nav" aria-label="Соседние главы">${direction}</nav>` : ''}
       </article>
     </div>`;

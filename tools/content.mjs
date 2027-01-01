@@ -3,7 +3,7 @@ import MarkdownIt from 'markdown-it';
 import { JSDOM } from 'jsdom';
 import path from 'node:path';
 import GithubSlugger, { slug } from 'github-slugger';
-import { byId, byFile, pages, combat } from '../src/catalog.mjs';
+import { byId, byFile, pages, combat, practice } from '../src/catalog.mjs';
 import { read, json, clean, pageUrl, tools, action, root, esc, icon } from './html.mjs';
 
 export const tasks = json('tasks');
@@ -213,10 +213,10 @@ for (const p of articles) {
     }
   }
   annotate(p);
-  if (p.step !== undefined) {
+  if (p.step !== undefined || p.lesson !== undefined) {
     for (const img of doc.querySelectorAll('p > img:only-child')) {
       const file=img.getAttribute('src');
-      if(!/^assets\/combat\/[a-z-]+\.png$/.test(file) || !img.alt || !img.title) throw Error('Проверьте иллюстрацию '+file);
+      if(!/^assets\/(?:combat|practice)\/[a-z0-9-]+\.png$/.test(file) || !img.alt || !img.title) throw Error('Проверьте иллюстрацию '+file);
       const bytes=fs.readFileSync(root+'docs/'+file);
       const w=bytes.readUInt32BE(16), h=bytes.readUInt32BE(20);
       const caption=img.title;
@@ -225,8 +225,16 @@ for (const p of articles) {
       const fig=doc.ownerDocument.createElement('figure');
       fig.className='combat-shot';
       fig.innerHTML=`<a href="${file}" aria-label="Увеличить — ${esc(img.alt)}">${img.outerHTML}<span>${icon('zoom-in')}</span></a><figcaption>${esc(caption)}</figcaption>`;
+      // Only hide unused panel space in the preview. Keep the original in the viewer.
+      const bottom = {walk:158, enemy:190,boss:190,hp:190,power:190,blast:240,fuse:239,mesh:150,gate:134,'gate-live':153,'exit-live':210,'director-live':190,'totem-live':180,'loot-live':183,'armor-live':183,'shell-live':183,'hook-pos':205,mode:328,tokens:300,arms:430,view:462,bob:380,'hud-class':360,'hud-color':427,map:303,walksound:355,'weapon-sound':274,'burst-kick':365,tracks:490,interface:195,projectiles:351,'gun-live':341,gun:378,primary:376,salvo:376}[file.split('/').pop().slice(0,-4)];
+      if (bottom && w===786 && p.lesson !== undefined) {
+        attributes(fig.querySelector('a'),{class:'details-preview',style:`aspect-ratio:${w}/${bottom+18}`});
+      }
       img.parentElement.replaceWith(fig);
     }
+    if(p.lesson===0) doc.getElementById('выбери-задачу').insertAdjacentHTML('afterend',
+      '<nav class="combat-lessons" aria-label="Практические занятия">'+practice.slice(1).map(c=>
+        `<a href="${pageUrl(c)}"><b>${String(c.lesson).padStart(2,'0')}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.desc)}</small></span>${icon('chevron-right')}</a>`).join('')+'</nav>');
     if(p.step===0) doc.getElementById('уроки').insertAdjacentHTML('afterend',
       '<nav class="combat-lessons" aria-label="Уроки Combat Designer">'+combat.slice(1).map(c=>
         `<a href="${pageUrl(c)}"><b>0${c.step}</b><span><strong>${esc(c.title)}</strong><small>${esc(c.desc)}</small></span>${icon('chevron-right')}</a>`).join('')+'</nav>');

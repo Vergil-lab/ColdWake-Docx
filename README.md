@@ -1,5 +1,7 @@
 # coldwake · Документация Aelite
 
+[Практикум Aelite](docs/practice.html) · 14 занятий с примерами из Training. Исходники в `content/practice`, снимки в `docs/assets/practice`. Для просмотра после сборки открой `docs/practice.html` в браузере.
+
 **[Открыть справочник](https://vergil-lab.github.io/ColdWake-Docx/)** · [Combat Designer — 8 уроков с примерами](https://vergil-lab.github.io/ColdWake-Docx/combat-designer.html)
 
 [Обновления для дизайнера](https://vergil-lab.github.io/ColdWake-Docx/designer.html) · [Быстрый старт](https://vergil-lab.github.io/ColdWake-Docx/start.html) · [Руководство](https://vergil-lab.github.io/ColdWake-Docx/manual.html) · [Быстрые ответы](https://vergil-lab.github.io/ColdWake-Docx/tasks.html) · [Свойства Details](https://vergil-lab.github.io/ColdWake-Docx/properties.html)

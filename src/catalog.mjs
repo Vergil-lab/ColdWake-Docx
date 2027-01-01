@@ -68,7 +68,25 @@ export const combat = [
   ['combat-help', 'Если что-то не работает', 'Разбери сообщение проверки и исправь причину']
 ].map(([id,title,desc],step)=>({id,title,desc,step,file:'combat/'+id+'.md',icon:'swords',group:'Combat Designer'}));
 
-export const pages = [...hubs, ...combat, ...systems.map(s => ({ ...s, group:'Игровые системы',
+export const practice = [
+  ['index','Практикум Aelite','С чего начать в редакторе','start','cheatsheet','authoring'],
+  ['editor','Как найти нужное поле','Details, компоненты, наследование и безопасная копия','details','priorities','unreal-first','guide-01'],
+  ['player','Движение игрока','Скорость, прыжок, рывок и крюк на Training','player','guide-03'],
+  ['vitals','Здоровье и броня','Пределы, стартовый запас и проверка урона','health','guide-04'],
+  ['weapon','Оружие Vesper D12','Одиночный выстрел, залп, разброс и расчёт боезапаса','weapons','guide-05','guide-06'],
+  ['enemy','Враги, ИИ и боссы','Здоровье Heavy, зрение, очередь атак и Regent','enemies','guide-07'],
+  ['arena','Арена от входа до выхода','Зона, директор Dock, ворота и цель','encounters','guide-02'],
+  ['loot','Предметы и награды','Аптечка, броня, патроны и тотем','pickups','guide-08'],
+  ['world','Геометрия и бочки','Масштаб блоков, проходимость и взрыв за укрытием','blockout','barrels'],
+  ['arms','Анимации от первого лица','Кулаки Arden, профиль Vesper, сокеты и маркеры','animation','arden-s7','guide-14'],
+  ['hud','HUD и меню DarkMateria','Боевой экран, карта, досье и журналы','ui','darkmateria','guide-09'],
+  ['sound','Звук в игре','Шаги, рывок, выстрел и музыка уровня','audio','guide-12'],
+  ['options','Настройки и сохранения','Клавиши, геймпад, экран и проверка после перезапуска','settings','guide-10','guide-13'],
+  ['project','От Blueprint до исходника','Структура проекта, события и диагностика по коду','structure','classes','architecture','standards','maintenance'],
+  ['testing','Сборка и проверка','Проверка Training, автоматические сценарии и разбор ошибок','build','acceptance','guide-11']
+].map(([key,title,desc,...related],lesson)=>({id:lesson?'lab-'+key:'practice',file:'practice/'+key+'.md',title,desc,related,lesson,icon:'graduation-cap',group:'Практикум'}));
+
+export const pages = [...hubs, ...practice, ...combat, ...systems.map(s => ({ ...s, group:'Игровые системы',
   related: ['guide-' + String(s.guide).padStart(2, '0'), ...s.related] })), ...extra, ...guides];
 export const byId = new Map(pages.map(page => [page.id, page]));
 export const byFile = new Map(pages.filter(p => p.file).map(page => [page.file, page]));

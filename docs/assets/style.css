@@ -386,6 +386,14 @@ html:has(#combat-view[open]) {overflow:hidden}
 @media (max-width:600px) {.combat-tour {display:grid;grid-template-columns:repeat(3,1fr)}.combat-tour button{padding:9px 3px;font-size:13px}}
 @media print {.combat-focus,.combat-tour,.combat-hint {display:none}}
 
+.article .combat-shot .details-preview {width:786px}
+.combat-shot .details-preview img {position:absolute;inset:0;width:100%;height:auto;max-height:none}
+.lab-calc {margin:24px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.lab-calc div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:12px 0}
+.lab-calc label,.lab-calc small {font:400 14px/1.5 var(--sans);color:var(--muted)}
+.lab-calc input {display:block;margin-top:4px;padding:8px;width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.lab-calc output {display:block;font-weight:600;margin-bottom:6px}
+
 /* Search, contextual definitions and reading feedback */
 .sr-only {position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
 #search-dialog {color:var(--text);background:var(--rail);border:1px solid var(--line);border-radius:16px;width:min(calc(100% - 32px),710px);padding:0;box-shadow:0 24px 96px #0007;max-height:82dvh;margin:11vh auto 0}

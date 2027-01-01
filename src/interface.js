@@ -315,7 +315,7 @@ if ($('.combat-shot') && typeof HTMLDialogElement !== 'undefined') {
   const view=make('dialog'), bar=make('div'), frame=make('div','','combat-image');
   const zoom=make('button'), close=make('button','Закрыть'), caption=make('p'), picture=make('img');
   view.id='combat-view';
-  view.setAttribute('aria-label','Скриншот Combat Designer');
+  view.setAttribute('aria-label','Скриншот Aelite');
   caption.id='combat-caption';
   view.setAttribute('aria-describedby',caption.id);
   bar.append(zoom,close);
@@ -373,3 +373,38 @@ if(dockImage) {
   }
   controls.firstElementChild.click();
 }
+
+// Local exercises. Values are intentionally reset on reload.
+function exercise(image, title, fields, result, note) {
+  const fig = $(`.combat-shot img[src$="/${image}.png"]`)?.closest('figure');
+  if (!fig) return;
+  const section=make('section',null,'lab-calc'), row=make('div'), out=make('output');
+  section.append(make('strong',title),row,out,make('small',note));
+  const inputs=fields.map(([name,value,min])=>{
+    const label=make('label',name), input=make('input');
+    Object.assign(input,{type:'number',min,max:100000,step:'any',value});
+    label.append(input);
+    row.append(label);
+    return input;
+  });
+  const update=()=>{
+    out.textContent=inputs.every(i=>i.value && i.validity.valid)
+      ? result(...inputs.map(i=>i.valueAsNumber)) : 'Проверь значения в полях.';
+  };
+  listen(row,'input',update);
+  update();
+  fig.after(section);
+}
+const labNumber=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+if(page==='lab-player') exercise('dash','Как далеко уйдёт герой?',[
+  ['Скорость, см/с',2400,0],['Время, с',0.16,0]],
+  (v,t)=>`Дистанция ≈ ${labNumber(v*t)} см`,
+  'Умножаем скорость на время. Стены и изменение скорости сократят или изменят путь.');
+if(page==='lab-vitals') exercise('loot-live','Сколько даст аптечка?',[
+  ['До подбора, HP',60,0],['Предел, HP',100,1],['Amount',28,0]],
+  (hp,max,n)=>hp>max?'Начальное здоровье выше предела.':`После подбора ${labNumber(Math.min(max,hp+n))} HP. Прибавка ${labNumber(Math.min(max-hp,n))} HP.`,
+  'Попробуй поднять здоровье до 95 перед подбором. Считаем только обычное лечение в пределах Max Health.');
+if(page==='lab-weapon') exercise('primary','Сколько попаданий нужно?',[
+  ['Здоровье цели',220,1],['Damage за попадание',54,0.01]],
+  (hp,d)=>`Попаданий до убийства — ${Math.ceil(hp/d)}. После первого останется ${labNumber(Math.max(0,hp-d))} HP.`,
+  'Для одиночных попаданий без брони и множителей. Для Salvo учитывай урон только попавших снарядов.');
